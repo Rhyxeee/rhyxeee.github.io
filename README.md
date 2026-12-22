@@ -1,6 +1,6 @@
 # Rhyxeee Portfolio — Mark Anthony Nene
 
-A static portfolio site built with [Astro](https://astro.build) 5. Exact dependency versions are in `package.json` and `package-lock.json`.
+A static portfolio site built with [Astro](https://astro.build) 7. Exact dependency versions are in `package.json` and `package-lock.json`.
 
 ## What the site contains
 
@@ -30,7 +30,7 @@ Any file added under `public/` is published as it is, so review it for identity,
 
 ## Deployment
 
-`.github/workflows/deploy.yml` builds the site (`npm ci`, `npm run build`) with Node 22.24.0 and publishes `dist/` to GitHub Pages when changes are pushed to `main` or the workflow is run manually.
+`.github/workflows/deploy.yml` verifies the site (`npm ci`, `npx --no-install tsc --noEmit`, `npm run build`) with Node 22.24.0 on pushes to `main` or manual runs on `main`. It does not publish `dist/` to GitHub Pages.
 
 ## Implemented behaviour
 
