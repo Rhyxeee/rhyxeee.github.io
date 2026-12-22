@@ -30,7 +30,7 @@ Any file added under `public/` is published as it is, so review it for identity,
 
 ## Deployment
 
-`.github/workflows/deploy.yml` verifies the site (`npm ci`, `npx --no-install tsc --noEmit`, `npm run build`) with Node 22.24.0 on pushes to `main` or manual runs on `main`. It does not publish `dist/` to GitHub Pages.
+`.github/workflows/deploy.yml` verifies the site (`npm ci`, `npx --no-install tsc --noEmit`, `npm run build`) with Node 22.24.0 on pushes to `main` or manual runs on `main`. Publication is explicit: select GitHub Actions as the Pages source, dispatch the workflow on `main`, and set `publish` to true. The workflow checks the release payload, uploads only `dist/`, and deploys it to GitHub Pages after a successful build. Ordinary pushes do not publish.
 
 ## Implemented behaviour
 
