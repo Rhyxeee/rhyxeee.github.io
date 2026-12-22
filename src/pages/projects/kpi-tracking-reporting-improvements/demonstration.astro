@@ -1,0 +1,24 @@
+---
+// Project 04 supporting demonstration (native adaptation of the accepted standalone artifact).
+import CaseStudyLayout from '../../../layouts/CaseStudyLayout.astro';
+import P04Demonstration from '../../../components/demonstrations/P04Demonstration.astro';
+import { p04, p04DemonstrationPath } from '../../../data/case-studies/p04';
+import '../../../styles/case-study/demonstration-p04.css';
+
+// Title follows the accepted Project 01-03 convention "<project title> — <demonstration name> | <site name>". The standalone's title was
+// "KPI Tracking & Reporting — synthetic preview". The meta description reuses the owner-approved demonstration-preview wording.
+const title = `${p04.titleText} — Sample KPI Tracker Demonstration | Mark Anthony Nene`;
+const description = p04.demonstration!.text;
+---
+
+<CaseStudyLayout title={title} description={description} path={p04DemonstrationPath}>
+  <div class="cs-wrap p4-shell">
+    <nav class="p4-return" aria-label="Return navigation">
+      <a class="cs-back" href={p04.path}><span aria-hidden="true">←</span> Back to Case Study</a>
+    </nav>
+    <P04Demonstration />
+    <nav class="p4-return p4-return--end" aria-label="Return to case study">
+      <a class="cs-secondary" href={p04.path}><span aria-hidden="true">←</span> Back to Case Study</a>
+    </nav>
+  </div>
+</CaseStudyLayout>

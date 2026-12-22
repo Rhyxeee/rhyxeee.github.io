@@ -1,0 +1,38 @@
+---
+import { nav, person, sectionIds } from '../../data/homepage';
+
+interface Props {
+  /** Detail pages: render root-absolute links so navigation leads back to the homepage sections. */
+  root?: boolean;
+  /** Section the current page belongs to (detail pages only), e.g. "projects". */
+  current?: string;
+}
+const { root = false, current } = Astro.props;
+const href = (h: string) => (root ? (h === `#${sectionIds.top}` ? '/' : `/${h}`) : h);
+---
+
+<header class="site-header" id={sectionIds.top} tabindex="-1">
+  <div class="brand">
+    <img class="brand-logo brand-logo--dark" src="/images/home/man-logo-dark.webp" alt="MAN" width="127" height="46" />
+    <img class="brand-logo brand-logo--light" src="/images/home/man-logo-light.png" alt="MAN" width="127" height="46" />
+    <span class="name">{person.name}</span>
+  </div>
+
+  <button class="nav-menu" id="nav-menu" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menu">Menu ☰</button>
+
+  <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+    {nav.map((item, i) => {
+      const active = root ? item.section === current : i === 0;
+      return (
+        <a href={href(item.href)} data-section={item.section} class={active ? 'is-active' : undefined} aria-current={active ? 'true' : undefined}>
+          {item.label}
+        </a>
+      );
+    })}
+    <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to light mode" title="Switch to light mode">
+      <span class="theme-toggle__to-light" aria-hidden="true">☀ Light</span>
+      <span class="theme-toggle__to-dark" aria-hidden="true">☾ Dark</span>
+    </button>
+    <a class="action" href={href(`#${sectionIds.contact}`)} aria-label="Get in Touch">Get in Touch ↗</a>
+  </nav>
+</header>

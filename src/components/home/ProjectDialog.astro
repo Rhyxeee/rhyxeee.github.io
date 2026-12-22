@@ -1,0 +1,27 @@
+---
+// Single accessible preview dialog, filled from the selected project row.
+// A Deep Dive link is added only for projects that have a case-study page (see data/homepage.ts).
+---
+
+<dialog class="project-dialog" id="project-dialog" aria-labelledby="project-dialog-title">
+  <div class="project-dialog-inner">
+    <div class="project-dialog-top">
+      <p class="project-dialog-kicker">Project preview</p>
+      <button type="button" class="project-dialog-close" id="project-dialog-close">Close <span aria-hidden="true">×</span></button>
+    </div>
+    <h2 id="project-dialog-title" tabindex="-1"></h2>
+    <p class="project-dialog-status" id="project-dialog-status"></p>
+    <p class="project-dialog-intro" id="project-dialog-intro"></p>
+    <div class="project-dialog-grid">
+      <div class="project-dialog-block">
+        <h3>My contribution</h3>
+        <p id="project-dialog-contribution"></p>
+      </div>
+      <div class="project-dialog-block">
+        <h3>How it works</h3>
+        <p id="project-dialog-workflow"></p>
+      </div>
+    </div>
+    <div class="project-dialog-actions" id="project-dialog-actions" hidden></div>
+  </div>
+</dialog>

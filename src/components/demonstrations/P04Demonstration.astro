@@ -1,0 +1,89 @@
+---
+// Native Astro adaptation of the accepted standalone demonstration (src/demonstrations/p04/kpi-tracker-demonstration.html,
+// kept byte-identical). Generated from it (scripts/make_p04_demo_component.py in the evidence folder); content, structure, ids, aria,
+// data- attributes, kt- classes, table values and disclosures are unchanged. The only changes are the approved ones: the eyebrow, the
+// scope note, and the footer (the workbook filename is removed because the workbook is not published). The scoped <style> block is not
+// carried over; the page title / meta description are set in the route.
+// Styling: styles/case-study/demonstration-p04.css (shared tokens; the site theme controls it).
+---
+
+<div class="p4-page">
+<section class="kt" aria-labelledby="kt-title">
+<div class="kt-wrap">
+<p class="kt-eyebrow">Project 04 · Synthetic Demonstration</p>
+<p class="kt-banner">Synthetic example — for demonstration only</p>
+<h1 id="kt-title">KPI Tracking &amp; Reporting Improvements</h1>
+<p class="kt-lede">A small, fictional illustration of a collection-reporting workflow: counts are typed in by hand, summaries are calculated by formulas, and a completeness check shows what has not yet been submitted. Fictional counties, invented numbers, no real data.</p>
+<p class="kt-scope">This demonstration uses fictional collection data, not actual employer records or performance results. Caller-activity reporting is not included.</p>
+
+<ol class="kt-steps" aria-label="Workflow">
+<li><strong>Enter counts manually</strong>Daily entries by county and category go into the input grid.</li>
+<li><strong>Formula-driven summaries</strong>Recorded subtotals by week, calendar month and category are calculated.</li>
+<li><strong>Review submission completeness</strong>An illustrative Friday check shows missing entries by day and period.</li>
+</ol>
+
+<div class="kt-stats" role="group" aria-label="Headline figures from the baseline fixture">
+<div class="kt-stat"><b>83</b><span>Recorded subtotal across six sampled dates — not a complete period total</span></div>
+<div class="kt-stat"><b>46/48</b><span>Entries completed (4 counties × 2 categories × 6 dates)</span></div>
+<div class="kt-stat"><b>2</b><span>Missing entries: Probate · County B on Dec 7; Foreclosure · County C on Dec 1</span></div>
+<div class="kt-stat"><b>7</b><span>Recorded zeros — a zero is a submitted entry, a blank is not</span></div>
+</div>
+
+<h2>Input grid and daily completeness</h2>
+<p class="kt-hint">On narrow screens the tables scroll sideways.</p>
+<ul class="kt-key" aria-label="Cell key">
+<li><span class="kt-sw kt-in">12</span> Manual input</li>
+<li><span class="kt-sw kt-calc">12</span> Calculated by formula</li>
+<li><span class="kt-sw kt-in kt-zero">0</span> Recorded zero (entered)</li>
+<li><span class="kt-sw kt-in kt-miss">—</span> Missing entry (blank)</li>
+</ul>
+<div class="kt-scroll" role="region" aria-label="Input grid table, scrollable" tabindex="0">
+<table>
+<caption>Full baseline grid: 8 rows × 6 sampled dates = 48 expected entries</caption>
+<thead><tr><th scope="col">Category · County</th><th scope="col"><time datetime="2026-11-30">Mon<br>Nov 30</time></th><th scope="col"><time datetime="2026-12-01">Tue<br>Dec 1</time></th><th scope="col"><time datetime="2026-12-02">Wed<br>Dec 2</time></th><th scope="col"><time datetime="2026-12-07">Mon<br>Dec 7</time></th><th scope="col"><time datetime="2026-12-08">Tue<br>Dec 8</time></th><th scope="col"><time datetime="2026-12-09">Wed<br>Dec 9</time></th></tr></thead>
+<tbody>
+<tr><th scope="row">Probate · County A</th><td class="kt-in" data-state="entered">5</td><td class="kt-in" data-state="entered">3</td><td class="kt-in" data-state="entered">4</td><td class="kt-in" data-state="entered">2</td><td class="kt-in kt-zero" data-state="zero"><span>0</span><span class="kt-vh"> recorded zero</span></td><td class="kt-in" data-state="entered">1</td></tr>
+<tr><th scope="row">Probate · County B</th><td class="kt-in" data-state="entered">2</td><td class="kt-in" data-state="entered">4</td><td class="kt-in" data-state="entered">1</td><td class="kt-in kt-miss" data-state="missing"><span aria-hidden="true">—</span><span class="kt-vh">missing entry (blank)</span></td><td class="kt-in" data-state="entered">3</td><td class="kt-in" data-state="entered">2</td></tr>
+<tr><th scope="row">Probate · County C</th><td class="kt-in" data-state="entered">3</td><td class="kt-in" data-state="entered">2</td><td class="kt-in" data-state="entered">5</td><td class="kt-in" data-state="entered">1</td><td class="kt-in" data-state="entered">2</td><td class="kt-in" data-state="entered">3</td></tr>
+<tr><th scope="row">Probate · County D</th><td class="kt-in" data-state="entered">1</td><td class="kt-in kt-zero" data-state="zero"><span>0</span><span class="kt-vh"> recorded zero</span></td><td class="kt-in" data-state="entered">2</td><td class="kt-in" data-state="entered">2</td><td class="kt-in" data-state="entered">1</td><td class="kt-in kt-zero" data-state="zero"><span>0</span><span class="kt-vh"> recorded zero</span></td></tr>
+<tr><th scope="row">Foreclosure · County A</th><td class="kt-in" data-state="entered">2</td><td class="kt-in" data-state="entered">1</td><td class="kt-in kt-zero" data-state="zero"><span>0</span><span class="kt-vh"> recorded zero</span></td><td class="kt-in" data-state="entered">3</td><td class="kt-in" data-state="entered">1</td><td class="kt-in" data-state="entered">2</td></tr>
+<tr><th scope="row">Foreclosure · County B</th><td class="kt-in kt-zero" data-state="zero"><span>0</span><span class="kt-vh"> recorded zero</span></td><td class="kt-in" data-state="entered">2</td><td class="kt-in" data-state="entered">3</td><td class="kt-in" data-state="entered">1</td><td class="kt-in" data-state="entered">2</td><td class="kt-in" data-state="entered">1</td></tr>
+<tr><th scope="row">Foreclosure · County C</th><td class="kt-in" data-state="entered">1</td><td class="kt-in kt-miss" data-state="missing"><span aria-hidden="true">—</span><span class="kt-vh">missing entry (blank)</span></td><td class="kt-in" data-state="entered">2</td><td class="kt-in kt-zero" data-state="zero"><span>0</span><span class="kt-vh"> recorded zero</span></td><td class="kt-in" data-state="entered">3</td><td class="kt-in" data-state="entered">1</td></tr>
+<tr><th scope="row">Foreclosure · County D</th><td class="kt-in" data-state="entered">3</td><td class="kt-in" data-state="entered">1</td><td class="kt-in" data-state="entered">1</td><td class="kt-in" data-state="entered">2</td><td class="kt-in kt-zero" data-state="zero"><span>0</span><span class="kt-vh"> recorded zero</span></td><td class="kt-in" data-state="entered">2</td></tr>
+</tbody>
+<tfoot>
+<tr><th scope="row">Entries completed</th><td class="kt-calc">8/8</td><td class="kt-calc">7/8</td><td class="kt-calc">8/8</td><td class="kt-calc">7/8</td><td class="kt-calc">8/8</td><td class="kt-calc">8/8</td></tr>
+<tr><th scope="row">Recorded total (day)</th><td class="kt-calc">17</td><td class="kt-calc">13</td><td class="kt-calc">18</td><td class="kt-calc">11</td><td class="kt-calc">12</td><td class="kt-calc">12</td></tr>
+</tfoot>
+</table>
+</div>
+
+<h2>Linked summary</h2>
+<div class="kt-scroll" role="region" aria-label="Summary table, scrollable" tabindex="0">
+<table>
+<caption>Recorded subtotals calculated from the grid above (all cells are formula results)</caption>
+<thead><tr><th scope="col">Category · County</th><th scope="col">Week of Nov 30</th><th scope="col">Week of Dec 7</th><th scope="col">November recorded</th><th scope="col">December recorded</th><th scope="col">All sample dates</th></tr></thead>
+<tbody>
+<tr class=""><th scope="row">Probate · County A</th><td class="kt-calc">12</td><td class="kt-calc">3</td><td class="kt-calc">5</td><td class="kt-calc">10</td><td class="kt-calc">15</td></tr>
+<tr class=""><th scope="row">Probate · County B</th><td class="kt-calc">7</td><td class="kt-calc">5</td><td class="kt-calc">2</td><td class="kt-calc">10</td><td class="kt-calc">12</td></tr>
+<tr class=""><th scope="row">Probate · County C</th><td class="kt-calc">10</td><td class="kt-calc">6</td><td class="kt-calc">3</td><td class="kt-calc">13</td><td class="kt-calc">16</td></tr>
+<tr class=""><th scope="row">Probate · County D</th><td class="kt-calc">3</td><td class="kt-calc">3</td><td class="kt-calc">1</td><td class="kt-calc">5</td><td class="kt-calc">6</td></tr>
+<tr class=""><th scope="row">Foreclosure · County A</th><td class="kt-calc">3</td><td class="kt-calc">6</td><td class="kt-calc">2</td><td class="kt-calc">7</td><td class="kt-calc">9</td></tr>
+<tr class=""><th scope="row">Foreclosure · County B</th><td class="kt-calc">5</td><td class="kt-calc">4</td><td class="kt-calc">0</td><td class="kt-calc">9</td><td class="kt-calc">9</td></tr>
+<tr class=""><th scope="row">Foreclosure · County C</th><td class="kt-calc">3</td><td class="kt-calc">4</td><td class="kt-calc">1</td><td class="kt-calc">6</td><td class="kt-calc">7</td></tr>
+<tr class=""><th scope="row">Foreclosure · County D</th><td class="kt-calc">5</td><td class="kt-calc">4</td><td class="kt-calc">3</td><td class="kt-calc">6</td><td class="kt-calc">9</td></tr>
+<tr class="kt-sub"><th scope="row">Probate subtotal</th><td class="kt-calc">32</td><td class="kt-calc">17</td><td class="kt-calc">11</td><td class="kt-calc">38</td><td class="kt-calc">49</td></tr>
+<tr class="kt-sub"><th scope="row">Foreclosure subtotal</th><td class="kt-calc">16</td><td class="kt-calc">18</td><td class="kt-calc">6</td><td class="kt-calc">28</td><td class="kt-calc">34</td></tr>
+<tr class="kt-grand"><th scope="row">Grand recorded subtotal</th><td class="kt-calc">48</td><td class="kt-calc">35</td><td class="kt-calc">17</td><td class="kt-calc">66</td><td class="kt-calc">83</td></tr>
+</tbody>
+<tfoot>
+<tr><th scope="row">Entries completed</th><td class="kt-calc">23/24</td><td class="kt-calc">23/24</td><td class="kt-calc">8/8</td><td class="kt-calc">38/40</td><td class="kt-calc">46/48</td></tr>
+</tfoot>
+</table>
+</div>
+<p class="kt-note">The 83 is the sum of recorded entries on six sampled dates; it is not a complete week or month total. November contains only one sampled date (Nov 30). Weeks start Monday; months are calendar months. Missing entries remain incomplete, and completeness shows submission, not accuracy.</p>
+
+<p class="kt-foot">Static snapshot of the synthetic workbook; no live connection or interactive recalculation. No real calling data, company targets or performance claims.</p>
+</div>
+</section>
+</div>

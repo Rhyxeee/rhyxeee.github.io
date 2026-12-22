@@ -1,0 +1,20 @@
+---
+import type { DemonstrationLink } from '../../data/case-studies/types';
+
+interface Props {
+  demonstration: DemonstrationLink;
+}
+const { demonstration: d } = Astro.props;
+---
+
+<aside class="cs-demo" aria-label={d.ariaLabel ?? 'Workflow demonstrations'}>
+  <div class="cs-demo-label">{d.eyebrow}</div>
+  <h3>{d.heading}</h3>
+  <p>{d.text}</p>
+  <ul class="cs-demo-items">
+    {d.items.map((item) => <li class="cs-demo-item">{item}</li>)}
+  </ul>
+  <div class="cs-actions">
+    <a class="action" href={d.href}>{d.label} <span aria-hidden="true">→</span></a>
+  </div>
+</aside>

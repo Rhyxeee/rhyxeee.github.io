@@ -1,0 +1,12 @@
+---
+// Project 04 case study (compact variant). Content: src/data/case-studies/p04.ts
+import CaseStudyLayout from '../../../layouts/CaseStudyLayout.astro';
+import CompactCaseStudy from '../../../components/case-study/CompactCaseStudy.astro';
+import { p04 } from '../../../data/case-studies/p04';
+// Compact layout rules (single column, horizontal hero process, three-card row); loaded by this page only.
+import '../../../styles/case-study/compact-case-study.css';
+---
+
+<CaseStudyLayout title={p04.meta.title} description={p04.meta.description} path={p04.path}>
+  <CompactCaseStudy study={p04} />
+</CaseStudyLayout>

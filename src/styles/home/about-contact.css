@@ -1,0 +1,217 @@
+/* About & Capabilities and Contact. */
+
+/* ---------- About & Capabilities ---------- */
+.about-section { background: var(--bg); border-top: 1px solid var(--line-section); }
+.about-inner { max-width: 1440px; margin: 0 auto; padding: 76px 5% 112px; }
+
+.about-section h2,
+.about-section h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+.about-section h2 { font-size: clamp(30px, 3.2vw, 42px); }
+.about-section h3 { font-size: clamp(23px, 2.1vw, 30px); margin-bottom: 28px; }
+.about-section h2 span,
+.about-section h3 span { color: var(--copper); }
+
+.about-heading { margin-bottom: 24px; }
+
+.about-content { display: grid; gap: 64px; min-width: 0; }
+.about-bio, .about-capabilities { min-width: 0; }
+
+.about-kicker {
+  margin: 0 0 16px;
+  color: var(--copper);
+  font: 600 13px/1.5 var(--font-body);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.about-portrait-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(24px, 4.7vw, 72px);
+  align-items: center;
+}
+.about-bio .about-kicker { margin-bottom: 10px; }
+.about-bio h3 { margin-bottom: 20px; }
+
+.about-portrait {
+  position: relative;
+  aspect-ratio: .96;
+  margin: 0;
+  overflow: hidden;
+}
+.about-portrait img {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: auto;
+  /* The approved torso-length crop keeps the head and both pointing hands visible. */
+  transform: translateY(-14.2%);
+}
+
+.about-bio-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  min-width: 0;
+}
+.about-bio-copy p {
+  margin: 0;
+  max-width: 64ch;
+  color: var(--text-muted);
+  font: 400 18px/1.6 var(--font-body);
+}
+
+.about-cap-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.about-cap-item {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  min-height: 164px;
+  padding: 26px 24px;
+  overflow-wrap: anywhere;
+  background: var(--surface-card);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  box-shadow: var(--shadow-card);
+}
+.about-cap-item h4 { margin: 0; color: var(--text); font: 700 20px/1.35 var(--font-display); }
+.about-cap-item h4::before {
+  content: "";
+  display: block;
+  width: 24px; height: 3px;
+  margin-bottom: 16px;
+  border-radius: 2px;
+  background: var(--copper);
+}
+.about-cap-item p { margin: 0; color: var(--text-muted); font: 400 17px/1.5 var(--font-body); }
+
+@media (max-width: 900px) {
+  .about-inner { padding-top: 64px; padding-bottom: 88px; }
+  .about-content { gap: 48px; }
+  .about-cap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 1100px) {
+  .about-portrait-layout { gap: 32px; }
+  .about-bio-copy p { font-size: 17px; }
+}
+@media (max-width: 760px) {
+  .about-inner { padding: 48px 6% 72px; }
+  .about-content { gap: 40px; }
+  .about-portrait-layout { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .about-copy { display: contents; }
+  .about-heading { grid-row: 1; margin: 0; }
+  .about-portrait {
+    grid-row: 2;
+    justify-self: center;
+    width: min(100%, 430px);
+    aspect-ratio: 1.02;
+  }
+  .about-bio { grid-row: 3; }
+}
+@media (max-width: 600px) {
+  .about-cap-grid { grid-template-columns: minmax(0, 1fr); }
+  .about-cap-item { padding: 22px; min-height: 0; }
+}
+
+/* ---------- Contact (Option A, split editorial) ---------- */
+.contact-section { background: var(--bg); border-top: 1px solid var(--line-section); }
+.contact-inner { max-width: 1440px; margin: auto; padding: 104px 5% 112px; min-width: 0; }
+.contact-title {
+  margin: 0 0 36px;
+  font: 800 clamp(30px, 3.2vw, 42px)/1.25 var(--font-display);
+  letter-spacing: 0;
+}
+.contact-title span, .contact-panel h3 span { color: var(--copper); }
+
+.contact-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  gap: clamp(36px, 6vw, 96px);
+  align-items: center;
+  min-width: 0;
+  padding: clamp(28px, 5vw, 72px);
+  background: var(--surface-card);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--copper);
+  border-radius: 8px;
+  box-shadow: var(--shadow-card);
+}
+.contact-copy { min-width: 0; }
+.contact-kicker {
+  margin: 0 0 22px;
+  color: var(--copper);
+  font: 600 13px/1.5 var(--font-body);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.contact-panel h3 {
+  margin: 0 0 22px;
+  max-width: 19ch;
+  font: 800 clamp(28px, 3.3vw, 46px)/1.25 var(--font-display);
+  letter-spacing: 0;
+}
+.contact-summary { margin: 0; max-width: 48ch; color: var(--text-muted); font: 400 18px/1.6 var(--font-body); }
+
+.contact-links { display: grid; gap: 0; min-width: 0; margin: 0; padding: 0; list-style: none; }
+.contact-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 72px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  text-decoration: none;
+}
+.contact-links li:first-child .contact-link { border-top: 1px solid var(--line); }
+.contact-link strong { display: block; font: 600 18px/1.4 var(--font-body); }
+.contact-link small {
+  display: block;
+  margin-top: 4px;
+  color: var(--text-muted);
+  font: 400 15px/1.5 var(--font-body);
+  overflow-wrap: anywhere;
+}
+.contact-arrow { font-size: 22px; color: var(--copper); }
+.contact-link:hover strong { color: var(--copper); }
+
+.contact-email {
+  margin: 0 -23px 12px;
+  padding: 18px 22px;
+  background: var(--copper);
+  color: var(--contact-email-text);
+  border: 1px solid var(--copper) !important;
+  border-radius: 6px;
+}
+.contact-email small,
+.contact-email .contact-arrow { color: var(--contact-email-sub); }
+.contact-email:hover { background: var(--contact-email-hover); }
+.contact-email:hover strong { color: var(--contact-email-text); }
+.contact-section a:focus-visible { outline: 2px solid var(--copper); outline-offset: 4px; }
+
+@media (max-width: 900px) {
+  .contact-inner { padding: 80px 5% 88px; }
+  .contact-panel { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+}
+@media (max-width: 760px) {
+  .contact-inner { padding: 64px 6% 72px; }
+}
+@media (max-width: 600px) {
+  .contact-panel { padding: 24px; gap: 28px; }
+  .contact-summary { font-size: 17px; }
+  .contact-link { gap: 8px; }
+  .contact-email { padding: 16px 12px; margin-inline: -13px; }
+}
+@media (max-width: 480px) {
+  .contact-panel { padding: 24px 20px; }
+  .contact-email { margin-inline: -9px; padding-inline: 8px; }
+}

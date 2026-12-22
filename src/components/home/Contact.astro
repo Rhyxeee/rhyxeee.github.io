@@ -1,0 +1,33 @@
+---
+import { contact, sectionIds } from '../../data/homepage';
+---
+
+<section class="contact-section" id={sectionIds.contact} aria-labelledby="contact-heading" tabindex="-1">
+  <div class="contact-inner">
+    <h2 class="contact-title" id="contact-heading">Get in <span>Touch</span></h2>
+    <div class="contact-panel">
+      <div class="contact-copy">
+        <p class="contact-kicker">Let's connect</p>
+        <h3>Let's talk about <span>your next project.</span></h3>
+        <p class="contact-summary">{contact.summary}</p>
+      </div>
+      <ul class="contact-links" aria-label="Contact options">
+        {contact.links.map((link) => (
+          <li>
+            <a
+              class={link.kind === 'email' ? 'contact-link contact-email' : 'contact-link'}
+              href={link.href}
+              {...(link.kind === 'external' ? { rel: 'noopener noreferrer', target: '_blank' } : {})}
+            >
+              <span>
+                <strong>{link.label}</strong>
+                <small>{link.detail}{link.kind === 'external' && <span class="visually-hidden"> (opens in a new tab)</span>}</small>
+              </span>
+              <span class="contact-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

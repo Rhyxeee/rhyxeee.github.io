@@ -1,0 +1,25 @@
+---
+// Project 03 supporting demonstration (native adaptation of the accepted standalone artifact).
+import CaseStudyLayout from '../../../layouts/CaseStudyLayout.astro';
+import P03Demonstration from '../../../components/demonstrations/P03Demonstration.astro';
+import { p03, p03DemonstrationPath } from '../../../data/case-studies/p03';
+import '../../../styles/case-study/demonstration-p03.css';
+
+// Approved DP-1 wording: title "... — Workflow Demonstrations" (standalone: "... Synthetic Verification Demonstrations (Draft)"),
+// approved meta description. The site-name suffix follows the accepted Project 01 and 02 convention.
+const title = `${p03.titleText} — Workflow Demonstrations | Mark Anthony Nene`;
+const description =
+  'Explore two synthetic demonstrations of foreclosure-record collection, case-to-property cross-checking, and manual verification.';
+---
+
+<CaseStudyLayout title={title} description={description} path={p03DemonstrationPath}>
+  <div class="cs-wrap p3-shell">
+    <nav class="p3-return" aria-label="Return navigation">
+      <a class="cs-back" href={p03.path}><span aria-hidden="true">←</span> Back to Case Study</a>
+    </nav>
+    <P03Demonstration />
+    <nav class="p3-return p3-return--end" aria-label="Return to case study">
+      <a class="cs-secondary" href={p03.path}><span aria-hidden="true">←</span> Back to Case Study</a>
+    </nav>
+  </div>
+</CaseStudyLayout>

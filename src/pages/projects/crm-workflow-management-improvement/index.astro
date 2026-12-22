@@ -1,0 +1,10 @@
+---
+// Project 01 case study (detailed variant). Content: src/data/case-studies/p01.ts
+import CaseStudyLayout from '../../../layouts/CaseStudyLayout.astro';
+import DetailedCaseStudy from '../../../components/case-study/DetailedCaseStudy.astro';
+import { p01 } from '../../../data/case-studies/p01';
+---
+
+<CaseStudyLayout title={p01.meta.title} description={p01.meta.description} path={p01.path}>
+  <DetailedCaseStudy study={p01} />
+</CaseStudyLayout>

@@ -1,0 +1,22 @@
+---
+// Default presentation: the card grid. `connected` is accepted only so DetailedCaseStudy can pick either workflow view with one prop set;
+// a project that supplies it is rendered by ConnectedWorkflow instead (Project 03).
+// `layout="row"` (compact variant, Project 04) only adds a modifier class: three cards in one row on wide screens, stacked below 901px.
+import type { WorkflowCard, ConnectedWorkflow } from '../../data/case-studies/types';
+
+interface Props {
+  cards: WorkflowCard[];
+  connected?: ConnectedWorkflow;
+  layout?: 'row';
+}
+const { cards, layout } = Astro.props;
+---
+
+<div class={layout === 'row' ? 'cs-workflow-grid cs-workflow-grid--row' : 'cs-workflow-grid'}>
+  {cards.map((card, i) => (
+    <div class="cs-workflow-card" data-cs-order={i}>
+      <h3>{card.title}</h3>
+      <p>{card.text}</p>
+    </div>
+  ))}
+</div>

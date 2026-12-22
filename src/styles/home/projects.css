@@ -1,0 +1,257 @@
+/* Featured Projects: five spacious alternating editorial rows + preview dialog. */
+
+.work-section {
+  background: var(--surface-work);
+  border-top: 1px solid var(--line-section);
+  color: var(--text);
+  font-family: var(--font-body);
+}
+.work-inner { max-width: 1440px; margin: 0 auto; padding: 104px 5% 112px; }
+
+.section-title {
+  margin: 0;
+  font: 800 clamp(30px, 3.2vw, 42px)/1.2 var(--font-display);
+  letter-spacing: 0;
+}
+.section-title span { color: var(--copper); }
+
+.work-heading-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 48px;
+  margin-bottom: 56px;
+}
+
+.work-projects { display: grid; grid-template-columns: minmax(0, 1fr); }
+
+.work-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(48px, 7vw, 104px);
+  padding: 64px 0;
+  min-width: 0;
+  border-top: 1px solid var(--line-row);
+  cursor: pointer;
+}
+.work-item:last-child { padding-bottom: 0; }
+.work-item:nth-child(even) .work-visual { order: 2; }
+.work-item:focus-within { border-color: var(--copper); }
+
+/* Illustrative workflow visual (labelled as illustrative; not employer evidence) */
+.work-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 340px;
+  padding: 36px 24px 44px;
+  overflow: hidden;
+  background: var(--diagram-bg);
+  border: 1px solid var(--diagram-border);
+  border-radius: 6px;
+}
+.diagram-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--diagram-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--diagram-grid) 1px, transparent 1px);
+  background-size: 30px 30px;
+  mask-image: radial-gradient(ellipse at center, #000, transparent 85%);
+}
+.work-flow {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100%, 320px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.work-node {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 43px;
+  padding: 9px 12px;
+  background: var(--diagram-node);
+  border: 1px solid var(--support-blue-frame);
+  border-radius: 4px;
+  color: var(--diagram-node-text);
+  font: 500 15px/1.3 var(--font-body);
+}
+.work-node:last-of-type { border-color: var(--diagram-node-accent); }
+.node-index {
+  padding-right: 10px;
+  border-right: 1px solid var(--support-blue-frame);
+  color: var(--support-blue);
+  font: 500 13px/1 var(--font-body);
+}
+.work-connector { font-size: 17px; line-height: 22px; color: var(--diagram-connector); }
+.work-visual small {
+  position: absolute;
+  bottom: 11px;
+  right: 13px;
+  color: var(--diagram-caption);
+  font-size: 12px;
+}
+
+.work-copy { min-width: 0; }
+.work-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--text-status);
+  font: 500 14px/1.4 var(--font-body);
+}
+.work-status > span { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--copper); }
+.work-copy h3 {
+  margin: 16px 0 24px;
+  font: 800 clamp(26px, 2.4vw, 34px)/1.25 var(--font-display);
+  letter-spacing: 0;
+}
+.project-accent { color: var(--copper); }
+.work-desc {
+  margin: 0;
+  max-width: 60ch;
+  color: var(--text-body);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.project-preview-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 24px;
+  padding: 10px 18px;
+  border: 1px solid var(--copper);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--copper);
+  font: 600 16px/1.4 var(--font-body);
+  cursor: pointer;
+}
+.project-preview-trigger:hover { background: var(--copper-tint); }
+.project-preview-trigger:focus-visible { outline: 2px solid var(--copper); outline-offset: 4px; }
+
+/* Essential-content fallback: without JavaScript the preview content is shown in the row
+   and the dialog trigger (which needs JavaScript) is hidden. */
+.project-more { margin-top: 24px; display: grid; gap: 16px; }
+.project-more h4 { margin: 0 0 6px; font: 800 19px/1.35 var(--font-display); }
+.project-more p { margin: 0; color: var(--text-muted); font-size: 17px; line-height: 1.55; }
+html.js .project-more { display: none; }
+html:not(.js) .project-preview-trigger { display: none; }
+html:not(.js) .work-item { cursor: auto; }
+
+@media (max-width: 1120px) {
+  .work-inner { padding: 80px 5% 88px; }
+  .work-heading-row { margin-bottom: 44px; gap: 32px; }
+  .work-item { padding: 48px 0; gap: 48px; }
+  .work-visual { min-height: 300px; }
+}
+
+@media (max-width: 760px) {
+  .work-inner { padding: 64px 6% 72px; }
+  .work-heading-row { display: block; margin-bottom: 36px; }
+  .work-item { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 32px 0; }
+  .work-item:last-child { padding-bottom: 0; }
+  .work-item .work-copy { order: 1; }
+  .work-item .work-visual,
+  .work-item:nth-child(even) .work-visual { order: 2; min-height: 230px; padding: 24px 16px 38px; }
+  .work-copy h3 { font-size: 25px; margin: 12px 0 16px; }
+  .work-desc { font-size: 17px; }
+}
+
+/* ---------- Project preview dialog ---------- */
+.project-dialog {
+  width: min(880px, calc(100% - 32px));
+  max-width: 100%;
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--copper);
+  border-radius: 12px;
+  background: var(--surface-header);
+  color: var(--text);
+  font: 400 18px/1.6 var(--font-body);
+  box-shadow: var(--shadow-dialog);
+}
+.project-dialog::backdrop { background: var(--backdrop); }
+.project-dialog-inner { padding: clamp(24px, 4vw, 48px); min-width: 0; }
+.project-dialog-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.project-dialog-kicker {
+  margin: 0;
+  color: var(--copper);
+  font: 600 13px/1.4 var(--font-body);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.project-dialog-close {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 8px 13px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font: 600 16px/1.4 var(--font-body);
+  cursor: pointer;
+}
+.project-dialog h2 {
+  margin: 0 0 16px;
+  font: 800 clamp(23px, 3vw, 34px)/1.25 var(--font-display);
+  overflow-wrap: anywhere;
+}
+.project-dialog-status { margin: 0 0 16px; color: var(--copper); font-size: 15px; font-weight: 600; }
+.project-dialog-intro { margin: 0 0 24px; color: var(--text-muted); }
+.project-dialog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+}
+.project-dialog-block {
+  min-width: 0;
+  padding: 20px;
+  background: var(--surface-card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.project-dialog h3 { margin: 0 0 10px; font: 800 19px/1.35 var(--font-display); }
+.project-dialog-block p { margin: 0; color: var(--text-muted); font-size: 17px; line-height: 1.55; }
+.project-dialog :is(button, a):focus-visible { outline: 2px solid var(--copper); outline-offset: 4px; }
+
+@media (max-width: 600px) {
+  .project-dialog { width: calc(100% - 24px); max-height: calc(100dvh - 24px); }
+  .project-dialog-inner { padding: 22px; }
+  .project-dialog-grid { grid-template-columns: minmax(0, 1fr); }
+  .project-dialog-top { align-items: flex-start; }
+}
+
+/* ---------- Deep Dive (case-study link; Project 01 only) ---------- */
+.project-deep-dive { min-height: 48px; }
+.project-more .project-deep-dive { justify-self: start; }
+.project-dialog-actions { margin-top: 24px; }
+.project-deep-dive:focus-visible { outline: 2px solid var(--copper); outline-offset: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .project-deep-dive { transition: color var(--dur-feedback) ease, background-color var(--dur-feedback) ease, border-color var(--dur-feedback) ease, box-shadow var(--dur-feedback) ease; }
+  @media (hover: hover) and (pointer: fine) { .project-deep-dive:hover { box-shadow: 0 0 0 2px var(--copper); } }
+}

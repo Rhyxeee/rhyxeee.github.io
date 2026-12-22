@@ -1,0 +1,254 @@
+---
+// Native Astro adaptation of the accepted standalone demonstration (src/demonstrations/p01/crm-workflow-demonstrations.html,
+// kept byte-identical). Generated from it; content, structure, ids, aria and disclosures are unchanged. The only wording
+// changes are the two approved ones: "Review draft" -> "Synthetic Demonstration" here and "Demonstration Drafts" ->
+// "Workflow Demonstrations" in the page title. Internal development comments are not carried over.
+// Styling: styles/case-study/demonstration.css (dm- prefix, shared tokens).
+---
+
+<div class="dm-page">
+<header class="dm-masthead">
+  <p class="dm-eyebrow">CRM Workflow Management &amp; Improvement · Synthetic Demonstration</p>
+  <h1>Two concept demonstrations for lead operations</h1>
+  <p class="dm-lede">A conceptual lifecycle diagram and a small worked example of how a conflict safeguard changes active eligibility. Both use independently invented data and generic categories.</p>
+</header>
+
+<section class="dm-demo" id="lifecycle" aria-labelledby="lifecycle-h">
+  <header>
+    <p class="dm-badge">Synthetic example — for demonstration only</p>
+    <h2 id="lifecycle-h">Lead Lifecycle Diagram</h2>
+    <p class="dm-intro">A conceptual route a lead can take from intake to disposition. It is a generic illustration, not a map of any specific system. Not every record follows every step or the same route.</p>
+  </header>
+
+  <div class="dm-grid dm-roles" aria-label="Who does what">
+    <div class="dm-role"><h3>Data manager</h3><p>Supports preparation, qualification controls, workflow review and troubleshooting.</p></div>
+    <div class="dm-role"><h3>Caller</h3><p>Handles outreach and logs outcomes.</p></div>
+    <div class="dm-role dm-role--mgmt"><h3>Management (rule setter)</h3><p>Determines business rules and requirements. An input to the process, not necessarily a step in every record’s lifecycle.</p></div>
+  </div>
+
+  <div class="dm-panel">
+    <h3>Main path</h3>
+    <p class="dm-sub" style="margin-bottom:1rem">Read left to right on wide screens, top to bottom on narrow ones. Steps marked “Can branch” may leave the main path.</p>
+    <ol class="dm-flow">
+      <li class="dm-node">
+        <span class="dm-node__num"><span class="visually-hidden">Step </span>1</span>
+        <span class="dm-node__title">Lead intake</span>
+        <span class="dm-node__desc">A lead arrives from a source.</span>
+        <span class="dm-node__owner"><span class="dm-tag">Data manager</span></span>
+      </li>
+      <li class="dm-node">
+        <span class="dm-node__num"><span class="visually-hidden">Step </span>2</span>
+        <span class="dm-node__title">Data preparation and verification</span>
+        <span class="dm-node__desc">Property and owner details are checked and prepared.</span>
+        <span class="dm-node__flag">Can branch → Branch A</span>
+        <span class="dm-node__owner"><span class="dm-tag">Data manager</span></span>
+      </li>
+      <li class="dm-node">
+        <span class="dm-node__num"><span class="visually-hidden">Step </span>3</span>
+        <span class="dm-node__title">CRM record</span>
+        <span class="dm-node__desc">The lead is organized as a record.</span>
+        <span class="dm-node__owner"><span class="dm-tag">Data manager</span></span>
+      </li>
+      <li class="dm-node">
+        <span class="dm-node__num"><span class="visually-hidden">Step </span>4</span>
+        <span class="dm-node__title">Contact preparation</span>
+        <span class="dm-node__desc">Contact details are researched and prepared.</span>
+        <span class="dm-node__flag">Can branch → Branch B</span>
+        <span class="dm-node__owner"><span class="dm-tag">Data manager</span></span>
+      </li>
+      <li class="dm-node">
+        <span class="dm-node__num"><span class="visually-hidden">Step </span>5</span>
+        <span class="dm-node__title">Eligibility review</span>
+        <span class="dm-node__desc">Checked against the requirements set by management.</span>
+        <span class="dm-node__flag">Can branch → Branch C</span>
+        <span class="dm-node__owner"><span class="dm-tag">Data manager</span></span>
+      </li>
+      <li class="dm-node">
+        <span class="dm-node__num"><span class="visually-hidden">Step </span>6</span>
+        <span class="dm-node__title">Caller handoff — only if eligible</span>
+        <span class="dm-node__desc">An eligible record is made available to a caller. Handoff is not itself contact.</span>
+        <span class="dm-node__owner"><span class="dm-tag">Data manager</span> → <span class="dm-tag dm-tag--caller">Caller</span></span>
+      </li>
+      <li class="dm-node">
+        <span class="dm-node__num"><span class="visually-hidden">Step </span>7</span>
+        <span class="dm-node__title">Follow-up and disposition</span>
+        <span class="dm-node__desc">Outcomes are logged. Resolved dispositions may leave the active queue.</span>
+        <span class="dm-node__owner"><span class="dm-tag dm-tag--caller">Caller</span></span>
+      </li>
+    </ol>
+  </div>
+
+  <div class="dm-panel">
+    <h3>Branches off the main path</h3>
+    <p class="dm-sub" style="margin-bottom:1rem">Dashed boxes are off the main path. A record in any branch stays out of outreach until its blocking condition is resolved.</p>
+    <div class="dm-grid dm-branches">
+      <article class="dm-branch" aria-labelledby="bA">
+        <span class="dm-label">Branch A · from step 2</span>
+        <h4 id="bA">Research or correction</h4>
+        <dl>
+          <dt>Trigger</dt><dd>Information is insufficient or uncertain.</dd>
+          <dt>Outreach</dt><dd>Not in outreach while unresolved.</dd>
+          <dt>Re-evaluate when</dt><dd>The information gap is resolved.</dd>
+          <dt>Re-enters at</dt><dd>Step 2, then continues along the main path.</dd>
+        </dl>
+      </article>
+      <article class="dm-branch" aria-labelledby="bB">
+        <span class="dm-label">Branch B · from step 4</span>
+        <h4 id="bB">Excluded from outreach</h4>
+        <dl>
+          <dt>Trigger</dt><dd>Contact is not cleared.</dd>
+          <dt>Outreach</dt><dd>Excluded until legitimately cleared.</dd>
+          <dt>Re-evaluate when</dt><dd>Contact is legitimately cleared.</dd>
+          <dt>Re-enters at</dt><dd>Step 5, eligibility review.</dd>
+        </dl>
+      </article>
+      <article class="dm-branch" aria-labelledby="bC">
+        <span class="dm-label">Branch C · from step 5</span>
+        <h4 id="bC">Hold / review or resolution</h4>
+        <dl>
+          <dt>Trigger</dt><dd>Review is pending, eligibility competes with another list, or both.</dd>
+          <dt>Outreach</dt><dd>Not in outreach while any blocker is unresolved.</dd>
+          <dt>Re-evaluate when</dt><dd>All applicable blockers are resolved. If a hold and a conflict coexist, both must be resolved first.</dd>
+          <dt>Re-enters at</dt><dd>Step 5, eligibility review.</dd>
+        </dl>
+      </article>
+    </div>
+  </div>
+
+  <div class="dm-panel dm-textalt">
+    <h3>Plain-text equivalent</h3>
+    <ol>
+      <li>Lead intake (data manager).</li>
+      <li>Data preparation and verification (data manager). If information is insufficient or uncertain, go to Branch A.</li>
+      <li>CRM record (data manager).</li>
+      <li>Contact preparation (data manager). If contact is not cleared, go to Branch B.</li>
+      <li>Eligibility review (data manager). If review is pending or eligibility competes, go to Branch C.</li>
+      <li>Caller handoff, only if the record is eligible (data manager to caller).</li>
+      <li>Follow-up and disposition (caller). Resolved dispositions may leave the active queue.</li>
+    </ol>
+    <ul>
+      <li><strong>Branch A:</strong> research or correction. When resolved, return to step 2. Until then the record stays out of outreach.</li>
+      <li><strong>Branch B:</strong> excluded from outreach until legitimately cleared. When cleared, re-evaluate at step 5.</li>
+      <li><strong>Branch C:</strong> hold/review or resolution. Re-evaluate at step 5 only when all applicable blockers are resolved; if a hold and a conflict coexist, both must be resolved first. Until then the record stays out of outreach.</li>
+      <li>Re-evaluate only when the blocking condition is resolved. Unresolved cases remain out of outreach.</li>
+      <li>Management sets requirements and business rules; it is not necessarily a step for each record. Eligibility never means automatic contact.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="dm-demo" id="eligibility" aria-labelledby="elig-h">
+  <header>
+    <p class="dm-badge">Synthetic example — for demonstration only</p>
+    <h2 id="elig-h">Synthetic Eligibility Comparison</h2>
+    <p class="dm-intro">A record can be stored in more than one list, yet be actively eligible for only one. This six-record fictional fixture shows the difference before and after a conflict safeguard. The rules and priority are invented for illustration; they are not a company rule or recommendation.</p>
+  </header>
+
+  <div class="dm-grid dm-concepts" aria-label="Terms used here">
+    <div class="dm-role"><h3>Stored membership</h3><p>Which worklists a record is saved in. Lists can overlap. The safeguard never changes it.</p></div>
+    <div class="dm-role"><h3>Active eligibility</h3><p>Which worklists a record may currently be worked from, after the prerequisites are checked.</p></div>
+    <div class="dm-role dm-role--mgmt"><h3>Not shown here</h3><p>Record assignment, task assignment and actual outreach are separate things. This example involves no contact activity.</p></div>
+  </div>
+
+  <div class="dm-panel">
+    <h3>Fictional rules</h3>
+    <p class="dm-sub" style="margin-bottom:.6rem">A record is a candidate for a worklist only if <strong>all four</strong> are true. Unknown or failed prerequisites block eligibility.</p>
+    <ol class="dm-rulelist">
+      <li>It is a member of that worklist.</li>
+      <li>Required data is verified.</li>
+      <li>Contact is cleared for this example. (“Cleared” is a fictional input, not a legal determination.)</li>
+      <li>It is not on hold.</li>
+    </ol>
+    <div class="dm-twocol" style="margin-top:1rem">
+      <p><strong>Before the safeguard:</strong> each worklist is evaluated separately under the rules above.</p>
+      <p><strong>After the safeguard:</strong> if a record qualifies for both, it remains actively eligible only for Worklist A (an invented illustrative priority). All other candidates stay as they were. No membership is deleted.</p>
+    </div>
+  </div>
+
+  <div class="dm-panel">
+    <div class="dm-table-wrap" tabindex="0" role="region" aria-label="Inputs: six fictional properties">
+      <table class="dm-table">
+        <caption>Inputs: six fictional properties</caption>
+        <thead>
+          <tr><th scope="col">Fictional property</th><th scope="col">Stored membership</th><th scope="col">Data verified</th><th scope="col">Contact cleared</th><th scope="col">On hold</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">DEMO-001</th><td>A</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+          <tr><th scope="row">DEMO-002</th><td>B</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+          <tr><th scope="row">DEMO-003</th><td>A and B</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+          <tr><th scope="row">DEMO-004</th><td>A and B</td><td>No / unknown</td><td>Yes</td><td>No</td></tr>
+          <tr><th scope="row">DEMO-005</th><td>A</td><td>Yes</td><td>No</td><td>No</td></tr>
+          <tr><th scope="row">DEMO-006</th><td>B</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="dm-panel">
+    <div class="dm-table-wrap" tabindex="0" role="region" aria-label="Result: active eligibility before and after the safeguard">
+      <table class="dm-table">
+        <caption>Result: active eligibility before and after the safeguard</caption>
+        <thead>
+          <tr><th scope="col">Fictional property</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Reason</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">DEMO-001</th><td><span class="dm-chip">A</span></td><td><span class="dm-chip">A</span></td><td>Meets prerequisites</td></tr>
+          <tr><th scope="row">DEMO-002</th><td><span class="dm-chip">B</span></td><td><span class="dm-chip">B</span></td><td>Meets prerequisites</td></tr>
+          <tr class="dm-changed"><th scope="row">DEMO-003</th><td><span class="dm-chip dm-chip--conflict">A and B</span><span class="dm-note-changed">Conflict</span></td><td><span class="dm-chip">A</span><span class="dm-note-changed">Changed</span></td><td>Fictional priority resolves conflict</td></tr>
+          <tr><th scope="row">DEMO-004</th><td><span class="dm-chip dm-chip--none">Neither</span></td><td><span class="dm-chip dm-chip--none">Neither</span></td><td>Needs verification</td></tr>
+          <tr><th scope="row">DEMO-005</th><td><span class="dm-chip dm-chip--none">Neither</span></td><td><span class="dm-chip dm-chip--none">Neither</span></td><td>Contact not cleared</td></tr>
+          <tr><th scope="row">DEMO-006</th><td><span class="dm-chip dm-chip--none">Neither</span></td><td><span class="dm-chip dm-chip--none">Neither</span></td><td>Pending review</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="dm-footnote">DEMO-004 is stored in both lists but unverified, so it qualifies for neither. Storing a record in a list never makes it eligible.</p>
+  </div>
+
+  <div class="dm-twocol">
+    <section class="dm-panel dm-cmp" aria-labelledby="cmp-before">
+      <h3 id="cmp-before">Before safeguard <span class="dm-sub">4 active memberships</span></h3>
+      <ul class="dm-wl">
+        <li><span class="dm-name">Worklist A</span><span class="dm-mono">DEMO-001, DEMO-003</span><span class="dm-count">2 properties</span></li>
+        <li><span class="dm-name">Worklist B</span><span class="dm-mono">DEMO-002, DEMO-003</span><span class="dm-count">2 properties</span></li>
+      </ul>
+      <p class="dm-excl"><strong>Conflict:</strong> DEMO-003 is active in both lists. <strong>Excluded:</strong> DEMO-004, DEMO-005, DEMO-006.</p>
+    </section>
+    <section class="dm-panel dm-cmp" aria-labelledby="cmp-after">
+      <h3 id="cmp-after">After safeguard <span class="dm-sub">3 active memberships</span></h3>
+      <ul class="dm-wl">
+        <li><span class="dm-name">Worklist A</span><span class="dm-mono">DEMO-001, DEMO-003</span><span class="dm-count">2 properties</span></li>
+        <li><span class="dm-name">Worklist B</span><span class="dm-mono">DEMO-002</span><span class="dm-count">1 property</span></li>
+      </ul>
+      <p class="dm-excl"><strong>Conflict:</strong> none. <strong>Excluded:</strong> DEMO-004, DEMO-005, DEMO-006 (unchanged).</p>
+    </section>
+  </div>
+
+  <div class="dm-panel">
+    <div class="dm-table-wrap" tabindex="0" role="region" aria-label="Reconciliation of counts">
+      <table class="dm-table">
+        <caption>Reconciliation of counts</caption>
+        <thead>
+          <tr><th scope="col">Measure</th><th scope="col" class="dm-num">Before</th><th scope="col" class="dm-num">After</th></tr>
+        </thead>
+        <tbody>
+          <tr class="dm-group"><th scope="rowgroup" colspan="3">Unique properties</th></tr>
+          <tr><th scope="row" class="dm-label">Distinct stored properties</th><td class="dm-num">6</td><td class="dm-num">6</td></tr>
+          <tr><th scope="row" class="dm-label">With shared membership (A and B)</th><td class="dm-num">2</td><td class="dm-num">2</td></tr>
+          <tr><th scope="row" class="dm-label">Distinct eligible properties</th><td class="dm-num">3</td><td class="dm-num">3</td></tr>
+          <tr><th scope="row" class="dm-label">Excluded properties</th><td class="dm-num">3</td><td class="dm-num">3</td></tr>
+        </tbody>
+        <tbody>
+          <tr class="dm-group"><th scope="rowgroup" colspan="3">List memberships (one property can count in more than one list)</th></tr>
+          <tr><th scope="row" class="dm-label">Stored list memberships</th><td class="dm-num">8</td><td class="dm-num">8</td></tr>
+          <tr class="dm-changed"><th scope="row" class="dm-label">Active worklist memberships</th><td class="dm-num">4</td><td class="dm-num">3</td></tr>
+          <tr class="dm-changed"><th scope="row" class="dm-label">Conflicting active memberships</th><td class="dm-num">1</td><td class="dm-num">0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="dm-footnote">Before the safeguard, 4 active memberships cover only 3 unique properties because DEMO-003 counts once in each list. After it, memberships and unique properties are both 3. These counts come from the fictional fixture above. They are not performance metrics and do not describe observed duplicate outreach.</p>
+  </div>
+</section>
+
+<footer class="dm-pagefoot">
+  <p>Both demonstrations are synthetic and illustrate concepts only. They are not screenshots of a real CRM, do not describe real results, and do not prove that any safeguard eliminates duplicate calls.</p>
+</footer>
+</div>

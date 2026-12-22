@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>KPI Tracking &amp; Reporting — synthetic preview</title>
+<style>
+body{margin:0}
+.kt{--bg:#fbfaf6;--fg:#1d1c19;--mut:#5d5950;--line:#d8d3c6;--card:#ffffff;--acc:#0b57d0;
+--in-bg:#fff2cc;--in-fg:#1f4e9e;--calc-bg:#ebeae6;--miss-bg:#ffc000;--miss-fg:#1d1c19;--zero-bg:#bdd7ee;--zero-fg:#10263a;--sub:#dedcd5;
+color-scheme:light dark;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:clamp(1rem,4vw,2.5rem)}
+@media (prefers-color-scheme:dark){.kt{--bg:#13120f;--fg:#ece8dd;--mut:#b0aa9b;--line:#3a372f;--card:#1b1a16;--acc:#8ab4ff;
+--in-bg:#3b3318;--in-fg:#a9c8ff;--calc-bg:#2a2924;--miss-bg:#8a5a00;--miss-fg:#fff3d6;--zero-bg:#1d3a52;--zero-fg:#d6ebff;--sub:#37352e}}
+.kt *,.kt *::before,.kt *::after{box-sizing:border-box}
+.kt-wrap{max-width:62rem;margin:0 auto}
+.kt-banner{display:inline-block;margin:0 0 1rem;padding:.35rem .8rem;border:2px solid var(--miss-bg);background:var(--miss-bg);color:var(--miss-fg);font:700 .85rem/1.3 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.04em;text-transform:uppercase;border-radius:3px}
+.kt h1,.kt h2{font-family:Georgia,"Times New Roman",serif;font-weight:700;line-height:1.2;margin:0}
+.kt h1{font-size:clamp(1.7rem,5vw,2.5rem);letter-spacing:-.01em}
+.kt h2{font-size:1.25rem;margin:2rem 0 .3rem}
+.kt-lede{color:var(--mut);max-width:44rem;margin:.6rem 0 0}
+.kt-steps{list-style:none;margin:1.5rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.75rem;counter-reset:s}
+.kt-steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.7rem .9rem;font-size:.92rem}
+.kt-steps li::before{content:counter(s);display:inline-block;font:700 .85rem ui-monospace,Consolas,monospace;color:var(--acc);margin-right:.5rem}
+.kt-steps strong{display:block}
+.kt-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5rem,1fr));gap:.75rem;margin:1.5rem 0 0}
+.kt-stat{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:6px;padding:.7rem .9rem}
+.kt-stat b{display:block;font:700 1.9rem/1.1 ui-monospace,SFMono-Regular,Consolas,monospace}
+.kt-stat span{display:block;font-size:.82rem;color:var(--mut);margin-top:.25rem}
+.kt-key{display:flex;flex-wrap:wrap;gap:.5rem 1rem;list-style:none;margin:1rem 0 0;padding:0;font-size:.85rem}
+.kt-key li{display:flex;align-items:center;gap:.4rem}
+.kt-sw{display:inline-block;min-width:2rem;padding:.05rem .35rem;border:1px solid var(--line);text-align:center;font:600 .8rem ui-monospace,Consolas,monospace}
+.kt-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--card);margin-top:.6rem}
+.kt-scroll:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.kt table{border-collapse:collapse;width:100%;min-width:34rem;font-size:.9rem}
+.kt caption{text-align:left;padding:.6rem .8rem;font-weight:600;font-size:.9rem;caption-side:top;position:sticky;left:0;width:min(100%,calc(100vw - 4rem - 2px));white-space:normal}
+.kt th,.kt td{padding:.4rem .6rem;border-top:1px solid var(--line);text-align:center;font-variant-numeric:tabular-nums}
+.kt thead th{background:var(--fg);color:var(--bg);font-size:.78rem;line-height:1.25;font-weight:600}
+.kt tbody th,.kt tfoot th{text-align:left;font-weight:600;white-space:nowrap;background:var(--card);position:sticky;left:0}
+.kt td{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.kt .kt-in,.kt .kt-sw.kt-in{background:var(--in-bg);color:var(--in-fg)}
+.kt .kt-calc,.kt .kt-sw.kt-calc{background:var(--calc-bg);color:var(--fg)}
+.kt .kt-zero{background:var(--zero-bg);color:var(--zero-fg);font-weight:700;box-shadow:inset 0 0 0 2px var(--zero-fg)}
+.kt .kt-miss{background:repeating-linear-gradient(45deg,var(--miss-bg) 0 5px,transparent 5px 10px);color:var(--fg);font-weight:700;box-shadow:inset 0 0 0 2px var(--miss-bg)}
+.kt .kt-sub th,.kt .kt-sub td{background:var(--sub);font-weight:700}
+.kt .kt-grand th,.kt .kt-grand td{background:var(--sub);font-weight:700;border-top:2px solid var(--fg)}
+.kt tfoot th,.kt tfoot td{border-top:2px solid var(--fg)}
+.kt tfoot tr+tr th,.kt tfoot tr+tr td{border-top:1px solid var(--line)}
+.kt-note{font-size:.85rem;color:var(--mut);margin:.7rem 0 0;max-width:46rem}
+.kt-hint{display:none;font-size:.8rem;color:var(--mut);margin:.5rem 0 0}
+.kt-foot{margin-top:2rem;padding-top:.8rem;border-top:1px solid var(--line);font-size:.8rem;color:var(--mut)}
+.kt-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.kt td{position:relative}
+@media (max-width:40rem){.kt-hint{display:block}}
+@media (max-width:30rem){.kt{font-size:15px}.kt-stat b{font-size:1.6rem}}
+@media print{.kt{--bg:#fff;--fg:#000;--card:#fff}}
+</style>
+</head>
+<body>
+<section class="kt" aria-labelledby="kt-title">
+<div class="kt-wrap">
+<p class="kt-banner">Synthetic example — for demonstration only</p>
+<h1 id="kt-title">KPI Tracking &amp; Reporting Improvements</h1>
+<p class="kt-lede">A small, fictional illustration of a collection-reporting workflow: counts are typed in by hand, summaries are calculated by formulas, and a completeness check shows what has not yet been submitted. Fictional counties, invented numbers, no real data.</p>
+
+<ol class="kt-steps" aria-label="Workflow">
+<li><strong>Enter counts manually</strong>Daily entries by county and category go into the input grid.</li>
+<li><strong>Formula-driven summaries</strong>Recorded subtotals by week, calendar month and category are calculated.</li>
+<li><strong>Review submission completeness</strong>An illustrative Friday check shows missing entries by day and period.</li>
+</ol>
+
+<div class="kt-stats" role="group" aria-label="Headline figures from the baseline fixture">
+<div class="kt-stat"><b>83</b><span>Recorded subtotal across six sampled dates — not a complete period total</span></div>
+<div class="kt-stat"><b>46/48</b><span>Entries completed (4 counties × 2 categories × 6 dates)</span></div>
+<div class="kt-stat"><b>2</b><span>Missing entries: Probate · County B on Dec 7; Foreclosure · County C on Dec 1</span></div>
+<div class="kt-stat"><b>7</b><span>Recorded zeros — a zero is a submitted entry, a blank is not</span></div>
+</div>
+
+<h2>Input grid and daily completeness</h2>
+<p class="kt-hint">On narrow screens the tables scroll sideways.</p>
+<ul class="kt-key" aria-label="Cell key">
+<li><span class="kt-sw kt-in">12</span> Manual input</li>
+<li><span class="kt-sw kt-calc">12</span> Calculated by formula</li>
+<li><span class="kt-sw kt-in kt-zero">0</span> Recorded zero (entered)</li>
+<li><span class="kt-sw kt-in kt-miss">—</span> Missing entry (blank)</li>
+</ul>
+<div class="kt-scroll" role="region" aria-label="Input grid table, scrollable" tabindex="0">
+<table>
+<caption>Full baseline grid: 8 rows × 6 sampled dates = 48 expected entries</caption>
+<thead><tr><th scope="col">Category · County</th><th scope="col"><time datetime="2026-11-30">Mon<br>Nov 30</time></th><th scope="col"><time datetime="2026-12-01">Tue<br>Dec 1</time></th><th scope="col"><time datetime="2026-12-02">Wed<br>Dec 2</time></th><th scope="col"><time datetime="2026-12-07">Mon<br>Dec 7</time></th><th scope="col"><time datetime="2026-12-08">Tue<br>Dec 8</time></th><th scope="col"><time datetime="2026-12-09">Wed<br>Dec 9</time></th></tr></thead>
+<tbody>
+<tr><th scope="row">Probate · County A</th><td class="kt-in" data-state="entered">5</td><td class="kt-in" data-state="entered">3</td><td class="kt-in" data-state="entered">4</td><td class="kt-in" data-state="entered">2</td><td class="kt-in kt-zero" data-state="zero"><span>0</span><span class="kt-vh"> recorded zero</span></td><td class="kt-in" data-state="entered">1</td></tr>
+<tr><th scope="row">Probate · County B</th><td class="kt-in" data-state="entered">2</td><td class="kt-in" data-state="entered">4</td><td class="kt-in" data-state="entered">1</td><td class="kt-in kt-miss" data-state="missing"><span aria-hidden="true">—</span><span class="kt-vh">missing entry (blank)</span></td><td class="kt-in" data-state="entered">3</td><td class="kt-in" data-state="entered">2</td></tr>
+<tr><th scope="row">Probate · County C</th><td class="kt-in" data-state="entered">3</td><td class="kt-in" data-state="entered">2</td><td class="kt-in" data-state="entered">5</td><td class="kt-in" data-state="entered">1</td><td class="kt-in" data-state="entered">2</td><td class="kt-in" data-state="entered">3</td></tr>
+<tr><th scope="row">Probate · County D</th><td class="kt-in" data-state="entered">1</td><td class="kt-in kt-zero" data-state="zero"><span>0</span><span class="kt-vh"> recorded zero</span></td><td class="kt-in" data-state="entered">2</td><td class="kt-in" data-state="entered">2</td><td class="kt-in" data-state="entered">1</td><td class="kt-in kt-zero" data-state="zero"><span>0</span><span class="kt-vh"> recorded zero</span></td></tr>
+<tr><th scope="row">Foreclosure · County A</th><td class="kt-in" data-state="entered">2</td><td class="kt-in" data-state="entered">1</td><td class="kt-in kt-zero" data-state="zero"><span>0</span><span class="kt-vh"> recorded zero</span></td><td class="kt-in" data-state="entered">3</td><td class="kt-in" data-state="entered">1</td><td class="kt-in" data-state="entered">2</td></tr>
+<tr><th scope="row">Foreclosure · County B</th><td class="kt-in kt-zero" data-state="zero"><span>0</span><span class="kt-vh"> recorded zero</span></td><td class="kt-in" data-state="entered">2</td><td class="kt-in" data-state="entered">3</td><td class="kt-in" data-state="entered">1</td><td class="kt-in" data-state="entered">2</td><td class="kt-in" data-state="entered">1</td></tr>
+<tr><th scope="row">Foreclosure · County C</th><td class="kt-in" data-state="entered">1</td><td class="kt-in kt-miss" data-state="missing"><span aria-hidden="true">—</span><span class="kt-vh">missing entry (blank)</span></td><td class="kt-in" data-state="entered">2</td><td class="kt-in kt-zero" data-state="zero"><span>0</span><span class="kt-vh"> recorded zero</span></td><td class="kt-in" data-state="entered">3</td><td class="kt-in" data-state="entered">1</td></tr>
+<tr><th scope="row">Foreclosure · County D</th><td class="kt-in" data-state="entered">3</td><td class="kt-in" data-state="entered">1</td><td class="kt-in" data-state="entered">1</td><td class="kt-in" data-state="entered">2</td><td class="kt-in kt-zero" data-state="zero"><span>0</span><span class="kt-vh"> recorded zero</span></td><td class="kt-in" data-state="entered">2</td></tr>
+</tbody>
+<tfoot>
+<tr><th scope="row">Entries completed</th><td class="kt-calc">8/8</td><td class="kt-calc">7/8</td><td class="kt-calc">8/8</td><td class="kt-calc">7/8</td><td class="kt-calc">8/8</td><td class="kt-calc">8/8</td></tr>
+<tr><th scope="row">Recorded total (day)</th><td class="kt-calc">17</td><td class="kt-calc">13</td><td class="kt-calc">18</td><td class="kt-calc">11</td><td class="kt-calc">12</td><td class="kt-calc">12</td></tr>
+</tfoot>
+</table>
+</div>
+
+<h2>Linked summary</h2>
+<div class="kt-scroll" role="region" aria-label="Summary table, scrollable" tabindex="0">
+<table>
+<caption>Recorded subtotals calculated from the grid above (all cells are formula results)</caption>
+<thead><tr><th scope="col">Category · County</th><th scope="col">Week of Nov 30</th><th scope="col">Week of Dec 7</th><th scope="col">November recorded</th><th scope="col">December recorded</th><th scope="col">All sample dates</th></tr></thead>
+<tbody>
+<tr class=""><th scope="row">Probate · County A</th><td class="kt-calc">12</td><td class="kt-calc">3</td><td class="kt-calc">5</td><td class="kt-calc">10</td><td class="kt-calc">15</td></tr>
+<tr class=""><th scope="row">Probate · County B</th><td class="kt-calc">7</td><td class="kt-calc">5</td><td class="kt-calc">2</td><td class="kt-calc">10</td><td class="kt-calc">12</td></tr>
+<tr class=""><th scope="row">Probate · County C</th><td class="kt-calc">10</td><td class="kt-calc">6</td><td class="kt-calc">3</td><td class="kt-calc">13</td><td class="kt-calc">16</td></tr>
+<tr class=""><th scope="row">Probate · County D</th><td class="kt-calc">3</td><td class="kt-calc">3</td><td class="kt-calc">1</td><td class="kt-calc">5</td><td class="kt-calc">6</td></tr>
+<tr class=""><th scope="row">Foreclosure · County A</th><td class="kt-calc">3</td><td class="kt-calc">6</td><td class="kt-calc">2</td><td class="kt-calc">7</td><td class="kt-calc">9</td></tr>
+<tr class=""><th scope="row">Foreclosure · County B</th><td class="kt-calc">5</td><td class="kt-calc">4</td><td class="kt-calc">0</td><td class="kt-calc">9</td><td class="kt-calc">9</td></tr>
+<tr class=""><th scope="row">Foreclosure · County C</th><td class="kt-calc">3</td><td class="kt-calc">4</td><td class="kt-calc">1</td><td class="kt-calc">6</td><td class="kt-calc">7</td></tr>
+<tr class=""><th scope="row">Foreclosure · County D</th><td class="kt-calc">5</td><td class="kt-calc">4</td><td class="kt-calc">3</td><td class="kt-calc">6</td><td class="kt-calc">9</td></tr>
+<tr class="kt-sub"><th scope="row">Probate subtotal</th><td class="kt-calc">32</td><td class="kt-calc">17</td><td class="kt-calc">11</td><td class="kt-calc">38</td><td class="kt-calc">49</td></tr>
+<tr class="kt-sub"><th scope="row">Foreclosure subtotal</th><td class="kt-calc">16</td><td class="kt-calc">18</td><td class="kt-calc">6</td><td class="kt-calc">28</td><td class="kt-calc">34</td></tr>
+<tr class="kt-grand"><th scope="row">Grand recorded subtotal</th><td class="kt-calc">48</td><td class="kt-calc">35</td><td class="kt-calc">17</td><td class="kt-calc">66</td><td class="kt-calc">83</td></tr>
+</tbody>
+<tfoot>
+<tr><th scope="row">Entries completed</th><td class="kt-calc">23/24</td><td class="kt-calc">23/24</td><td class="kt-calc">8/8</td><td class="kt-calc">38/40</td><td class="kt-calc">46/48</td></tr>
+</tfoot>
+</table>
+</div>
+<p class="kt-note">The 83 is the sum of recorded entries on six sampled dates; it is not a complete week or month total. November contains only one sampled date (Nov 30). Weeks start Monday; months are calendar months. Missing entries remain incomplete, and completeness shows submission, not accuracy.</p>
+
+<p class="kt-foot">Static snapshot of the baseline synthetic workbook (<code>kpi-tracker-demo.xlsx</code>). Not interactive or live-connected. No real calling data, company targets or performance claims.</p>
+</div>
+</section>
+</body>
+</html>

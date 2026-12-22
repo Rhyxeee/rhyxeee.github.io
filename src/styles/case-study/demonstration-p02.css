@@ -1,0 +1,235 @@
+/* Native styling for the Project 02 demonstration page (pd- prefix; deliberately separate from the Project 01 dm- sheet).
+   Adapted from the accepted standalone's stylesheet: same components, same responsive structure, same process semantics
+   (ready-only continuation, held return to step 4, no connector after step 5). Colour, typography, focus and shadows now come
+   from the shared homepage tokens, so the page follows the site theme (light/dark toggle) instead of the standalone's OS-only
+   dark mode. The --pd-* aliases below only rename shared tokens; no new palette is introduced.
+   Role mapping (meaning is always also carried by border style and visible text, never by colour alone):
+     application -> --support-blue, solid border + 5px top bar
+     operator    -> --copper,       dashed border
+     conceptual  -> --text-muted,   dotted border, shaded surface */
+
+.pd-shell { padding-block: 24px 80px; font-family: var(--font-body); font-size: 16px; line-height: 1.55; color: var(--text); }
+.pd-shell :is(a, button, [tabindex="0"]):focus-visible { outline: 2px solid var(--copper); outline-offset: 4px; }
+
+.pd-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.pd-nav--end { margin-top: clamp(40px, 6vw, 64px); padding-top: 28px; border-top: 1px solid var(--line-section); }
+
+.pd-page {
+  --pd-surface: var(--surface-card);
+  --pd-surface-2: var(--surface-tile);
+  --pd-ink: var(--text);
+  --pd-muted: var(--text-muted);
+  --pd-line: var(--line);
+  --pd-accent: var(--support-blue);                 /* application / automated */
+  --pd-accent-ink: var(--on-copper);
+  --pd-op: var(--copper);                           /* operator / manual */
+  --pd-op-soft: var(--copper-tint);
+  --pd-mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; /* fixture identifiers; the site has no monospace face */
+  margin-top: 24px;
+}
+.pd-page :is(h1, h2, h3, h4, h5) { margin: 0; font-family: var(--font-display); font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
+/* :where() keeps the reset at zero specificity so the sibling rhythm rules below (.pd-demo > * + *) can still apply to direct-child <p>s. */
+.pd-page :where(p, ul, ol, dl, dd, figure) { margin: 0; }
+.pd-page strong { font-weight: 600; }
+.pd-page .pd-mono { font-family: var(--pd-mono); font-size: .92em; }
+
+.pd-masthead { margin-bottom: clamp(1.5rem, 4vw, 3rem); padding-bottom: clamp(1.5rem, 4vw, 2.5rem); border-bottom: 1px solid var(--line-section); }
+.pd-eyebrow { margin-bottom: .6rem; color: var(--copper); font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.pd-masthead h1 { max-width: 24ch; font-size: clamp(1.7rem, 4.5vw, 2.6rem); }
+.pd-masthead .pd-lede { max-width: 64ch; margin-top: .9rem; color: var(--pd-muted); font-size: 1.125rem; }
+
+/* ---------- Shared base (scoped to the two sections) ---------- */
+.pd-demo { margin-bottom: clamp(2.5rem, 6vw, 4.5rem); }
+.pd-demo > header { margin-bottom: 1.5rem; }
+.pd-demo > header h2 { margin-top: .75rem; font-size: clamp(1.4rem, 3.2vw, 1.9rem); }
+.pd-demo > header .pd-intro { max-width: 68ch; margin-top: .6rem; color: var(--pd-muted); }
+.pd-demo > * + * { margin-top: 1.5rem; }
+.pd-demo > header + * { margin-top: 0; }
+.pd-demo .pd-badge {
+  display: inline-block;
+  padding: .3rem .7rem;
+  border: 2px dashed var(--pd-accent);
+  border-radius: .4rem;
+  background: var(--pd-surface);
+  color: var(--pd-accent);
+  font-size: .82rem;
+  font-weight: 600;
+}
+.pd-demo .pd-panel { padding: clamp(1rem, 2.5vw, 1.5rem); border: 1px solid var(--pd-line); border-radius: .75rem; background: var(--pd-surface); box-shadow: var(--shadow-card); }
+.pd-demo .pd-panel > h3 { margin-bottom: .6rem; font-size: 1.15rem; }
+.pd-demo .pd-sub { color: var(--pd-muted); font-size: .9rem; }
+.pd-demo .pd-grid { display: grid; gap: 1rem; }
+
+/* Role/kind chip: always carries text, so meaning is never colour-only */
+.pd-demo .pd-tag {
+  display: inline-block;
+  padding: .15rem .5rem;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  background: var(--pd-surface);
+  color: var(--pd-accent);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.pd-demo .pd-tag--application { color: var(--pd-accent); border-style: solid; }
+.pd-demo .pd-tag--operator    { color: var(--pd-op); border-style: dashed; }
+.pd-demo .pd-tag--conceptual  { color: var(--pd-muted); border-style: dotted; }
+
+/* ---------- A. Collection workflow ---------- */
+.pd-demo .pd-wf-legend { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.pd-demo .pd-wf-legend > div { display: flex; flex-direction: column; gap: .35rem; align-items: flex-start; }
+.pd-demo .pd-wf-legend p { color: var(--pd-muted); font-size: .88rem; }
+
+.pd-demo .pd-wf-stages { display: grid; gap: 2.1rem; margin: 0; padding: 0; list-style: none; }
+.pd-demo .pd-wf-stage { position: relative; min-width: 0; }
+/* Shared connector between stages. Deliberately NOT drawn after stage 5 (review decision): only the ready branch continues
+   to step 6, via its own cue below. Decoration only: no generated text. */
+.pd-demo .pd-wf-stage:not(:last-child):not([data-stage="5"])::after {
+  content: "";
+  position: absolute;
+  left: 1.5rem;
+  bottom: -1.5rem;
+  border: .6rem solid transparent;
+  border-top-color: var(--pd-muted);
+  border-bottom: 0;
+}
+.pd-demo .pd-wf-stage__head { display: flex; align-items: center; gap: .7rem; margin-bottom: .7rem; }
+.pd-demo .pd-wf-stage__head h3 { font-size: 1.2rem; }
+.pd-demo .pd-wf-num {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--pd-ink);
+  color: var(--bg);
+  font: 700 .95rem/1 var(--pd-mono);
+}
+.pd-demo .pd-wf-lanes { display: grid; gap: 1rem; }
+/* The shared page container is narrower than the standalone's 78rem, so the automated/manual pairing (1.7fr / 1fr) starts at 56rem
+   instead of 48rem: between 768 and 895px the right-hand lane would be ~250px and the Outputs sub-cards unreadably narrow.
+   The two-way decision branch (equal columns) is comfortable from 48rem. */
+@media (min-width: 48rem) {
+  .pd-demo .pd-wf-lanes--branch { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 56rem) {
+  .pd-demo .pd-wf-lanes--2 { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+}
+.pd-demo .pd-wf-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .45rem;
+  min-width: 0;
+  padding: .9rem 1rem 1rem;
+  border: 2px solid var(--pd-line);
+  border-radius: .6rem;
+  background: var(--pd-surface);
+}
+.pd-demo .pd-wf-card h4 { font-size: 1.05rem; }
+.pd-demo .pd-wf-card p { color: var(--pd-muted); font-size: .92rem; }
+.pd-demo .pd-wf-card p strong { color: var(--pd-ink); }
+.pd-demo .pd-wf-card[data-actor="application"] { border-color: var(--pd-accent); border-top-width: 5px; }
+.pd-demo .pd-wf-card[data-actor="operator"]    { border-color: var(--pd-op); border-style: dashed; background: var(--pd-surface); }
+.pd-demo .pd-wf-card[data-actor="conceptual"]  { border-color: var(--pd-muted); border-style: dotted; background: var(--pd-surface-2); }
+.pd-demo .pd-wf-subcards { display: grid; gap: .75rem; width: 100%; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr)); }
+.pd-demo .pd-wf-subcard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .3rem;
+  min-width: 0;
+  padding: .7rem .8rem;
+  border: 1px solid var(--pd-line);
+  border-radius: .45rem;
+  background: var(--pd-surface-2);
+}
+.pd-demo .pd-wf-question {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem .75rem;
+  margin-bottom: 1rem;
+  padding: .8rem 1rem;
+  border: 2px dashed var(--pd-op);
+  border-radius: .6rem;
+  background: var(--pd-op-soft);
+  color: var(--pd-ink);
+}
+.pd-demo .pd-wf-question p { font-weight: 600; }
+.pd-demo .pd-wf-card .pd-wf-return,
+.pd-demo .pd-wf-card .pd-wf-continue { display: inline-block; padding: .25rem .6rem; border-radius: .35rem; font-size: .88rem; font-weight: 600; }
+.pd-demo .pd-wf-card .pd-wf-return   { border: 2px dashed var(--pd-op); background: var(--pd-op-soft); color: var(--pd-op); }   /* held: back up to step 4 */
+.pd-demo .pd-wf-card .pd-wf-continue { border: 2px solid var(--pd-op); background: var(--pd-op); color: var(--on-copper); }     /* ready: on to step 6 */
+.pd-demo .pd-wf-card[data-node="ready"] { position: relative; }
+/* Arrow leaving the ready card only (decoration, no text). The held card has no forward arrow. */
+.pd-demo .pd-wf-card[data-node="ready"]::after {
+  content: "";
+  position: absolute;
+  left: 1.5rem;
+  bottom: -1.5rem;
+  border: .6rem solid transparent;
+  border-top-color: var(--pd-op);
+  border-bottom: 0;
+}
+
+.pd-demo .pd-wf-equiv ol { display: grid; gap: .45rem; max-width: 80ch; padding-left: 1.3rem; }
+.pd-demo .pd-wf-note { max-width: 80ch; color: var(--pd-muted); font-size: .9rem; }
+
+/* ---------- B. Original-to-Cleaned comparison ---------- */
+.pd-demo .pd-cmp-rules { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+.pd-demo .pd-cmp-rules ul { display: grid; gap: .35rem; padding-left: 1.2rem; font-size: .95rem; }
+.pd-demo .pd-cmp-legend { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; color: var(--pd-muted); font-size: .9rem; }
+.pd-demo .pd-cmp-dash {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2rem;
+  padding: 0 .4rem;
+  border: 1px dashed var(--pd-muted);
+  border-radius: .3rem;
+  color: var(--pd-ink);
+  font-weight: 700;
+}
+/* 23rem (standalone: 21rem): the shared container is narrower, and three-column tables below ~368px wrap every value. */
+.pd-demo .pd-cmp-records { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr)); }
+.pd-demo .pd-cmp-record {
+  display: flex;
+  flex-direction: column;
+  gap: .8rem;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--pd-line);
+  border-radius: .75rem;
+  background: var(--pd-surface);
+  box-shadow: var(--shadow-card);
+}
+.pd-demo .pd-cmp-record header { display: flex; flex-direction: column; gap: .4rem; align-items: flex-start; }
+.pd-demo .pd-cmp-record h4 { font-size: 1.2rem; }
+.pd-demo .pd-cmp-status { display: inline-flex; gap: .45rem; align-items: baseline; padding: .3rem .6rem; border-radius: .4rem; font-size: .9rem; font-weight: 600; }
+.pd-demo .pd-cmp-status--ready { border: 2px solid var(--pd-accent); background: var(--pd-accent); color: var(--pd-accent-ink); }
+.pd-demo .pd-cmp-status--hold  { border: 2px dashed var(--pd-op); background: var(--pd-op-soft); color: var(--pd-op); }
+
+.pd-demo table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.pd-demo caption { text-align: left; }
+.pd-demo th, .pd-demo td { padding: .5rem; border-bottom: 1px solid var(--pd-line); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.pd-demo thead th { border-bottom: 2px solid var(--pd-ink); color: var(--pd-muted); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; overflow-wrap: normal; hyphens: none; }
+.pd-demo tbody th { width: 5.2rem; font-weight: 600; }
+.pd-demo .pd-val { display: block; font-family: var(--pd-mono); font-size: .9em; }
+.pd-demo .pd-note { display: block; margin-top: .15rem; color: var(--pd-muted); font-size: .78rem; }
+.pd-demo .pd-is-empty .pd-cmp-dash { font-family: var(--font-body); }
+
+.pd-demo .pd-cmp-review { display: grid; gap: .5rem; padding-top: .8rem; border-top: 1px solid var(--pd-line); }
+.pd-demo .pd-cmp-review dt { color: var(--pd-muted); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; }
+.pd-demo .pd-cmp-review dd { font-size: .93rem; }
+.pd-demo .pd-cmp-count { margin-top: .8rem; font-size: 1rem; }
+.pd-demo .pd-cmp-count strong { font-family: var(--pd-mono); }
+.pd-demo .pd-cmp-fictional-postal { margin-top: .6rem; }
+.pd-demo .pd-cmp-explain { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+.pd-demo .pd-cmp-explain h3 { margin-bottom: .4rem; font-size: 1.05rem; }
+.pd-demo .pd-cmp-explain p { color: var(--pd-muted); font-size: .93rem; }
+.pd-demo .pd-cmp-summary-wrap { overflow-x: auto; }
+.pd-demo .pd-cmp-summary th, .pd-demo .pd-cmp-summary td { overflow-wrap: break-word; }
+.pd-demo .pd-cmp-summary tbody th { width: auto; white-space: nowrap; }

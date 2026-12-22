@@ -1,0 +1,68 @@
+---
+import { projects, projectTitle, sectionIds } from '../../data/homepage';
+---
+
+<section class="work-section" id={sectionIds.projects} aria-labelledby="projects-heading" tabindex="-1">
+  <div class="work-inner">
+    <div class="work-heading-row">
+      <h2 class="section-title" id="projects-heading">Featured <span>Projects</span></h2>
+    </div>
+
+    <div class="work-projects">
+      {projects.map((p) => {
+        const title = projectTitle(p);
+        return (
+          <article class="work-item" aria-labelledby={`project-title-${p.id}`} data-project={p.id}>
+            <div class="work-visual" role="group" aria-label={`Illustrative workflow for ${title}`}>
+              <div class="diagram-grid" aria-hidden="true"></div>
+              <div class="work-flow">
+                {p.diagram.map((step, i) => (
+                  <>
+                    {i > 0 && <span class="work-connector" aria-hidden="true">↓</span>}
+                    <div class="work-node">
+                      <span class="node-index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                      <span>{step}</span>
+                    </div>
+                  </>
+                ))}
+              </div>
+              <small>Illustrative workflow</small>
+            </div>
+
+            <div class="work-copy">
+              <p class="work-status"><span aria-hidden="true"></span>{p.status}</p>
+              <h3 id={`project-title-${p.id}`}>
+                {p.title.before}<span class="project-accent">{p.title.accent}</span>{p.title.after}
+              </h3>
+              <p class="work-desc">{p.description}</p>
+              <button
+                class="project-preview-trigger"
+                type="button"
+                data-project={p.id}
+                aria-haspopup="dialog"
+                aria-label={`Preview project: ${title}`}
+              >
+                Preview Project <span aria-hidden="true">↗</span>
+              </button>
+              <div class="project-more" data-project-content={p.id}>
+                <div>
+                  <h4>My contribution</h4>
+                  <p data-field="contribution">{p.contribution}</p>
+                </div>
+                <div>
+                  <h4>How it works</h4>
+                  <p data-field="workflow">{p.workflow}</p>
+                </div>
+                {p.caseStudy && (
+                  <a class="action project-deep-dive" href={p.caseStudy.href} aria-label={`Deep Dive: ${title} case study`}>
+                    Deep Dive <span aria-hidden="true">→</span>
+                  </a>
+                )}
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>

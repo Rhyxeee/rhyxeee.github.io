@@ -1,0 +1,124 @@
+/* P05 demonstration. All colours and typography use the shared site tokens. */
+.p5-shell {
+  max-width: 52rem;
+  padding-block: 24px 80px;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.p5-shell :is(a, button, input, summary):focus-visible {
+  outline: 2px solid var(--copper);
+  outline-offset: 4px;
+}
+
+.p5-checklist { margin-top: 24px; min-width: 0; overflow-wrap: break-word; }
+.p5-checklist :where(p, h1, h2, h3, ul) { margin: 0; }
+.p5-checklist :is(h1, h2, h3) {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.p5-eyebrow {
+  color: var(--copper);
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  margin-bottom: .6rem;
+}
+
+.p5-banner {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: .3rem .7rem;
+  border: 2px dashed var(--support-blue);
+  border-radius: .4rem;
+  background: var(--surface-card);
+  color: var(--support-blue);
+  font-weight: 600;
+  font-size: .88rem;
+}
+
+.p5-checklist h1 { font-size: clamp(1.7rem, 4.5vw, 2.6rem); max-width: 24ch; }
+.p5-lede { margin-top: .9rem; color: var(--text-muted); font-size: 1.125rem; }
+.p5-notice {
+  margin-top: 1rem;
+  border-left: 2px solid var(--support-blue);
+  background: var(--surface-card);
+  color: var(--text-muted);
+  padding: .75rem 1rem;
+  font-size: .95rem;
+}
+.p5-notice p + p { margin-top: .6rem; }
+
+.p5-checklist h2 { margin: 2rem 0 .75rem; font-size: 1.5rem; }
+.p5-progress {
+  padding: 1rem;
+  background: var(--surface-card);
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+}
+.p5-summary { color: var(--text); font-weight: 600; margin-bottom: .6rem; }
+.p5-progress progress {
+  display: block;
+  width: 100%;
+  height: .75rem;
+  border: 0;
+  border-radius: .4rem;
+  overflow: hidden;
+  accent-color: var(--copper);
+  background: var(--surface-tile);
+}
+.p5-progress progress::-webkit-progress-bar { background: var(--surface-tile); }
+.p5-progress progress::-webkit-progress-value { background: var(--copper); }
+.p5-progress progress::-moz-progress-bar { background: var(--copper); }
+
+.p5-group { margin-top: 1.5rem; }
+.p5-group h3 { font-size: 1.12rem; margin-bottom: .65rem; }
+.p5-tasks { list-style: none; padding: 0; display: grid; gap: .65rem; }
+.p5-task {
+  min-width: 0;
+  padding: .85rem 1rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--line-strong);
+  border-radius: .45rem;
+  background: var(--surface-card);
+}
+.p5-task[data-done="true"] {
+  border-left-color: var(--copper);
+  background: color-mix(in srgb, var(--copper) 8%, var(--surface-card));
+}
+.p5-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .35rem 1rem; }
+.p5-label { display: flex; align-items: center; gap: .65rem; min-width: 0; cursor: pointer; font-weight: 600; }
+.p5-label input {
+  flex: 0 0 auto;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin: 0;
+  accent-color: var(--copper);
+  cursor: pointer;
+}
+.p5-label input:disabled { cursor: default; }
+.p5-task[data-done="true"] .p5-task-name { text-decoration: line-through; }
+.p5-meta { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; color: var(--text-muted); font-size: .85rem; }
+.p5-status { font-weight: 600; color: var(--text-muted); }
+.p5-task[data-done="true"] .p5-status { color: var(--copper); }
+.p5-task details { margin-top: .45rem; }
+.p5-task summary { width: fit-content; cursor: pointer; color: var(--support-blue); font-size: .92rem; font-weight: 600; }
+.p5-note { margin-top: .5rem; padding: .6rem .75rem; background: var(--surface-tile); color: var(--text-body); font-size: .92rem; }
+.p5-note span { display: block; color: var(--text-muted); font-size: .8rem; font-weight: 600; }
+
+.p5-reset { margin-top: 1.5rem; }
+.p5-reset button { border: 0; min-height: 44px; font-family: var(--font-body); font-size: 1rem; cursor: pointer; }
+.p5-reset p, .p5-foot { color: var(--text-muted); font-size: .92rem; margin-top: .65rem; }
+.p5-foot { margin-top: 1.5rem; padding-top: .85rem; border-top: 1px solid var(--line-section); }
+.p5-return-end { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line-section); }
+
+@media (max-width: 480px) {
+  .p5-task { padding: .75rem; }
+  .p5-row { align-items: flex-start; flex-direction: column; }
+  .p5-meta, .p5-task details { margin-left: 1.85rem; }
+}

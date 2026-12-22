@@ -1,0 +1,65 @@
+---
+// Opt-in connected vertical workflow (Project 03, owner-approved DP-3). Used instead of the card grid only when a workflow
+// section carries `connected` data; Projects 01 and 02 keep the grid unchanged.
+// Styling: styles/case-study/connected-workflow.css. It is imported by the page that opts in (not here), because Astro would otherwise
+// add the stylesheet to every page that renders DetailedCaseStudy, changing the accepted P01/P02 output.
+//
+// Process semantics (conceptual presentation, not production rules):
+//  - steps 1-3 carry a sequential connector to the next step (data-connects="next");
+//  - step 4 has NO unconditional connector: it hosts an illustrative review decision, and only the ready branch continues to
+//    step 5 through its own connector (.cs-cw-ready-link, decorative, drawn inside the ready branch only);
+//  - the held branch never connects to step 5 and implies no automatic resolution.
+// Reading order is DOM order: step headings, descriptions, then the decision (ready branch, then held branch).
+import type { WorkflowCard, ConnectedWorkflow } from '../../data/case-studies/types';
+
+interface Props {
+  cards: WorkflowCard[];
+  connected: ConnectedWorkflow;
+}
+const { cards, connected: flow } = Astro.props;
+if (flow.steps.length !== cards.length) throw new Error('ConnectedWorkflow: one step entry is required per workflow card');
+const { decision } = flow;
+const connects = (i: number) => (i < decision.stepIndex ? 'next' : i === decision.stepIndex ? 'ready-only' : 'end');
+---
+
+<div class="cs-cw" data-cs-connected>
+  <p class="cs-cw-disclosure">{flow.disclosure}</p>
+  <ol class="cs-cw-steps" role="list">
+    {cards.map((card, i) => {
+      const step = flow.steps[i];
+      return (
+        <li class="cs-cw-step" data-step={i + 1} data-actor={step.actor} data-connects={connects(i)}>
+          <span class="cs-cw-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <div class="cs-cw-card">
+            <span class="cs-cw-tag">{step.tag}</span>
+            <h3>{card.title}</h3>
+            <p>{card.text}</p>
+            {step.manualNote && (
+              <div class="cs-cw-manual" data-node="manual-collection">
+                <span class="cs-cw-tag cs-cw-tag--manual">{step.manualNote.label}</span>
+                <p>{step.manualNote.text}</p>
+              </div>
+            )}
+            {i === decision.stepIndex && (
+              <div class="cs-cw-decision" role="group" aria-labelledby="cs-cw-decision-title">
+                <h4 id="cs-cw-decision-title">{decision.heading}</h4>
+                <p class="cs-cw-decision-note">{decision.note}</p>
+                <div class="cs-cw-branches">
+                  <div class="cs-cw-branch cs-cw-branch--ready" data-branch="ready">
+                    <h5>{decision.ready.title}</h5>
+                    <p>{decision.ready.text}</p>
+                    <span class="cs-cw-ready-link" data-link="ready-to-next" aria-hidden="true" />
+                  </div>
+                  <div class="cs-cw-branch cs-cw-branch--held" data-branch="held">
+                    <h5>{decision.held.title}</h5>
+                    <p>{decision.held.text}</p>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        </li>
+      );
+    })}
+  </ol>
+</div>

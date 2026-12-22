@@ -1,0 +1,16 @@
+---
+interface Props {
+  id: string;
+  kicker: string;
+  heading: string;
+  /** Animate the section's parts separately (used by sections with cards). */
+  parts?: boolean;
+}
+const { id, kicker, heading, parts = false } = Astro.props;
+---
+
+<section id={id} tabindex="-1" data-cs-parts={parts ? '' : undefined}>
+  <span class="cs-section-no">{kicker}</span>
+  <h2>{heading}</h2>
+  <slot />
+</section>

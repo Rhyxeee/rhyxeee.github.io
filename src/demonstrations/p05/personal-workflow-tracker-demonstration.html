@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Personal Daily Workflow Tracker — synthetic demonstration</title>
+<style>
+/* All rules are scoped to #workflow-demo so the section can be dropped into another page. */
+#workflow-demo {
+  --wfd-bg: #f7f5ef;
+  --wfd-surface: #ffffff;
+  --wfd-ink: #1c1d21;
+  --wfd-muted: #53565f;
+  --wfd-rule: #cfcabd;
+  --wfd-accent: #1d4ed8;
+  --wfd-done-bg: #e2f1e8;
+  --wfd-done-ink: #0b5a3f;
+  --wfd-done-rule: #1f7a57;
+  --wfd-warn-bg: #fff3d6;
+  --wfd-warn-rule: #8a5a00;
+  --wfd-focus: #1d4ed8;
+  box-sizing: border-box;
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 2rem;
+  background: var(--wfd-bg);
+  color: var(--wfd-ink);
+  font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overflow-wrap: anywhere;
+}
+@media (prefers-color-scheme: dark) {
+  #workflow-demo {
+    --wfd-bg: #14161b;
+    --wfd-surface: #1d2027;
+    --wfd-ink: #ecebe5;
+    --wfd-muted: #b0b3bd;
+    --wfd-rule: #3b404b;
+    --wfd-accent: #8fb0ff;
+    --wfd-done-bg: #1b3128;
+    --wfd-done-ink: #8fe0ba;
+    --wfd-done-rule: #4fb487;
+    --wfd-warn-bg: #3a2f12;
+    --wfd-warn-rule: #e0b44a;
+    --wfd-focus: #a9c1ff;
+  }
+}
+#workflow-demo *, #workflow-demo *::before, #workflow-demo *::after { box-sizing: border-box; }
+
+#workflow-demo .wfd-badge {
+  display: inline-block;
+  margin: 0 0 .75rem;
+  padding: .25rem .6rem;
+  border: 2px solid var(--wfd-warn-rule);
+  background: var(--wfd-warn-bg);
+  font: 700 .8rem/1.3 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+#workflow-demo h1 {
+  margin: 0 0 .5rem;
+  font: 700 clamp(1.6rem, 6vw, 2.3rem)/1.15 Georgia, "Times New Roman", serif;
+  letter-spacing: -.01em;
+}
+#workflow-demo h2 {
+  margin: 0 0 .5rem;
+  font: 700 .8rem/1.3 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--wfd-muted);
+}
+#workflow-demo h3 {
+  margin: 0;
+  padding: .5rem 0 .35rem;
+  border-bottom: 2px solid var(--wfd-ink);
+  font: 700 1.15rem/1.3 Georgia, "Times New Roman", serif;
+}
+#workflow-demo p { margin: 0 0 .6rem; }
+#workflow-demo .wfd-lede { color: var(--wfd-muted); max-width: 40rem; }
+#workflow-demo .wfd-notice {
+  margin: 0 0 1rem;
+  padding: .6rem .8rem;
+  border-left: 4px solid var(--wfd-accent);
+  background: var(--wfd-surface);
+}
+#workflow-demo .wfd-notice p:last-child { margin-bottom: 0; }
+#workflow-demo noscript .wfd-notice { border-left-color: var(--wfd-warn-rule); background: var(--wfd-warn-bg); }
+
+/* Progress panel (revealed by JS; hidden without it) */
+#workflow-demo .wfd-progress {
+  margin: 0 0 1.25rem;
+  padding: .85rem 1rem;
+  border: 1px solid var(--wfd-rule);
+  background: var(--wfd-surface);
+}
+#workflow-demo .wfd-progress[hidden], #workflow-demo .wfd-reset-block[hidden] { display: none; }
+#workflow-demo .wfd-summary { margin: 0 0 .5rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+#workflow-demo .wfd-resetmsg { display: block; margin-top: .15rem; font-weight: 400; color: var(--wfd-muted); }
+#workflow-demo progress.wfd-meter {
+  display: block;
+  width: 100%;
+  height: .9rem;
+  border: 1px solid var(--wfd-ink);
+  border-radius: 0;
+  background: var(--wfd-bg);
+  color: var(--wfd-done-rule);
+  -webkit-appearance: none;
+  appearance: none;
+}
+#workflow-demo progress.wfd-meter::-webkit-progress-bar { background: var(--wfd-bg); }
+#workflow-demo progress.wfd-meter::-webkit-progress-value { background: var(--wfd-done-rule); }
+#workflow-demo progress.wfd-meter::-moz-progress-bar { background: var(--wfd-done-rule); }
+
+/* Groups and rows */
+#workflow-demo .wfd-group { margin: 0 0 1.25rem; }
+#workflow-demo ul.wfd-tasks { list-style: none; margin: 0; padding: 0; }
+#workflow-demo .wfd-task {
+  padding: .35rem .5rem .5rem;
+  border-bottom: 1px solid var(--wfd-rule);
+  border-left: 4px solid transparent;
+}
+#workflow-demo .wfd-task[data-done="true"] {
+  background: var(--wfd-done-bg);
+  border-left-color: var(--wfd-done-rule);
+}
+#workflow-demo .wfd-row { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem; }
+#workflow-demo .wfd-label {
+  display: flex;
+  flex: 1 1 14rem;
+  align-items: center;
+  gap: .7rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+#workflow-demo .wfd-label input { flex: none; width: 1.4rem; height: 1.4rem; margin: 0; accent-color: var(--wfd-done-rule); cursor: pointer; }
+#workflow-demo .wfd-label input:disabled, #workflow-demo .wfd-label input:disabled + .wfd-text { cursor: not-allowed; }
+#workflow-demo .wfd-task[data-done="true"] .wfd-text { text-decoration: line-through; text-decoration-thickness: 1px; }
+#workflow-demo .wfd-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .6rem; font-size: .85rem; }
+#workflow-demo .wfd-id { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; color: var(--wfd-muted); }
+#workflow-demo .wfd-status {
+  min-width: 6.2rem;
+  padding: .05rem .45rem;
+  border: 1px solid var(--wfd-rule);
+  font-weight: 700;
+  text-align: center;
+}
+#workflow-demo .wfd-task[data-done="true"] .wfd-status { border-color: var(--wfd-done-rule); color: var(--wfd-done-ink); }
+#workflow-demo .wfd-task:not([data-done]) .wfd-status { display: none; }
+
+#workflow-demo details { margin: .1rem 0 0 2.1rem; font-size: .92rem; }
+#workflow-demo summary { display: inline-block; padding: .3rem .1rem; color: var(--wfd-accent); font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+#workflow-demo details[open] summary { margin-bottom: .1rem; }
+#workflow-demo .wfd-notebox { margin: 0; padding: .4rem .7rem; border-left: 3px solid var(--wfd-rule); background: var(--wfd-surface); }
+#workflow-demo .wfd-notebox small { display: block; font: 700 .7rem/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--wfd-muted); }
+
+/* Reset */
+#workflow-demo .wfd-reset-block { margin: 1.25rem 0; padding-top: 1rem; border-top: 2px solid var(--wfd-ink); }
+#workflow-demo .wfd-reset {
+  min-height: 2.75rem;
+  padding: .5rem 1.1rem;
+  border: 2px solid var(--wfd-ink);
+  border-radius: 0;
+  background: var(--wfd-surface);
+  color: var(--wfd-ink);
+  font: 700 1rem/1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  cursor: pointer;
+}
+#workflow-demo .wfd-reset:hover { background: var(--wfd-ink); color: var(--wfd-bg); }
+#workflow-demo .wfd-hint { margin: .5rem 0 0; font-size: .9rem; color: var(--wfd-muted); }
+
+#workflow-demo .wfd-foot { margin-top: 1.5rem; padding-top: .75rem; border-top: 1px solid var(--wfd-rule); font-size: .88rem; color: var(--wfd-muted); }
+
+/* Focus */
+#workflow-demo :focus-visible { outline: 3px solid var(--wfd-focus); outline-offset: 2px; }
+/* Ring the whole row when :has() is supported; otherwise the checkbox keeps its own ring. */
+@supports selector(:has(*)) {
+  #workflow-demo .wfd-label:has(input:focus-visible) { outline: 3px solid var(--wfd-focus); outline-offset: 2px; }
+  #workflow-demo .wfd-label input:focus-visible { outline: none; }
+}
+
+@media (forced-colors: active) {
+  #workflow-demo .wfd-task[data-done="true"] { border-left-color: Highlight; }
+}
+</style>
+</head>
+<body>
+<section id="workflow-demo" aria-labelledby="wfd-title">
+
+  <p class="wfd-badge">Synthetic example — for demonstration only</p>
+  <h1 id="wfd-title">Personal Daily Workflow Tracker</h1>
+  <p class="wfd-lede">A grouped daily checklist with completion tracking and a manual reset for reuse.</p>
+
+  <div class="wfd-notice">
+    <p><strong>This is an interactive browser recreation, not the original Google Sheets workbook or Apps Script.</strong>
+      It is an independent fictional example: every task, procedure reference and note below is invented, and nothing here connects to a spreadsheet, script or real records.</p>
+    <p>The original was a personally created Google Sheets checklist with a manually activated, AI-assisted Apps Script reset. This page demonstrates the concept only; its working reset does not verify the original script.</p>
+  </div>
+
+  <noscript>
+    <div class="wfd-notice" role="note">
+      <p><strong>JavaScript is turned off.</strong> Progress tracking and reset need JavaScript, so they are unavailable and the checkboxes are locked.
+        The list below only shows the sample’s starting state (DEMO-T01 and DEMO-T02 done; three outstanding).</p>
+    </div>
+  </noscript>
+
+  <h2>Daily checklist</h2>
+
+  <div class="wfd-progress" id="wfd-progress" hidden>
+    <p class="wfd-summary" role="status" aria-live="polite" aria-atomic="true"><span id="wfd-summary-text"></span><span class="wfd-resetmsg" id="wfd-resetmsg"></span></p>
+    <progress class="wfd-meter" id="wfd-meter" max="5" value="0" aria-label="Checklist completion">0 of 5 complete</progress>
+  </div>
+
+  <section class="wfd-group" aria-labelledby="wfd-g1">
+    <h3 id="wfd-g1">Collection &amp; review</h3>
+    <ul class="wfd-tasks">
+      <li class="wfd-task" data-task="DEMO-T01">
+        <div class="wfd-row">
+          <label class="wfd-label"><input type="checkbox" autocomplete="off" disabled checked data-initial="true" aria-describedby="wfd-id-T01"><span class="wfd-text">Collect sample records</span></label>
+          <span class="wfd-meta"><span class="wfd-id" id="wfd-id-T01">DEMO-T01</span><span class="wfd-status" aria-hidden="true"></span></span>
+        </div>
+        <details><summary>Procedure A</summary><p class="wfd-notebox"><small>Fictional note</small><span>Gather the fictional sample records for this exercise.</span></p></details>
+      </li>
+      <li class="wfd-task" data-task="DEMO-T02">
+        <div class="wfd-row">
+          <label class="wfd-label"><input type="checkbox" autocomplete="off" disabled checked data-initial="true" aria-describedby="wfd-id-T02"><span class="wfd-text">Review collected information</span></label>
+          <span class="wfd-meta"><span class="wfd-id" id="wfd-id-T02">DEMO-T02</span><span class="wfd-status" aria-hidden="true"></span></span>
+        </div>
+        <details><summary>Procedure B</summary><p class="wfd-notebox"><small>Fictional note</small><span>Compare the sample fields with the supplied fictional reference.</span></p></details>
+      </li>
+      <li class="wfd-task" data-task="DEMO-T03">
+        <div class="wfd-row">
+          <label class="wfd-label"><input type="checkbox" autocomplete="off" disabled data-initial="false" aria-describedby="wfd-id-T03"><span class="wfd-text">Investigate discrepancies</span></label>
+          <span class="wfd-meta"><span class="wfd-id" id="wfd-id-T03">DEMO-T03</span><span class="wfd-status" aria-hidden="true"></span></span>
+        </div>
+        <details><summary>Procedure C</summary><p class="wfd-notebox"><small>Fictional note</small><span>Flag inconsistent sample values for follow-up.</span></p></details>
+      </li>
+    </ul>
+  </section>
+
+  <section class="wfd-group" aria-labelledby="wfd-g2">
+    <h3 id="wfd-g2">Preparation &amp; monitoring</h3>
+    <ul class="wfd-tasks">
+      <li class="wfd-task" data-task="DEMO-T04">
+        <div class="wfd-row">
+          <label class="wfd-label"><input type="checkbox" autocomplete="off" disabled data-initial="false" aria-describedby="wfd-id-T04"><span class="wfd-text">Prepare reviewed records</span></label>
+          <span class="wfd-meta"><span class="wfd-id" id="wfd-id-T04">DEMO-T04</span><span class="wfd-status" aria-hidden="true"></span></span>
+        </div>
+        <details><summary>Procedure D</summary><p class="wfd-notebox"><small>Fictional note</small><span>Organize only the reviewed sample records for the next step.</span></p></details>
+      </li>
+      <li class="wfd-task" data-task="DEMO-T05">
+        <div class="wfd-row">
+          <label class="wfd-label"><input type="checkbox" autocomplete="off" disabled data-initial="false" aria-describedby="wfd-id-T05"><span class="wfd-text">Review daily submissions</span></label>
+          <span class="wfd-meta"><span class="wfd-id" id="wfd-id-T05">DEMO-T05</span><span class="wfd-status" aria-hidden="true"></span></span>
+        </div>
+        <details><summary>Procedure E</summary><p class="wfd-notebox"><small>Fictional note</small><span>Check whether the illustrative daily entries were submitted.</span></p></details>
+      </li>
+    </ul>
+  </section>
+
+  <div class="wfd-reset-block" id="wfd-reset-block" hidden>
+    <button type="button" class="wfd-reset" id="wfd-reset" aria-describedby="wfd-reset-hint">Reset completion</button>
+    <p class="wfd-hint" id="wfd-reset-hint">Manual only. Unchecks all five tasks, including those done at the start. Task names, groups, references and notes are not changed. You can tick tasks again afterwards.</p>
+  </div>
+
+  <p class="wfd-foot">Why a reset: a checklist that is reused each day needs a clean slate without retyping its tasks. Nothing is saved — reloading this page restores the sample start (2 of 5 complete).</p>
+</section>
+
+<script>
+(function () {
+  var root = document.getElementById('workflow-demo');
+  if (!root) { return; }
+  var boxes = Array.prototype.slice.call(root.querySelectorAll('.wfd-task input[type="checkbox"]'));
+  var summary = root.querySelector('#wfd-summary-text');
+  var resetMsg = root.querySelector('#wfd-resetmsg');
+  var meter = root.querySelector('#wfd-meter');
+  var total = boxes.length;
+
+  function render() {
+    var done = 0;
+    boxes.forEach(function (box) {
+      var row = box.closest('.wfd-task');
+      var isDone = box.checked;
+      if (isDone) { done += 1; row.setAttribute('data-done', 'true'); }
+      else { row.setAttribute('data-done', 'false'); }
+      row.querySelector('.wfd-status').textContent = isDone ? '✓ Done' : '○ Outstanding';
+    });
+    var pct = Math.round((done / total) * 100);
+    summary.textContent = done + ' of ' + total + ' complete (' + pct + '%) · ' + (total - done) + ' outstanding';
+    meter.max = total;
+    meter.value = done;
+    meter.textContent = pct + '%';
+  }
+
+  boxes.forEach(function (box) {
+    box.checked = box.getAttribute('data-initial') === 'true';
+    box.disabled = false;
+    box.addEventListener('change', function () { resetMsg.textContent = ''; render(); });
+  });
+
+  root.querySelector('#wfd-reset').addEventListener('click', function () {
+    boxes.forEach(function (box) { box.checked = false; });
+    render();
+    resetMsg.textContent = 'Completion reset — all tasks are unchecked.';
+  });
+
+  root.querySelector('#wfd-progress').hidden = false;
+  root.querySelector('#wfd-reset-block').hidden = false;
+  render();
+}());
+</script>
+</body>
+</html>

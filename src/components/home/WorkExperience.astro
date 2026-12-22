@@ -1,0 +1,89 @@
+---
+import { roles, sectionIds, type GlanceIcon, type Role } from '../../data/homepage';
+import { dataManagerPath } from '../../data/experience/data-manager';
+import { dataProcessorPath } from '../../data/experience/data-processor';
+
+// Detailed experience page for each role.
+const rolePaths: Record<Role['key'], string> = { manager: dataManagerPath, processor: dataProcessorPath };
+
+// Conceptual line icons for "Work at a glance" (from the approved reference; not employer imagery).
+const icons: Record<GlanceIcon, string[]> = {
+  collect: ['<rect height="17" rx="2" width="12" x="4" y="3"></rect>', '<path d="M7 8h6M7 12h6M7 16h3M15 18l3 3 5-6"></path>'],
+  crm: ['<rect height="16" rx="2" width="18" x="3" y="4"></rect>', '<path d="M3 9h18M9 9v11M13 13h4M13 16h4"></path>'],
+  monitor: ['<path d="M4 4v16h17M8 15v-4M13 15V7M18 15V4"></path>', '<path d="M7 17h2M12 17h2M17 17h2"></path>'],
+  audio: ['<path d="M3 12h2l2-6 3 12 3-14 3 16 2-8h3"></path>'],
+  annotate: ['<path d="M3 5h18v14H3zM3 10h18M9 10v9M15 10v9"></path>'],
+  review: ['<rect height="16" rx="3" width="16" x="4" y="4"></rect>', '<path d="m8 12 3 3 5-6"></path>'],
+};
+---
+
+<section class="exp-section" id={sectionIds.experience} aria-labelledby="experience-heading" tabindex="-1">
+  <div class="exp-inner">
+    <div class="role-intro">
+      <h2 class="section-title" id="experience-heading">Work <span>Experience</span></h2>
+    </div>
+
+    <div class="role-entries">
+      {roles.map((role) => (
+        <article class="role-entry" data-role={role.key} aria-labelledby={`role-title-${role.key}`}>
+          <div class="role-stage">
+            <div class="role-face role-face--summary">
+              <div class="role-summary-copy">
+                <div class="role-summary-top">
+                  <p class="role-period">{role.period}</p>
+                  <p class="role-employer-meta">
+                    <span class="exp-company">{role.company}</span>
+                    <span class="role-meta-separator" aria-hidden="true">·</span>
+                    <span class="exp-date">{role.dates}</span>
+                  </p>
+                </div>
+                <h3 class="exp-role" id={`role-title-${role.key}`}>{role.title}</h3>
+                <p class="exp-desc">{role.description}</p>
+                <div class="role-actions">
+                  <button
+                    class="role-action role-trigger"
+                    type="button"
+                    aria-controls={`duties-${role.key}`}
+                    aria-expanded="false"
+                  >
+                    Preview responsibilities <span aria-hidden="true">+</span>
+                  </button>
+                  <a class="role-action role-explore" href={rolePaths[role.key]} aria-label={`Explore My Role — ${role.title}`}>Explore My Role <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+              <div class="role-glance" aria-hidden="true">
+                <p class="role-glance-label">Work at a glance</p>
+                <div class="role-glance-steps">
+                  {role.glance.map((step) => (
+                    <div class="role-glance-step">
+                      <span class="role-glance-icon">
+                        <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" focusable="false" set:html={icons[step.icon].join('')}></svg>
+                      </span>
+                      <span>{step.label}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div class="role-face role-face--details" id={`duties-${role.key}`} role="region" aria-label={`${role.title} key responsibilities`}>
+              <p class="role-preview-identity">{role.title} · {role.company}</p>
+              <div class="role-preview-heading">
+                <h4>Key responsibilities</h4>
+                <button class="role-close" type="button" aria-label="Close role summary">Close <span aria-hidden="true">×</span></button>
+              </div>
+              <dl class="role-duty">
+                {role.duties.map((duty) => (
+                  <div>
+                    <dt>{duty.title}</dt>
+                    <dd>{duty.detail}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

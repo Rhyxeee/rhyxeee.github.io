@@ -1,0 +1,47 @@
+---
+import { about, sectionIds } from '../../data/homepage';
+---
+
+<section class="about-section" id={sectionIds.about} aria-labelledby="about-heading" tabindex="-1">
+  <div class="about-inner">
+    <div class="about-content">
+      <div class="about-portrait-layout">
+        <div class="about-copy">
+          <div class="about-heading">
+            <h2 id="about-heading">About <span>&amp; Capabilities</span></h2>
+          </div>
+          <article class="about-bio" aria-labelledby="about-me-heading">
+            <p class="about-kicker">My background</p>
+            <h3 id="about-me-heading">About <span>Me</span></h3>
+            <div class="about-bio-copy">
+              {about.paragraphs.map((text) => <p>{text}</p>)}
+            </div>
+          </article>
+        </div>
+        <figure class="about-portrait">
+          <img
+            src="/images/home/man-about-portrait.png"
+            alt={about.portraitAlt}
+            width="1024"
+            height="1536"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+      </div>
+
+      <article class="about-capabilities" aria-labelledby="capabilities-heading">
+        <p class="about-kicker">What I do</p>
+        <h3 id="capabilities-heading">Professional <span>Capabilities</span></h3>
+        <div class="about-cap-grid">
+          {about.capabilities.map((cap) => (
+            <article class="about-cap-item">
+              <h4>{cap.title}</h4>
+              <p>{cap.detail}</p>
+            </article>
+          ))}
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

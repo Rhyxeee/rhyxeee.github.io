@@ -1,0 +1,22 @@
+---
+import type { CaseStudySection } from '../../data/case-studies/types';
+
+interface Props {
+  title: string;
+  sections: CaseStudySection[];
+}
+const { title, sections } = Astro.props;
+---
+
+<aside aria-label="Case study contents">
+  <div class="cs-side-inner">
+    <p class="cs-side-title">{title}</p>
+    <nav aria-label="Sections">
+      <ol class="cs-index">
+        {sections.map((s) => (
+          <li><a href={`#${s.id}`}><span class="cs-num" aria-hidden="true">{s.kicker.slice(0, 2)}</span>{s.heading}</a></li>
+        ))}
+      </ol>
+    </nav>
+  </div>
+</aside>

@@ -1,0 +1,12 @@
+---
+interface Props {
+  status: string;
+  paragraphs: string[];
+}
+const { status, paragraphs } = Astro.props;
+---
+
+<div class="cs-limits">
+  <span class="cs-status"><span class="cs-dot" aria-hidden="true"></span>{status}</span>
+  {paragraphs.map((p) => <p>{p}</p>)}
+</div>

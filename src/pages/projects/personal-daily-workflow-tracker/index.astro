@@ -1,0 +1,10 @@
+---
+import CaseStudyLayout from '../../../layouts/CaseStudyLayout.astro';
+import CompactCaseStudy from '../../../components/case-study/CompactCaseStudy.astro';
+import { p05 } from '../../../data/case-studies/p05';
+import '../../../styles/case-study/compact-case-study.css';
+---
+
+<CaseStudyLayout title={p05.meta.title} description={p05.meta.description} path={p05.path}>
+  <CompactCaseStudy study={p05} />
+</CaseStudyLayout>

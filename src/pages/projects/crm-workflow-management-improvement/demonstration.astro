@@ -1,0 +1,24 @@
+---
+// Project 01 supporting demonstration (native adaptation of the accepted standalone artifact).
+import CaseStudyLayout from '../../../layouts/CaseStudyLayout.astro';
+import P01Demonstration from '../../../components/demonstrations/P01Demonstration.astro';
+import { p01, p01DemonstrationPath } from '../../../data/case-studies/p01';
+import '../../../styles/case-study/demonstration.css';
+
+// Title/description come from the accepted standalone (approved wording change: "Demonstration Drafts" -> "Workflow Demonstrations").
+const title = `${p01.titleText} — Workflow Demonstrations | Mark Anthony Nene`;
+const description =
+  'A conceptual lifecycle diagram and a small worked example of how a conflict safeguard changes active eligibility. Both use independently invented data and generic categories.';
+---
+
+<CaseStudyLayout title={title} description={description} path={p01DemonstrationPath}>
+  <div class="cs-wrap dm-shell">
+    <nav class="dm-nav" aria-label="Return navigation">
+      <a class="cs-back" href={p01.path}><span aria-hidden="true">←</span> Back to Case Study</a>
+    </nav>
+    <P01Demonstration />
+    <nav class="dm-nav dm-nav--end" aria-label="Return to case study">
+      <a class="cs-secondary" href={p01.path}><span aria-hidden="true">←</span> Back to Case Study</a>
+    </nav>
+  </div>
+</CaseStudyLayout>

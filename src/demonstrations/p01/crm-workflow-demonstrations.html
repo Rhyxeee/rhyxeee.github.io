@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>CRM Workflow Management &amp; Improvement — Demonstration Drafts</title>
+<!--
+  STRUCTURE: two independent <section class="demo"> blocks (#lifecycle, #eligibility).
+  Each can be lifted out on its own; both rely only on the :root tokens and the
+  shared ".demo", ".badge", ".table" components below. No JavaScript, no external files.
+  Proposed placement (for later integration, not done here):
+    #lifecycle   -> near the workflow explanation
+    #eligibility -> near lead qualification and coordination
+  STYLING: all visual decisions live in the <style> block. Accent colour and fonts are
+  provisional and are NOT a site-wide palette or token decision.
+-->
+<style>
+/* ---------- Tokens (provisional) ---------- */
+:root {
+  --bg: #f6f5f1;
+  --surface: #ffffff;
+  --surface-2: #eeece6;
+  --ink: #1b1c1e;
+  --muted: #53565b;
+  --line: #cfccc2;
+  --accent: #0b5c70;
+  --accent-ink: #ffffff;
+  --accent-soft: #dbecf0;
+  --hold-soft: #f5e8cf;
+  --hold-ink: #5e3b00;
+  --focus: #0b5c70;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111315;
+    --surface: #1a1d20;
+    --surface-2: #23272b;
+    --ink: #ecebe7;
+    --muted: #aaaeb4;
+    --line: #3b4046;
+    --accent: #7cc7da;
+    --accent-ink: #0c1f25;
+    --accent-soft: #163640;
+    --hold-soft: #3a2d12;
+    --hold-ink: #f1d18d;
+    --focus: #7cc7da;
+  }
+}
+
+/* ---------- Base ---------- */
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 1rem/1.55 var(--sans);
+}
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.page { max-width: 78rem; margin: 0 auto; padding: clamp(1rem, 4vw, 3rem); }
+h1, h2, h3, h4 { font-family: var(--serif); line-height: 1.2; margin: 0; font-weight: 700; }
+p { margin: 0; }
+ul, ol, dl { margin: 0; }
+code, .mono { font-family: var(--mono); font-size: .92em; }
+
+.masthead { padding-bottom: clamp(1.5rem, 4vw, 2.5rem); border-bottom: 1px solid var(--line); margin-bottom: clamp(1.5rem, 4vw, 3rem); }
+.eyebrow { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: .6rem; }
+.masthead h1 { font-size: clamp(1.7rem, 4.5vw, 2.6rem); max-width: 22ch; }
+.masthead .lede { margin-top: .9rem; max-width: 62ch; color: var(--muted); }
+
+/* ---------- Shared demo component ---------- */
+.demo { margin-bottom: clamp(2.5rem, 6vw, 4.5rem); }
+.demo > header { margin-bottom: 1.25rem; }
+.demo h2 { font-size: clamp(1.4rem, 3.2vw, 1.9rem); margin-top: .75rem; }
+.demo .intro { margin-top: .6rem; max-width: 66ch; color: var(--muted); }
+.badge {
+  display: inline-block;
+  font-size: .82rem; font-weight: 700;
+  padding: .3rem .7rem;
+  border: 2px dashed var(--accent);
+  border-radius: .4rem;
+  color: var(--accent);
+  background: var(--surface);
+}
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: .75rem; padding: clamp(1rem, 2.5vw, 1.5rem); }
+.demo > * + * { margin-top: 1.25rem; }
+.panel > h3, .panel > header > h3 { font-size: 1.15rem; margin-bottom: .6rem; }
+.sub { font-size: .9rem; color: var(--muted); }
+.grid { display: grid; gap: 1rem; }
+
+/* ---------- A. Lifecycle ---------- */
+.roles { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+.role { border: 1px solid var(--line); border-radius: .6rem; padding: .85rem 1rem; background: var(--surface); }
+.role h3 { font-size: 1rem; margin-bottom: .25rem; }
+.role p { font-size: .9rem; color: var(--muted); }
+.role--mgmt { border-style: dashed; }
+
+.flow { list-style: none; padding: 0; display: grid; gap: 1.6rem; counter-reset: step; }
+.node {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--accent);
+  border-radius: .6rem;
+  padding: .8rem .65rem 1rem;
+  display: flex; flex-direction: column; gap: .4rem;
+}
+.node__num {
+  align-self: flex-start;
+  font: 700 .8rem/1 var(--mono);
+  background: var(--accent); color: var(--accent-ink);
+  padding: .3rem .5rem; border-radius: .3rem;
+}
+.node__title { font-weight: 700; font-family: var(--serif); font-size: 1.05rem; line-height: 1.25; }
+.node__desc { font-size: .88rem; color: var(--muted); }
+.node__owner { margin-top: auto; padding-top: .3rem; }
+.tag { display: inline-block; font-size: .72rem; font-weight: 700; padding: .12rem .45rem; white-space: nowrap; border-radius: 999px; border: 1.5px solid var(--accent); color: var(--accent); }
+.tag--caller { background: var(--accent); color: var(--accent-ink); }
+.node__flag {
+  font-size: .8rem; font-weight: 700;
+  background: var(--hold-soft); color: var(--hold-ink);
+  border: 1.5px dashed var(--hold-ink); border-radius: .35rem;
+  padding: .25rem .45rem;
+}
+/* connector triangle: pure decoration, no generated text */
+.node:not(:last-child)::after {
+  content: ""; position: absolute;
+  left: 50%; bottom: -1.15rem; margin-left: -.55rem;
+  border: .55rem solid transparent; border-top-color: var(--accent); border-bottom: 0;
+}
+@media (min-width: 62rem) {
+  .flow { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1.4rem; }
+  .node:not(:last-child)::after {
+    left: auto; right: -1.05rem; bottom: auto; top: 2rem; margin: 0;
+    border: .55rem solid transparent; border-left-color: var(--accent); border-right: 0;
+  }
+}
+
+.branches { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.branch { border: 2px dashed var(--hold-ink); border-radius: .6rem; background: var(--surface); padding: 1rem; }
+.branch h4 { font-size: 1.05rem; margin: .5rem 0 .6rem; }
+.branch .label { display: inline-block; font-size: .75rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; background: var(--hold-soft); color: var(--hold-ink); padding: .15rem .5rem; border-radius: .3rem; }
+.branch dl { display: grid; grid-template-columns: 7.5rem 1fr; gap: .35rem .75rem; font-size: .9rem; }
+.branch dt { color: var(--muted); font-weight: 600; }
+.branch dd { margin: 0; }
+
+.rules { padding-left: 1.2rem; display: grid; gap: .35rem; }
+.textalt { font-size: .95rem; }
+.textalt ol, .textalt ul { padding-left: 1.3rem; display: grid; gap: .3rem; margin-top: .35rem; }
+.textalt > ol > li { margin-bottom: .35rem; }
+
+/* ---------- B. Eligibility ---------- */
+.concepts { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.concepts .role p { font-size: .92rem; }
+.rulelist { padding-left: 1.2rem; display: grid; gap: .3rem; }
+.twocol { display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
+@media (min-width: 56rem) { .twocol { grid-template-columns: 1fr 1fr; } }
+
+.table-wrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.table caption { text-align: left; font-family: var(--serif); font-weight: 700; font-size: 1.1rem; padding-bottom: .5rem; }
+.table th, .table td { text-align: left; padding: .55rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.table thead th { font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); border-bottom: 2px solid var(--ink); }
+.table tbody th { font-family: var(--mono); font-weight: 600; white-space: nowrap; }
+.table tbody th.label { font-family: var(--sans); font-weight: 600; white-space: normal; }
+.table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.table tr.changed td, .table tr.changed th { background: var(--accent-soft); }
+.table tr.group th { white-space: normal; background: var(--surface-2); font-family: var(--sans); font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.chip { display: inline-block; font-weight: 700; padding: .1rem .5rem; border-radius: .3rem; border: 1.5px solid var(--accent); color: var(--accent); white-space: nowrap; }
+.chip--none { border-style: dashed; border-color: var(--hold-ink); color: var(--hold-ink); background: var(--hold-soft); }
+.chip--conflict { border-color: var(--hold-ink); color: var(--hold-ink); background: var(--hold-soft); }
+.note-changed { display: block; font-size: .8rem; font-weight: 700; margin-top: .2rem; color: var(--accent); }
+
+.wl { list-style: none; padding: 0; display: grid; gap: .5rem; }
+.wl li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem .6rem; border: 1px solid var(--line); border-radius: .5rem; padding: .55rem .7rem; }
+.wl .name { font-weight: 700; min-width: 7.5rem; }
+.wl .count { margin-left: auto; font-size: .85rem; color: var(--muted); }
+.cmp h3 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem; }
+.cmp .excl { margin-top: .75rem; font-size: .9rem; color: var(--muted); }
+
+.footnote { margin-top: 1rem; font-size: .85rem; color: var(--muted); max-width: 72ch; }
+.pagefoot { border-top: 1px solid var(--line); padding-top: 1rem; font-size: .85rem; color: var(--muted); max-width: 72ch; }
+
+@media (max-width: 36rem) {
+  .branch dl { grid-template-columns: 1fr; gap: 0; }
+  .branch dt { margin-top: .5rem; }
+  .page { padding: .75rem; }
+  .panel { padding: .65rem; }
+  .table { font-size: .82rem; }
+  .table th, .table td { padding: .4rem .2rem; }
+  .table thead th { font-size: .68rem; letter-spacing: 0; }
+  .table tbody th { font-size: .74rem; }
+  .chip { padding: .05rem .35rem; }
+  .wl .count { margin-left: 0; width: 100%; }
+}
+@media print { body { background: #fff; color: #000; } }
+</style>
+</head>
+<body>
+<main class="page">
+
+<header class="masthead">
+  <p class="eyebrow">CRM Workflow Management &amp; Improvement · Review draft</p>
+  <h1>Two concept demonstrations for lead operations</h1>
+  <p class="lede">A conceptual lifecycle diagram and a small worked example of how a conflict safeguard changes active eligibility. Both use independently invented data and generic categories.</p>
+</header>
+
+<!-- =====================================================================
+     DEMONSTRATION A — LEAD LIFECYCLE DIAGRAM
+     ===================================================================== -->
+<section class="demo" id="lifecycle" aria-labelledby="lifecycle-h">
+  <header>
+    <p class="badge">Synthetic example — for demonstration only</p>
+    <h2 id="lifecycle-h">Lead Lifecycle Diagram</h2>
+    <p class="intro">A conceptual route a lead can take from intake to disposition. It is a generic illustration, not a map of any specific system. Not every record follows every step or the same route.</p>
+  </header>
+
+  <div class="grid roles" aria-label="Who does what">
+    <div class="role"><h3>Data manager</h3><p>Supports preparation, qualification controls, workflow review and troubleshooting.</p></div>
+    <div class="role"><h3>Caller</h3><p>Handles outreach and logs outcomes.</p></div>
+    <div class="role role--mgmt"><h3>Management (rule setter)</h3><p>Determines business rules and requirements. An input to the process, not necessarily a step in every record’s lifecycle.</p></div>
+  </div>
+
+  <div class="panel">
+    <h3>Main path</h3>
+    <p class="sub" style="margin-bottom:1rem">Read left to right on wide screens, top to bottom on narrow ones. Steps marked “Can branch” may leave the main path.</p>
+    <ol class="flow">
+      <li class="node">
+        <span class="node__num"><span class="visually-hidden">Step </span>1</span>
+        <span class="node__title">Lead intake</span>
+        <span class="node__desc">A lead arrives from a source.</span>
+        <span class="node__owner"><span class="tag">Data manager</span></span>
+      </li>
+      <li class="node">
+        <span class="node__num"><span class="visually-hidden">Step </span>2</span>
+        <span class="node__title">Data preparation and verification</span>
+        <span class="node__desc">Property and owner details are checked and prepared.</span>
+        <span class="node__flag">Can branch → Branch A</span>
+        <span class="node__owner"><span class="tag">Data manager</span></span>
+      </li>
+      <li class="node">
+        <span class="node__num"><span class="visually-hidden">Step </span>3</span>
+        <span class="node__title">CRM record</span>
+        <span class="node__desc">The lead is organized as a record.</span>
+        <span class="node__owner"><span class="tag">Data manager</span></span>
+      </li>
+      <li class="node">
+        <span class="node__num"><span class="visually-hidden">Step </span>4</span>
+        <span class="node__title">Contact preparation</span>
+        <span class="node__desc">Contact details are researched and prepared.</span>
+        <span class="node__flag">Can branch → Branch B</span>
+        <span class="node__owner"><span class="tag">Data manager</span></span>
+      </li>
+      <li class="node">
+        <span class="node__num"><span class="visually-hidden">Step </span>5</span>
+        <span class="node__title">Eligibility review</span>
+        <span class="node__desc">Checked against the requirements set by management.</span>
+        <span class="node__flag">Can branch → Branch C</span>
+        <span class="node__owner"><span class="tag">Data manager</span></span>
+      </li>
+      <li class="node">
+        <span class="node__num"><span class="visually-hidden">Step </span>6</span>
+        <span class="node__title">Caller handoff — only if eligible</span>
+        <span class="node__desc">An eligible record is made available to a caller. Handoff is not itself contact.</span>
+        <span class="node__owner"><span class="tag">Data manager</span> → <span class="tag tag--caller">Caller</span></span>
+      </li>
+      <li class="node">
+        <span class="node__num"><span class="visually-hidden">Step </span>7</span>
+        <span class="node__title">Follow-up and disposition</span>
+        <span class="node__desc">Outcomes are logged. Resolved dispositions may leave the active queue.</span>
+        <span class="node__owner"><span class="tag tag--caller">Caller</span></span>
+      </li>
+    </ol>
+  </div>
+
+  <div class="panel">
+    <h3>Branches off the main path</h3>
+    <p class="sub" style="margin-bottom:1rem">Dashed boxes are off the main path. A record in any branch stays out of outreach until its blocking condition is resolved.</p>
+    <div class="grid branches">
+      <article class="branch" aria-labelledby="bA">
+        <span class="label">Branch A · from step 2</span>
+        <h4 id="bA">Research or correction</h4>
+        <dl>
+          <dt>Trigger</dt><dd>Information is insufficient or uncertain.</dd>
+          <dt>Outreach</dt><dd>Not in outreach while unresolved.</dd>
+          <dt>Re-evaluate when</dt><dd>The information gap is resolved.</dd>
+          <dt>Re-enters at</dt><dd>Step 2, then continues along the main path.</dd>
+        </dl>
+      </article>
+      <article class="branch" aria-labelledby="bB">
+        <span class="label">Branch B · from step 4</span>
+        <h4 id="bB">Excluded from outreach</h4>
+        <dl>
+          <dt>Trigger</dt><dd>Contact is not cleared.</dd>
+          <dt>Outreach</dt><dd>Excluded until legitimately cleared.</dd>
+          <dt>Re-evaluate when</dt><dd>Contact is legitimately cleared.</dd>
+          <dt>Re-enters at</dt><dd>Step 5, eligibility review.</dd>
+        </dl>
+      </article>
+      <article class="branch" aria-labelledby="bC">
+        <span class="label">Branch C · from step 5</span>
+        <h4 id="bC">Hold / review or resolution</h4>
+        <dl>
+          <dt>Trigger</dt><dd>Review is pending, eligibility competes with another list, or both.</dd>
+          <dt>Outreach</dt><dd>Not in outreach while any blocker is unresolved.</dd>
+          <dt>Re-evaluate when</dt><dd>All applicable blockers are resolved. If a hold and a conflict coexist, both must be resolved first.</dd>
+          <dt>Re-enters at</dt><dd>Step 5, eligibility review.</dd>
+        </dl>
+      </article>
+    </div>
+  </div>
+
+  <div class="panel textalt">
+    <h3>Plain-text equivalent</h3>
+    <ol>
+      <li>Lead intake (data manager).</li>
+      <li>Data preparation and verification (data manager). If information is insufficient or uncertain, go to Branch A.</li>
+      <li>CRM record (data manager).</li>
+      <li>Contact preparation (data manager). If contact is not cleared, go to Branch B.</li>
+      <li>Eligibility review (data manager). If review is pending or eligibility competes, go to Branch C.</li>
+      <li>Caller handoff, only if the record is eligible (data manager to caller).</li>
+      <li>Follow-up and disposition (caller). Resolved dispositions may leave the active queue.</li>
+    </ol>
+    <ul>
+      <li><strong>Branch A:</strong> research or correction. When resolved, return to step 2. Until then the record stays out of outreach.</li>
+      <li><strong>Branch B:</strong> excluded from outreach until legitimately cleared. When cleared, re-evaluate at step 5.</li>
+      <li><strong>Branch C:</strong> hold/review or resolution. Re-evaluate at step 5 only when all applicable blockers are resolved; if a hold and a conflict coexist, both must be resolved first. Until then the record stays out of outreach.</li>
+      <li>Re-evaluate only when the blocking condition is resolved. Unresolved cases remain out of outreach.</li>
+      <li>Management sets requirements and business rules; it is not necessarily a step for each record. Eligibility never means automatic contact.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- =====================================================================
+     DEMONSTRATION B — SYNTHETIC ELIGIBILITY COMPARISON
+     ===================================================================== -->
+<section class="demo" id="eligibility" aria-labelledby="elig-h">
+  <header>
+    <p class="badge">Synthetic example — for demonstration only</p>
+    <h2 id="elig-h">Synthetic Eligibility Comparison</h2>
+    <p class="intro">A record can be stored in more than one list, yet be actively eligible for only one. This six-record fictional fixture shows the difference before and after a conflict safeguard. The rules and priority are invented for illustration; they are not a company rule or recommendation.</p>
+  </header>
+
+  <div class="grid concepts" aria-label="Terms used here">
+    <div class="role"><h3>Stored membership</h3><p>Which worklists a record is saved in. Lists can overlap. The safeguard never changes it.</p></div>
+    <div class="role"><h3>Active eligibility</h3><p>Which worklists a record may currently be worked from, after the prerequisites are checked.</p></div>
+    <div class="role role--mgmt"><h3>Not shown here</h3><p>Record assignment, task assignment and actual outreach are separate things. This example involves no contact activity.</p></div>
+  </div>
+
+  <div class="panel">
+    <h3>Fictional rules</h3>
+    <p class="sub" style="margin-bottom:.6rem">A record is a candidate for a worklist only if <strong>all four</strong> are true. Unknown or failed prerequisites block eligibility.</p>
+    <ol class="rulelist">
+      <li>It is a member of that worklist.</li>
+      <li>Required data is verified.</li>
+      <li>Contact is cleared for this example. (“Cleared” is a fictional input, not a legal determination.)</li>
+      <li>It is not on hold.</li>
+    </ol>
+    <div class="twocol" style="margin-top:1rem">
+      <p><strong>Before the safeguard:</strong> each worklist is evaluated separately under the rules above.</p>
+      <p><strong>After the safeguard:</strong> if a record qualifies for both, it remains actively eligible only for Worklist A (an invented illustrative priority). All other candidates stay as they were. No membership is deleted.</p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Inputs: six fictional properties">
+      <table class="table">
+        <caption>Inputs: six fictional properties</caption>
+        <thead>
+          <tr><th scope="col">Fictional property</th><th scope="col">Stored membership</th><th scope="col">Data verified</th><th scope="col">Contact cleared</th><th scope="col">On hold</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">DEMO-001</th><td>A</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+          <tr><th scope="row">DEMO-002</th><td>B</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+          <tr><th scope="row">DEMO-003</th><td>A and B</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+          <tr><th scope="row">DEMO-004</th><td>A and B</td><td>No / unknown</td><td>Yes</td><td>No</td></tr>
+          <tr><th scope="row">DEMO-005</th><td>A</td><td>Yes</td><td>No</td><td>No</td></tr>
+          <tr><th scope="row">DEMO-006</th><td>B</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Result: active eligibility before and after the safeguard">
+      <table class="table">
+        <caption>Result: active eligibility before and after the safeguard</caption>
+        <thead>
+          <tr><th scope="col">Fictional property</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Reason</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">DEMO-001</th><td><span class="chip">A</span></td><td><span class="chip">A</span></td><td>Meets prerequisites</td></tr>
+          <tr><th scope="row">DEMO-002</th><td><span class="chip">B</span></td><td><span class="chip">B</span></td><td>Meets prerequisites</td></tr>
+          <tr class="changed"><th scope="row">DEMO-003</th><td><span class="chip chip--conflict">A and B</span><span class="note-changed">Conflict</span></td><td><span class="chip">A</span><span class="note-changed">Changed</span></td><td>Fictional priority resolves conflict</td></tr>
+          <tr><th scope="row">DEMO-004</th><td><span class="chip chip--none">Neither</span></td><td><span class="chip chip--none">Neither</span></td><td>Needs verification</td></tr>
+          <tr><th scope="row">DEMO-005</th><td><span class="chip chip--none">Neither</span></td><td><span class="chip chip--none">Neither</span></td><td>Contact not cleared</td></tr>
+          <tr><th scope="row">DEMO-006</th><td><span class="chip chip--none">Neither</span></td><td><span class="chip chip--none">Neither</span></td><td>Pending review</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="footnote">DEMO-004 is stored in both lists but unverified, so it qualifies for neither. Storing a record in a list never makes it eligible.</p>
+  </div>
+
+  <div class="twocol">
+    <section class="panel cmp" aria-labelledby="cmp-before">
+      <h3 id="cmp-before">Before safeguard <span class="sub">4 active memberships</span></h3>
+      <ul class="wl">
+        <li><span class="name">Worklist A</span><span class="mono">DEMO-001, DEMO-003</span><span class="count">2 properties</span></li>
+        <li><span class="name">Worklist B</span><span class="mono">DEMO-002, DEMO-003</span><span class="count">2 properties</span></li>
+      </ul>
+      <p class="excl"><strong>Conflict:</strong> DEMO-003 is active in both lists. <strong>Excluded:</strong> DEMO-004, DEMO-005, DEMO-006.</p>
+    </section>
+    <section class="panel cmp" aria-labelledby="cmp-after">
+      <h3 id="cmp-after">After safeguard <span class="sub">3 active memberships</span></h3>
+      <ul class="wl">
+        <li><span class="name">Worklist A</span><span class="mono">DEMO-001, DEMO-003</span><span class="count">2 properties</span></li>
+        <li><span class="name">Worklist B</span><span class="mono">DEMO-002</span><span class="count">1 property</span></li>
+      </ul>
+      <p class="excl"><strong>Conflict:</strong> none. <strong>Excluded:</strong> DEMO-004, DEMO-005, DEMO-006 (unchanged).</p>
+    </section>
+  </div>
+
+  <div class="panel">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Reconciliation of counts">
+      <table class="table">
+        <caption>Reconciliation of counts</caption>
+        <thead>
+          <tr><th scope="col">Measure</th><th scope="col" class="num">Before</th><th scope="col" class="num">After</th></tr>
+        </thead>
+        <tbody>
+          <tr class="group"><th scope="rowgroup" colspan="3">Unique properties</th></tr>
+          <tr><th scope="row" class="label">Distinct stored properties</th><td class="num">6</td><td class="num">6</td></tr>
+          <tr><th scope="row" class="label">With shared membership (A and B)</th><td class="num">2</td><td class="num">2</td></tr>
+          <tr><th scope="row" class="label">Distinct eligible properties</th><td class="num">3</td><td class="num">3</td></tr>
+          <tr><th scope="row" class="label">Excluded properties</th><td class="num">3</td><td class="num">3</td></tr>
+        </tbody>
+        <tbody>
+          <tr class="group"><th scope="rowgroup" colspan="3">List memberships (one property can count in more than one list)</th></tr>
+          <tr><th scope="row" class="label">Stored list memberships</th><td class="num">8</td><td class="num">8</td></tr>
+          <tr class="changed"><th scope="row" class="label">Active worklist memberships</th><td class="num">4</td><td class="num">3</td></tr>
+          <tr class="changed"><th scope="row" class="label">Conflicting active memberships</th><td class="num">1</td><td class="num">0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="footnote">Before the safeguard, 4 active memberships cover only 3 unique properties because DEMO-003 counts once in each list. After it, memberships and unique properties are both 3. These counts come from the fictional fixture above. They are not performance metrics and do not describe observed duplicate outreach.</p>
+  </div>
+</section>
+
+<footer class="pagefoot">
+  <p>Both demonstrations are synthetic and illustrate concepts only. They are not screenshots of a real CRM, do not describe real results, and do not prove that any safeguard eliminates duplicate calls.</p>
+</footer>
+
+</main>
+</body>
+</html>

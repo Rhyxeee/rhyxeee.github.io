@@ -1,0 +1,17 @@
+---
+import { person, sectionIds } from '../../data/homepage';
+---
+
+<footer class="site-footer" aria-label="Portfolio footer">
+  <div class="ft-inner">
+    <div class="ft-minimal">
+      <a class="ft-brand" href={`#${sectionIds.top}`} aria-label={`${person.name}, back to top`}>
+        <img class="brand-logo brand-logo--dark" src="/images/home/man-logo-dark.webp" alt="" width="127" height="46" />
+        <img class="brand-logo brand-logo--light" src="/images/home/man-logo-light.png" alt="" width="127" height="46" />
+        <span class="ft-brand-name">{person.name}</span>
+      </a>
+      <p class="ft-copyright">© 2026 {person.name}. All rights reserved.</p>
+      <a class="ft-top" href={`#${sectionIds.top}`}>Back to top <span class="ft-top-icon" aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>

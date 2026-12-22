@@ -1,0 +1,247 @@
+/* Data Processor detail composition, scoped to the native role page (.dp-page).
+   Values follow the accepted Data Processor preview; colours resolve to the shared design tokens. */
+.dp-page {
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.65 var(--font-body);
+}
+.dp-page :is(h1, h2, h3, p) { margin: 0; }
+.dp-page :is(h1, h2, h3) {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -.035em;
+  overflow-wrap: anywhere;
+}
+.dp-page h1 { font-size: clamp(44px, 5.5vw, 76px); }
+.dp-page h2 { font-size: clamp(30px, 3vw, 42px); }
+.dp-page h3 { font-size: 20px; }
+.dp-page a { text-decoration: none; color: inherit; }
+.dp-page a:focus-visible { outline: 2px solid var(--copper); outline-offset: 4px; border-radius: 5px; }
+.dp-page svg { width: 24px; height: 24px; flex: none; }
+.dp-page section[id] { scroll-margin-top: 96px; }
+
+.dp-page .wrap {
+  max-width: 1200px;
+  margin: auto;
+  padding-inline: 40px;
+}
+
+/* Role overview */
+.dp-page .hero {
+  padding: 48px 0 64px;
+  background: radial-gradient(ellipse at 95% 15%, var(--copper-tint), transparent 55%);
+}
+.dp-page .breadcrumb {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--text-muted);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+  min-height: 44px;
+  margin-bottom: 40px;
+}
+.dp-page .breadcrumb:hover { color: var(--copper); }
+/* The label is its own flex item (span.breadcrumb-label), so the arrow and the text centre on one axis. */
+.dp-page .breadcrumb svg { display: block; flex: none; width: 17px; height: 17px; }
+.dp-page .hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, .8fr);
+  gap: 64px;
+  align-items: center;
+}
+.dp-page .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--copper);
+  margin-bottom: 16px;
+}
+.dp-page .dot { width: 7px; height: 7px; background: var(--copper); border-radius: 50%; }
+.dp-page .accent { color: var(--copper); }
+.dp-page .company { color: var(--copper); font-size: 21px; font-weight: 700; margin-top: 16px; }
+.dp-page .period { font-size: 15px; color: var(--text-muted); margin-top: 4px; }
+.dp-page .hero-copy p {
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--text-body);
+  margin-top: 24px;
+  max-width: 610px;
+}
+.dp-page .glance { border-left: 1px solid var(--line); padding: 16px 0 16px 40px; }
+.dp-page .glance h2 {
+  font: 700 12px var(--font-body);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+.dp-page .glance-row {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+}
+.dp-page .glance-row strong { font-size: 19px; line-height: 1.3; display: block; }
+.dp-page .glance-row p { color: var(--text-muted); font-size: 14px; margin-top: 4px; }
+.dp-page .iconbox {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface-card);
+  color: var(--copper);
+}
+.dp-page .glance-line { width: 1px; height: 24px; background: var(--line); margin-left: 27px; }
+
+/* In-page navigation */
+.dp-page .section-nav {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--surface-header);
+  border-block: 1px solid var(--line-section);
+}
+.dp-page .section-nav .wrap {
+  min-height: 56px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 26px;
+  padding-block: 8px;
+}
+.dp-page .section-nav a { font-size: 14px; color: var(--text-muted); padding: 8px 0; white-space: nowrap; }
+.dp-page .section-nav a:hover,
+.dp-page .section-nav a[aria-current="location"] { color: var(--copper); }
+.dp-page .section-nav a[aria-current="location"] { box-shadow: 0 2px var(--copper); }
+
+/* Bands */
+.dp-page .band { padding: 64px 0; border-bottom: 1px solid var(--line-section); }
+.dp-page .band:nth-of-type(even) { background: var(--surface-work); }
+.dp-page .section-head { max-width: 800px; margin-bottom: 32px; }
+
+/* Core responsibilities */
+.dp-page .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.dp-page .card,
+.dp-page .tool,
+.dp-page .cap {
+  background: var(--surface-card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+}
+.dp-page .card {
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  min-width: 0;
+}
+.dp-page .card .iconbox { width: 48px; height: 48px; border-radius: 10px; background: var(--copper-tint); border: 0; }
+.dp-page .card h3 { margin: 2px 0 10px; }
+.dp-page .card p { font-size: 15px; line-height: 1.65; color: var(--text-body); }
+
+/* Audio processing workflow */
+.dp-page .workflow {
+  background: var(--diagram-bg);
+  border: 1px solid var(--diagram-border);
+  padding: 32px;
+  border-radius: 16px;
+}
+.dp-page .pipeline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr) 40px minmax(0, 1fr);
+  align-items: center;
+}
+.dp-page .stage {
+  background: var(--diagram-node);
+  border: 1px solid var(--diagram-border);
+  border-radius: 12px;
+  min-width: 0;
+  padding: 24px;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.dp-page .stage > svg { color: var(--copper); width: 30px; height: 30px; }
+.dp-page .stage h3 { font-size: 18px; line-height: 1.3; }
+.dp-page .stage p { font-size: 14px; color: var(--text-body); line-height: 1.55; }
+/* The connector never receives pointer input and only its icon is rotated when the stages stack. */
+.dp-page .flow-arrow { display: grid; place-items: center; color: var(--diagram-connector); pointer-events: none; }
+.dp-page .flow-arrow svg { width: 22px; height: 22px; }
+.dp-page .caption { font-size: 14px; color: var(--diagram-caption); margin-top: 20px; }
+
+/* Tools and capabilities */
+.dp-page .tools-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: 16px;
+  align-items: stretch;
+}
+.dp-page .tool,
+.dp-page .cap { padding: 24px; min-width: 0; }
+.dp-page .tool { display: flex; align-items: flex-start; gap: 20px; }
+.dp-page .tool .iconbox { flex: none; }
+.dp-page .tool h3 { font-size: 24px; margin: 2px 0 8px; }
+.dp-page .tool p { color: var(--text-body); font-size: 15px; }
+.dp-page .cap h3 { margin-bottom: 16px; }
+.dp-page .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.dp-page .tag {
+  font-size: 14px;
+  color: var(--text-body);
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  background: var(--surface-tile);
+  border-radius: 100px;
+  line-height: 1.3;
+}
+
+@media (max-width: 900px) {
+  .dp-page .wrap { padding-inline: 28px; }
+  .dp-page .hero-grid { gap: 32px; }
+  .dp-page .glance { padding-left: 24px; }
+  .dp-page .pipeline { grid-template-columns: 1fr; }
+  .dp-page .flow-arrow { height: 32px; }
+  .dp-page .flow-arrow svg { transform: rotate(90deg); }
+  .dp-page .stage { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 6px 16px; padding: 20px; }
+  .dp-page .stage > svg { grid-row: span 2; }
+  .dp-page .stage p { grid-column: 2; }
+}
+@media (max-width: 720px) {
+  .dp-page section[id] { scroll-margin-top: 112px; }
+  .dp-page .wrap { padding-inline: 20px; }
+  .dp-page .hero { padding: 24px 0 48px; }
+  .dp-page .breadcrumb { margin-bottom: 24px; }
+  .dp-page .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+  .dp-page .hero h1 { font-size: clamp(36px, 10vw, 48px); }
+  .dp-page .hero-copy p { font-size: 17px; }
+  .dp-page .glance { border-left: 0; border-top: 1px solid var(--line); padding: 24px 0 0; }
+  .dp-page .section-nav .wrap { gap: 0 18px; padding-block: 6px; }
+  .dp-page .band { padding: 48px 0; }
+  .dp-page .section-head { margin-bottom: 24px; }
+  .dp-page .cards,
+  .dp-page .tools-layout { grid-template-columns: 1fr; }
+  .dp-page .card { padding: 20px; gap: 16px; }
+  .dp-page .workflow { padding: 16px; }
+  .dp-page .tool,
+  .dp-page .cap { padding: 20px; }
+}
+@media (max-width: 360px) {
+  .dp-page .section-nav .wrap { gap: 0 14px; }
+  .dp-page .card { gap: 12px; }
+  .dp-page .tool { gap: 12px; }
+  .dp-page .stage { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dp-page *, .dp-page *::before, .dp-page *::after { transition: none !important; animation: none !important; }
+}

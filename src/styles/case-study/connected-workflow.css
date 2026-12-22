@@ -1,0 +1,176 @@
+/* Opt-in connected vertical workflow (cs-cw- prefix), imported only by the Project 03 case-study page (ConnectedWorkflow.astro renders its markup).
+   Colour, type and shadow values come from the shared homepage tokens; no new palette. Both website themes control it
+   (there is no prefers-color-scheme rule here). Meaning is never colour-only:
+     application-supported / output -> solid --support-blue border + 5px top bar + visible role label
+     manual action / manual review  -> dashed --copper border + visible role label
+     ready path                     -> solid --support-blue border, check glyph, title "Ready after review"
+     held path                      -> dashed --copper border, pause glyph, title "Hold for investigation"
+   Connectors (decoration only, no generated text): steps 1-3 carry a sequential rail connector to the next step; step 4 has none.
+   Only the ready branch draws a connector, and only where the two branches sit side by side (it would otherwise cross the held
+   branch). Nothing is ever drawn from the held branch.
+   The last rule removes the decorative arrow after hero node 4 (hero and workflow semantics must agree); it only applies to nodes
+   marked data-no-connector, which only Project 03 sets. */
+
+.cs-cw {
+  --cw-num: 2.25rem;     /* number badge */
+  --cw-top: 1rem;        /* badge offset from the card top */
+  --cw-gap: 1.75rem;     /* space between steps (connector length) */
+  --cw-pad: 1.25rem;     /* card padding */
+  --cw-bw: 2px;          /* card border width */
+  margin: 24px 0;
+}
+.cs-page .cs-article .cs-cw-disclosure {
+  margin: 0 0 1.5rem;
+  padding: .65rem .95rem;
+  border-left: 2px solid var(--support-blue);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-card);
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.cs-cw-steps { display: grid; gap: var(--cw-gap); margin: 0; padding: 0; list-style: none; }
+.cs-cw-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--cw-num) minmax(0, 1fr);
+  column-gap: 1rem;
+  min-width: 0;
+}
+.cs-cw-num {
+  align-self: start;
+  display: grid;
+  place-items: center;
+  width: var(--cw-num);
+  height: var(--cw-num);
+  margin-top: var(--cw-top);
+  border-radius: 50%;
+  background: var(--text);
+  color: var(--bg);
+  font: 700 .9rem/1 var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sequential rail connector: steps 1-3 only (data-connects="next"). Step 4 ("ready-only") and step 5 ("end") draw none. */
+.cs-cw-step[data-connects="next"]::before,
+.cs-cw-step[data-connects="next"]::after { content: ""; position: absolute; }
+.cs-cw-step[data-connects="next"]::before {
+  left: calc(var(--cw-num) / 2 - 1px);
+  top: calc(var(--cw-top) + var(--cw-num) + 4px);
+  bottom: calc(-1 * (var(--cw-gap) + var(--cw-top)) + 14px);
+  width: 2px;
+  background: var(--text-muted);
+}
+.cs-cw-step[data-connects="next"]::after {
+  left: calc(var(--cw-num) / 2 - 6px);
+  bottom: calc(-1 * (var(--cw-gap) + var(--cw-top)) + 6px);
+  border: 6px solid transparent;
+  border-top: 8px solid var(--text-muted);
+  border-bottom: 0;
+}
+
+.cs-cw-card {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  padding: var(--cw-pad);
+  border: var(--cw-bw) solid var(--support-blue);
+  border-radius: 8px;
+  background: var(--surface-card);
+  box-shadow: var(--shadow-card);
+}
+.cs-cw-step[data-actor="application"] .cs-cw-card { border-top-width: 5px; }
+.cs-cw-step[data-actor="manual"] .cs-cw-card { border-style: dashed; border-color: var(--copper); }
+.cs-cw-num { grid-column: 1; grid-row: 1; }
+
+.cs-cw-tag {
+  display: inline-block;
+  margin-bottom: .65rem;
+  padding: .15rem .6rem;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  background: var(--surface-card);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.cs-cw-step[data-actor="application"] > .cs-cw-card > .cs-cw-tag { color: var(--support-blue); border-style: solid; }
+.cs-cw-step[data-actor="manual"] > .cs-cw-card > .cs-cw-tag { color: var(--copper); border-style: dashed; }
+.cs-cw-tag--manual { color: var(--copper); border-style: dashed; }
+
+.cs-article .cs-cw-card h3 { margin: 0 0 .5rem; font-size: 1.15rem; line-height: 1.35; }
+.cs-page .cs-article .cs-cw-card p { margin: 0; font-size: 16px; line-height: 1.55; }
+
+/* Separate manual path inside step 1 */
+.cs-cw-manual {
+  margin-top: 1rem;
+  padding: .75rem .9rem .85rem;
+  border: 2px dashed var(--copper);
+  border-radius: 6px;
+  background: var(--copper-tint);
+}
+.cs-cw-manual .cs-cw-tag { margin-bottom: .45rem; }
+
+/* Illustrative review decision inside step 4 */
+.cs-cw-decision { margin-top: 1.15rem; padding-top: 1.05rem; border-top: 1px solid var(--line-section); }
+.cs-article .cs-cw-decision h4 { margin: 0 0 .35rem; font-size: 1.02rem; line-height: 1.35; }
+.cs-page .cs-article .cs-cw-card .cs-cw-decision-note { margin: 0 0 1rem; font-size: 15px; }
+.cs-cw-branches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.cs-cw-branch { position: relative; min-width: 0; padding: .85rem 1rem 1rem; border-radius: 8px; }
+.cs-cw-branch h5 {
+  margin: 0 0 .35rem;
+  font: 800 1rem/1.35 var(--font-display);
+  overflow-wrap: anywhere;
+}
+.cs-cw-branch--ready { border: 2px solid var(--support-blue); background: color-mix(in srgb, var(--support-blue) 13%, var(--surface-card)); }
+.cs-cw-branch--ready h5 { color: var(--support-blue); }
+.cs-cw-branch--ready h5::before { content: "\2713"; content: "\2713" / ""; margin-right: .45rem; }
+.cs-cw-branch--held { border: 2px dashed var(--copper); background: var(--copper-tint); }
+.cs-cw-branch--held h5 { color: var(--copper); }
+.cs-cw-branch--held h5::before { content: "\23F8"; content: "\23F8" / ""; margin-right: .45rem; }
+
+/* Ready-only continuation to step 5: lives inside the ready branch, runs down through the card edge and the step gap, and ends
+   with an arrowhead on the top edge of step 5. It never exists in the held branch. */
+.cs-cw-ready-link {
+  position: absolute;
+  z-index: 1;
+  left: 1.4rem;
+  top: 100%;
+  width: 2px;
+  /* inner edge of the ready branch -> its 2px border -> step 4 card padding + border -> step gap; minus the 8px arrowhead */
+  height: calc(2px + var(--cw-pad) + var(--cw-bw) + var(--cw-gap) - 8px);
+  background: var(--support-blue);
+}
+.cs-cw-ready-link::after {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 100%;
+  border: 6px solid transparent;
+  border-top: 8px solid var(--support-blue);
+  border-bottom: 0;
+}
+
+/* Hero illustration: no unconditional arrow after a node whose continuation is conditional (node 4 on Project 03).
+   The arrow glyph is removed but the row keeps its height (20px glyph x 1.25 line-height), so the nodes do not touch. */
+.cs-schema .cs-flow li[data-no-connector]::after { content: ""; height: 25px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1050px) {
+  .cs-cw { --cw-pad: 1.1rem; }
+}
+/* Below 641px the two branches stack (ready first). The ready connector would then cross the held branch, so it is not drawn;
+   the ready branch states "Continue to step 05" in text and nothing visual follows the held branch. */
+@media (max-width: 640px) {
+  .cs-cw-branches { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
+  .cs-cw-ready-link { display: none; }
+}
+@media (max-width: 480px) {
+  .cs-cw { --cw-num: 1.9rem; --cw-pad: .95rem; --cw-gap: 1.5rem; }
+  .cs-cw-step { column-gap: .65rem; }
+  .cs-cw-num { font-size: .8rem; }
+  .cs-cw-manual { padding: .65rem .75rem .75rem; }
+}

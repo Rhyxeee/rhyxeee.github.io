@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Probate Record Collection &amp; Automation — Demonstration Drafts</title>
+<!--
+  STRUCTURE
+  Two independent sections. Either can be lifted out on its own together with the CSS blocks
+  that belong to it (shared base + its own block). No JavaScript, no external files, no images.
+    #collection-workflow          Deliverable A — conceptual collection workflow   (.p02 .wf-*)
+    #original-cleaned-comparison  Deliverable B — synthetic Original-to-Cleaned comparison (.p02 .cmp-*)
+
+  PROPOSED PLACEMENT (for later integration, not done here)
+    Both beside "How the Application Supports Operations"; workflow first, comparison second.
+
+  EDITING
+    - Styling: everything is in the single <style> block. Colours are provisional, scoped to
+      ".p02", and are NOT a site-wide palette or framework decision.
+    - Sample data: Deliverable B values are plain text inside the <article data-record-id="...">
+      blocks (look for "SAMPLE DATA"). The sample rules are in the "Illustrative sample rules"
+      panel. All of it is fictional.
+    - Workflow wording: plain text inside the .wf-card elements. Each card carries data-actor
+      (application | operator | conceptual) so roles stay explicit when text is edited.
+-->
+<style>
+/* =====================================================================
+   0. Page shell (outside the two sections; not part of either)
+   ===================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #f6f5f1; color: #1b1c1e; }
+@media (prefers-color-scheme: dark) { body { background: #111315; color: #ecebe7; } }
+.p02-page { max-width: 78rem; margin: 0 auto; padding: clamp(1rem, 4vw, 3rem); font: 1rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+.p02-masthead { margin-bottom: clamp(1.5rem, 4vw, 2.5rem); }
+.p02-eyebrow { margin: 0 0 .6rem; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; opacity: .8; }
+.p02-masthead h1 { margin: 0; font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-size: clamp(1.7rem, 4.5vw, 2.6rem); line-height: 1.15; max-width: 24ch; }
+.p02-lede { margin: .9rem 0 0; max-width: 64ch; opacity: .85; }
+
+/* =====================================================================
+   1. Shared base, tokens and components (scoped to .p02)
+   ===================================================================== */
+.p02 {
+  --bg: #f6f5f1;
+  --surface: #ffffff;
+  --surface-2: #eeece6;
+  --ink: #1b1c1e;
+  --muted: #53565b;
+  --line: #bdb9ad;
+  --accent: #0b5c70;          /* application / automated */
+  --accent-ink: #ffffff;
+  --accent-soft: #dbecf0;
+  --op: #7a4a00;              /* operator / manual */
+  --op-soft: #f5e8cf;
+  --focus: #0b5c70;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+  color-scheme: light dark;
+  color: var(--ink);
+  font: 1rem/1.55 var(--sans);
+  margin-bottom: clamp(2.5rem, 6vw, 4.5rem);
+}
+@media (prefers-color-scheme: dark) {
+  .p02 {
+    --bg: #111315;
+    --surface: #1a1d20;
+    --surface-2: #23272b;
+    --ink: #ecebe7;
+    --muted: #aaaeb4;
+    --line: #4a5057;
+    --accent: #7cc7da;
+    --accent-ink: #0c1f25;
+    --accent-soft: #163640;
+    --op: #f1d18d;
+    --op-soft: #3a2d12;
+    --focus: #7cc7da;
+  }
+}
+.p02 *, .p02 *::before, .p02 *::after { box-sizing: border-box; }
+.p02 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.p02 h2, .p02 h3, .p02 h4 { font-family: var(--serif); line-height: 1.2; margin: 0; font-weight: 700; }
+.p02 p, .p02 ul, .p02 ol, .p02 dl, .p02 dd, .p02 figure { margin: 0; }
+.p02 .mono { font-family: var(--mono); font-size: .92em; }
+.p02 .visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.p02 > header { margin-bottom: 1.5rem; }
+.p02 > header h2 { font-size: clamp(1.4rem, 3.2vw, 1.9rem); margin-top: .75rem; }
+.p02 > header .intro { margin-top: .6rem; max-width: 68ch; color: var(--muted); }
+.p02 > * + * { margin-top: 1.5rem; }
+.p02 > header + * { margin-top: 0; }
+.p02 .badge {
+  display: inline-block; font-size: .82rem; font-weight: 700;
+  padding: .3rem .7rem; border: 2px dashed var(--accent); border-radius: .4rem;
+  color: var(--accent); background: var(--surface);
+}
+.p02 .panel {
+  background: var(--surface); border: 1px solid var(--line); border-radius: .75rem;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+}
+.p02 .panel > h3 { font-size: 1.15rem; margin-bottom: .6rem; }
+.p02 .sub { font-size: .9rem; color: var(--muted); }
+.p02 .grid { display: grid; gap: 1rem; }
+
+/* Role/kind chip: always carries text, so meaning is never colour-only */
+.p02 .tag {
+  display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .04em;
+  text-transform: uppercase; padding: .15rem .5rem; border-radius: 999px;
+  border: 1.5px solid currentColor; color: var(--accent); background: var(--surface);
+}
+.p02 .tag--application { color: var(--accent); border-style: solid; }
+.p02 .tag--operator    { color: var(--op); border-style: dashed; }
+.p02 .tag--conceptual  { color: var(--muted); border-style: dotted; }
+
+/* =====================================================================
+   2. Deliverable A — collection workflow (.wf-*)
+   ===================================================================== */
+.p02 .wf-legend { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.p02 .wf-legend > div { display: flex; flex-direction: column; gap: .35rem; align-items: flex-start; }
+.p02 .wf-legend p { font-size: .88rem; color: var(--muted); }
+
+.p02 .wf-stages { list-style: none; padding: 0; display: grid; gap: 2.1rem; }
+.p02 .wf-stage { position: relative; min-width: 0; }
+/* Shared connector between stages. Deliberately NOT drawn after stage 5 (review decision):
+   only the ready branch continues to step 6, via its own cue below. */
+.p02 .wf-stage:not(:last-child):not([data-stage="5"])::after {   /* decoration only, no text */
+  content: ""; position: absolute; left: 1.5rem; bottom: -1.5rem;
+  border: .6rem solid transparent; border-top-color: var(--muted); border-bottom: 0;
+}
+.p02 .wf-stage__head { display: flex; align-items: center; gap: .7rem; margin-bottom: .7rem; }
+.p02 .wf-stage__head h3 { font-size: 1.2rem; }
+.p02 .wf-num {
+  flex: none; display: inline-grid; place-items: center; width: 2rem; height: 2rem;
+  border-radius: 50%; background: var(--ink); color: var(--bg);
+  font: 700 .95rem/1 var(--mono);
+}
+.p02 .wf-lanes { display: grid; gap: 1rem; }
+@media (min-width: 48rem) {
+  .p02 .wf-lanes--2 { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+}
+@media (min-width: 48rem) {
+  .p02 .wf-lanes--branch { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.p02 .wf-card {
+  min-width: 0; background: var(--surface); border: 2px solid var(--line);
+  border-radius: .6rem; padding: .9rem 1rem 1rem;
+  display: flex; flex-direction: column; align-items: flex-start; gap: .45rem;
+}
+.p02 .wf-card h4 { font-size: 1.05rem; }
+.p02 .wf-card p { font-size: .92rem; color: var(--muted); }
+.p02 .wf-card p strong { color: var(--ink); }
+.p02 .wf-card[data-actor="application"] { border-color: var(--accent); border-top-width: 5px; }
+.p02 .wf-card[data-actor="operator"]    { border-color: var(--op); border-style: dashed; background: var(--surface); }
+.p02 .wf-card[data-actor="conceptual"]  { border-color: var(--muted); border-style: dotted; background: var(--surface-2); }
+.p02 .wf-subcards { display: grid; gap: .75rem; width: 100%; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr)); }
+.p02 .wf-subcard {
+  min-width: 0; background: var(--surface-2); border: 1px solid var(--line);
+  border-radius: .45rem; padding: .7rem .8rem; display: flex; flex-direction: column; gap: .3rem;
+  align-items: flex-start;
+}
+.p02 .wf-subcard h5 { margin: 0; font: 700 .98rem/1.25 var(--serif); }
+.p02 .wf-question {
+  background: var(--op-soft); color: var(--ink); border: 2px dashed var(--op); border-radius: .6rem;
+  padding: .8rem 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin-bottom: 1rem;
+}
+.p02 .wf-question p { font-weight: 700; }
+.p02 .wf-card .wf-return, .p02 .wf-card .wf-continue {
+  display: inline-block; font-size: .88rem; font-weight: 700; padding: .25rem .6rem; border-radius: .35rem;
+}
+.p02 .wf-card .wf-return { color: var(--op); border: 2px dashed var(--op); background: var(--op-soft); }   /* held: back up to step 4 */
+.p02 .wf-card .wf-continue { color: var(--surface); background: var(--op); border: 2px solid var(--op); }   /* ready: on to step 6 */
+.p02 .wf-card[data-node="ready"] { position: relative; }
+.p02 .wf-card[data-node="ready"]::after {   /* arrow leaving the ready card only; decoration, no text */
+  content: ""; position: absolute; left: 1.5rem; bottom: -1.5rem;
+  border: .6rem solid transparent; border-top-color: var(--op); border-bottom: 0;
+}
+
+.p02 .wf-equiv ol { padding-left: 1.3rem; display: grid; gap: .45rem; max-width: 80ch; }
+.p02 .wf-note { font-size: .9rem; color: var(--muted); max-width: 80ch; }
+
+/* =====================================================================
+   3. Deliverable B — Original-to-Cleaned comparison (.cmp-*)
+   ===================================================================== */
+.p02 .cmp-rules { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+.p02 .cmp-rules ul { padding-left: 1.2rem; display: grid; gap: .35rem; font-size: .95rem; }
+.p02 .cmp-legend { display: flex; flex-wrap: wrap; gap: .5rem .75rem; align-items: center; font-size: .9rem; color: var(--muted); }
+.p02 .cmp-dash {
+  display: inline-grid; place-items: center; min-width: 2rem; padding: 0 .4rem;
+  border: 1px dashed var(--muted); border-radius: .3rem; color: var(--ink); font-weight: 700;
+}
+.p02 .cmp-records { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); }
+.p02 .cmp-record {
+  min-width: 0; background: var(--surface); border: 1px solid var(--line);
+  border-radius: .75rem; padding: 1rem; display: flex; flex-direction: column; gap: .8rem;
+}
+.p02 .cmp-record header { display: flex; flex-direction: column; gap: .4rem; align-items: flex-start; }
+.p02 .cmp-record h4 { font-size: 1.2rem; }
+.p02 .cmp-status {
+  display: inline-flex; gap: .45rem; align-items: baseline; font-size: .9rem; font-weight: 700;
+  padding: .3rem .6rem; border-radius: .4rem;
+}
+.p02 .cmp-status--ready { background: var(--accent); color: var(--accent-ink); border: 2px solid var(--accent); }
+.p02 .cmp-status--hold  { background: var(--op-soft); color: var(--op); border: 2px dashed var(--op); }
+
+.p02 table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.p02 caption { text-align: left; }
+.p02 th, .p02 td { text-align: left; vertical-align: top; padding: .5rem .5rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.p02 thead th { overflow-wrap: normal; hyphens: none; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border-bottom: 2px solid var(--ink); }
+.p02 tbody th { font-weight: 600; width: 5.2rem; }
+.p02 .val { font-family: var(--mono); font-size: .9em; display: block; }
+.p02 .note { display: block; font-size: .78rem; color: var(--muted); margin-top: .15rem; }
+.p02 .is-empty .cmp-dash { font-family: var(--sans); }
+
+.p02 .cmp-review { display: grid; gap: .5rem; border-top: 1px solid var(--line); padding-top: .8rem; }
+.p02 .cmp-review dt { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.p02 .cmp-review dd { font-size: .93rem; }
+.p02 .cmp-count { font-size: 1rem; margin-top: .8rem; }
+.p02 .cmp-fictional-postal { margin-top: .6rem; }
+.p02 .cmp-count strong { font-family: var(--mono); }
+.p02 .cmp-explain { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+.p02 .cmp-explain h3 { font-size: 1.05rem; margin-bottom: .4rem; }
+.p02 .cmp-explain p { font-size: .93rem; color: var(--muted); }
+.p02 .cmp-summary-wrap { overflow-x: auto; }
+.p02 .cmp-summary th, .p02 .cmp-summary td { overflow-wrap: break-word; }
+.p02 .cmp-summary tbody th { width: auto; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="p02-page">
+
+<header class="p02-masthead">
+  <p class="p02-eyebrow">Project 02 · Probate Record Collection &amp; Automation · Draft for coordinator review</p>
+  <h1>Collection workflow and Original-to-Cleaned comparison</h1>
+  <p class="p02-lede">Two independent, static demonstration drafts. Both use fictional sources and sample data, and illustrate roles and concepts only. They are not screenshots of working software and are not published.</p>
+</header>
+
+<!-- =====================================================================
+     DELIVERABLE A — COLLECTION WORKFLOW
+     ===================================================================== -->
+<section class="p02" id="collection-workflow" aria-labelledby="wf-title">
+  <header>
+    <span class="badge">Synthetic example — for demonstration only</span>
+    <h2 id="wf-title">Probate collection workflow: who does what</h2>
+    <p class="intro">A conceptual diagram, not an exact application architecture and not a recreated court interface. Sources A–C have automated collection support; source D is collected manually. Collection, normalization, source verification and CRM upload are separate steps with separate roles.</p>
+  </header>
+
+  <div class="panel" aria-labelledby="wf-key-title">
+    <h3 id="wf-key-title">Role key</h3>
+    <div class="wf-legend">
+      <div><span class="tag tag--application">Application · automated support</span><p>Solid border, teal top bar. The application searches, retrieves, produces outputs and supports consolidation.</p></div>
+      <div><span class="tag tag--operator">Operator · manual action</span><p>Dashed border. A person collects, compares, investigates and uploads.</p></div>
+      <div><span class="tag tag--conceptual">Conceptual · illustrative only</span><p>Dotted border, shaded. Shown as an idea; not assumed to be an application step.</p></div>
+    </div>
+  </div>
+
+  <div role="group" aria-labelledby="wf-diagram-title">
+    <h3 id="wf-diagram-title" class="visually-hidden">Workflow diagram, steps 1 to 6 (equivalent text follows the diagram)</h3>
+    <ol class="wf-stages">
+
+      <li class="wf-stage" data-stage="1">
+        <div class="wf-stage__head"><span class="wf-num" aria-hidden="true">1</span><h3><span class="visually-hidden">Step 1: </span>Search and retrieve relevant information</h3></div>
+        <div class="wf-lanes wf-lanes--2">
+          <div class="wf-card" data-node="collect-auto" data-actor="application">
+            <span class="tag tag--application">Application · automated collection support</span>
+            <h4>Fictional sources A, B and C</h4>
+            <p>The application searches each source and retrieves relevant information. Changes in a source system can interrupt collection, so automation is not a guarantee of completeness or accuracy.</p>
+          </div>
+          <div class="wf-card" data-node="collect-manual" data-actor="operator">
+            <span class="tag tag--operator">Operator · manual collection</span>
+            <h4>Fictional source D</h4>
+            <p>The operator collects this source by hand. It does not run through the application.</p>
+          </div>
+        </div>
+      </li>
+
+      <li class="wf-stage" data-stage="2">
+        <div class="wf-stage__head"><span class="wf-num" aria-hidden="true">2</span><h3><span class="visually-hidden">Step 2: </span>Outputs</h3></div>
+        <div class="wf-lanes wf-lanes--2">
+          <div class="wf-card" data-node="outputs-auto" data-actor="application">
+            <span class="tag tag--application">Application · sources A–C only</span>
+            <h4>Two separate outputs</h4>
+            <div class="wf-subcards">
+              <div class="wf-subcard" data-node="output-original">
+                <span class="tag tag--application">Original output</span>
+                <p>The application’s record of what was retrieved. It is not necessarily untouched raw court text, and it is <strong>not</strong> authoritative source evidence.</p>
+              </div>
+              <div class="wf-subcard" data-node="output-cleaned">
+                <span class="tag tag--application">Cleaned output · data normalization</span>
+                <p>Formatting standardized for use. A standardized value is <strong>not</strong> a verified value.</p>
+              </div>
+            </div>
+          </div>
+          <div class="wf-card" data-node="outputs-manual" data-actor="conceptual">
+            <span class="tag tag--conceptual">Conceptual · source D</span>
+            <h4>Manually collected information</h4>
+            <p>No automatic Original or Cleaned files are assumed for source D.</p>
+          </div>
+        </div>
+      </li>
+
+      <li class="wf-stage" data-stage="3">
+        <div class="wf-stage__head"><span class="wf-num" aria-hidden="true">3</span><h3><span class="visually-hidden">Step 3: </span>Consolidate and prepare for downstream work</h3></div>
+        <div class="wf-lanes wf-lanes--2">
+          <div class="wf-card" data-node="prepare-auto" data-actor="application">
+            <span class="tag tag--application">Application · consolidation support</span>
+            <h4>Sources A–C</h4>
+            <p>Outputs from the automated sources can be consolidated and prepared for downstream work.</p>
+          </div>
+          <div class="wf-card" data-node="prepare-manual" data-actor="conceptual">
+            <span class="tag tag--conceptual">Conceptual · source D</span>
+            <h4>Downstream preparation of source D</h4>
+            <p>Shown as a concept only. It is not assumed to be part of a specific application consolidation command.</p>
+          </div>
+        </div>
+      </li>
+
+      <li class="wf-stage" data-stage="4">
+        <div class="wf-stage__head"><span class="wf-num" aria-hidden="true">4</span><h3><span class="visually-hidden">Step 4: </span>Compare against the authoritative sources</h3></div>
+        <div class="wf-lanes">
+          <div class="wf-card" data-node="compare" data-actor="operator">
+            <span class="tag tag--operator">Operator · manual source verification</span>
+            <h4>Operator source comparison</h4>
+            <p>The operator compares the outputs, and the manually collected source D information, with the authoritative source evidence. The Original output is not that evidence.</p>
+          </div>
+        </div>
+      </li>
+
+      <li class="wf-stage" data-stage="5">
+        <div class="wf-stage__head"><span class="wf-num" aria-hidden="true">5</span><h3><span class="visually-hidden">Step 5: </span>Review decision</h3></div>
+        <div class="wf-question" data-node="decision" data-actor="operator">
+          <span class="tag tag--operator">Operator · decision</span>
+          <p>Is any discrepancy unresolved, or is any required information missing?</p>
+        </div>
+        <div class="wf-lanes wf-lanes--branch">
+          <div class="wf-card" data-node="exception" data-actor="operator">
+            <span class="tag tag--operator">Operator · exception investigation</span>
+            <h4>Yes: hold and investigate</h4>
+            <p>Correct a value only with supported source evidence, then <strong>review again</strong>. Unresolved or excluded items stay out of the ready set.</p>
+            <p class="wf-return"><span aria-hidden="true">↑ </span>Returns to step 4: source comparison</p>
+          </div>
+          <div class="wf-card" data-node="ready" data-actor="operator">
+            <span class="tag tag--operator">Operator · reviewed</span>
+            <h4>No: item joins the ready set</h4>
+            <p>Only items with no open discrepancy and no missing required information are released from review.</p>
+            <p class="wf-continue"><span aria-hidden="true">↓ </span>Continues to step 6: manual CRM upload</p>
+          </div>
+        </div>
+      </li>
+
+      <li class="wf-stage" data-stage="6">
+        <div class="wf-stage__head"><span class="wf-num" aria-hidden="true">6</span><h3><span class="visually-hidden">Step 6: </span>Manual CRM upload</h3></div>
+        <div class="wf-lanes">
+          <div class="wf-card" data-node="upload" data-actor="operator">
+            <span class="tag tag--operator">Operator · manual CRM upload</span>
+            <h4>Prepare and upload by hand, after review</h4>
+            <p>The operator prepares and uploads only the ready set. Upload is a separate manual action, not an automatic result of collection or normalization. Held items are not uploaded.</p>
+          </div>
+        </div>
+      </li>
+
+    </ol>
+  </div>
+
+  <div class="panel wf-equiv" aria-labelledby="wf-equiv-title">
+    <h3 id="wf-equiv-title">Equivalent text</h3>
+    <ol>
+      <li><strong>Collect.</strong> Application: automated collection support searches and retrieves information for fictional sources A, B and C. Operator: collects fictional source D manually, outside the application.</li>
+      <li><strong>Outputs.</strong> Application: separate Original and Cleaned outputs for A–C. Original is not necessarily untouched raw court text and is not source evidence; Cleaned is normalized formatting, not verification. Conceptual: no automatic output files are assumed for D.</li>
+      <li><strong>Consolidate.</strong> Application: supports consolidating A–C for downstream work. Conceptual: downstream preparation of D, not assumed to be part of a specific consolidation command.</li>
+      <li><strong>Compare.</strong> Operator: compares outputs and source D information with authoritative source evidence (manual verification).</li>
+      <li><strong>Decide.</strong> Operator: if a discrepancy is unresolved or required information is missing, investigate, correct only with supported evidence and review again from step 4; the item stays out of the ready set. Otherwise the item joins the ready set.</li>
+      <li><strong>Upload.</strong> Operator: manually prepares and uploads the ready set to the CRM, only after review.</li>
+    </ol>
+  </div>
+
+  <p class="wf-note">Synthetic, generic labels only. This diagram shows no business qualification rules, schedules, measured results or county-specific policy, and does not describe current technical status.</p>
+</section>
+
+<!-- =====================================================================
+     DELIVERABLE B — SYNTHETIC ORIGINAL-TO-CLEANED COMPARISON
+     ===================================================================== -->
+<section class="p02" id="original-cleaned-comparison" aria-labelledby="cmp-title">
+  <header>
+    <span class="badge">Synthetic example — for demonstration only</span>
+    <h2 id="cmp-title">Original-to-Cleaned comparison with manual verification</h2>
+    <p class="intro">Three invented sample records, a small invented set of fields, and invented review evidence. The sample rules and fields are fictional and are not actual application rules or export formats. No real property or personal data, CRM record or upload is shown.</p>
+    <p class="cmp-count" data-role="counts"><strong data-count="records">3</strong> sample records retained for comparison · <strong data-count="ready">1</strong> ready for manual CRM preparation after illustrative review · <strong data-count="held">2</strong> unresolved and not released</p>
+  </header>
+
+  <div class="grid cmp-rules">
+    <div class="panel" aria-labelledby="cmp-rules-title">
+      <h3 id="cmp-rules-title">Illustrative sample rules (normalization only)</h3>
+      <ul>
+        <li>Uppercase the contact label and the locality.</li>
+        <li>Map the explicit input <span class="mono">ohio</span> to <span class="mono">OH</span>.</li>
+        <li>Keep postal code text exactly as provided. It is a string, so leading zeros stay.</li>
+        <li>Keep a blank as a blank. Nothing is filled in.</li>
+        <li>Do not infer a contact role or guess a fix for a conflicting association.</li>
+      </ul>
+    </div>
+    <div class="panel" aria-labelledby="cmp-ready-title">
+      <h3 id="cmp-ready-title">Illustrative ready state (manual review)</h3>
+      <p>In this example, all four sample fields (contact label, locality, region, postal code) and a confirmed source association are required before a record is ready for manual CRM preparation. This is a demonstration condition, not an operational business requirement.</p>
+      <p class="sub cmp-fictional-postal">The postal codes <span class="mono">00001</span> and <span class="mono">00003</span> are fictional display strings, not validated postal addresses.</p>
+    </div>
+  </div>
+
+  <p class="cmp-legend"><span class="cmp-dash" aria-hidden="true">—</span><span><strong>Dash = empty cell.</strong> A dash is shown here for presentation only. In the Cleaned data the cell is actually empty; no placeholder text is written into it. Review status is shown separately.</span></p>
+
+  <div class="cmp-records" role="group" aria-label="Three sample records, field by field">
+
+    <!-- SAMPLE DATA: DEMO-P01 -->
+    <article class="cmp-record" data-record-id="DEMO-P01" data-source="A" data-status="ready" aria-labelledby="rec-p01">
+      <header>
+        <h4 id="rec-p01"><span class="mono">DEMO-P01</span> <span class="sub">· Fictional source A</span></h4>
+        <p class="cmp-status cmp-status--ready" data-role="outcome"><span aria-hidden="true">✓</span><span>Ready for manual CRM preparation after review</span></p>
+      </header>
+      <table>
+        <caption class="visually-hidden">DEMO-P01: Original and Cleaned values by field</caption>
+        <thead><tr><th scope="col">Field</th><th scope="col">Original</th><th scope="col">Cleaned</th></tr></thead>
+        <tbody>
+          <tr data-field="contact"><th scope="row">Contact label</th>
+            <td data-col="original"><span class="val">sample contact alpha</span></td>
+            <td data-col="cleaned"><span class="val">SAMPLE CONTACT ALPHA</span><span class="note">Uppercased</span></td></tr>
+          <tr data-field="locality"><th scope="row">Locality</th>
+            <td data-col="original"><span class="val">example city</span></td>
+            <td data-col="cleaned"><span class="val">EXAMPLE CITY</span><span class="note">Uppercased</span></td></tr>
+          <tr data-field="region"><th scope="row">Region</th>
+            <td data-col="original"><span class="val">ohio</span></td>
+            <td data-col="cleaned"><span class="val">OH</span><span class="note">Explicit input mapped</span></td></tr>
+          <tr data-field="postal"><th scope="row">Postal code</th>
+            <td data-col="original"><span class="val">00001</span></td>
+            <td data-col="cleaned"><span class="val">00001</span><span class="note">Kept as text; leading zeros preserved</span></td></tr>
+        </tbody>
+      </table>
+      <dl class="cmp-review">
+        <div><dt>Manual verification result</dt><dd data-role="verification">Confirmed (illustrative)</dd></div>
+        <div><dt>Reason · fictional review evidence</dt><dd data-role="evidence">All listed sample values confirmed</dd></div>
+      </dl>
+    </article>
+
+    <!-- SAMPLE DATA: DEMO-P02 -->
+    <article class="cmp-record" data-record-id="DEMO-P02" data-source="B" data-status="hold" aria-labelledby="rec-p02">
+      <header>
+        <h4 id="rec-p02"><span class="mono">DEMO-P02</span> <span class="sub">· Fictional source B</span></h4>
+        <p class="cmp-status cmp-status--hold" data-role="outcome"><span aria-hidden="true">!</span><span>Review — missing sample postal code</span></p>
+      </header>
+      <table>
+        <caption class="visually-hidden">DEMO-P02: Original and Cleaned values by field</caption>
+        <thead><tr><th scope="col">Field</th><th scope="col">Original</th><th scope="col">Cleaned</th></tr></thead>
+        <tbody>
+          <tr data-field="contact"><th scope="row">Contact label</th>
+            <td data-col="original"><span class="val">sample contact beta</span></td>
+            <td data-col="cleaned"><span class="val">SAMPLE CONTACT BETA</span><span class="note">Uppercased</span></td></tr>
+          <tr data-field="locality"><th scope="row">Locality</th>
+            <td data-col="original"><span class="val">example town</span></td>
+            <td data-col="cleaned"><span class="val">EXAMPLE TOWN</span><span class="note">Uppercased</span></td></tr>
+          <tr data-field="region"><th scope="row">Region</th>
+            <td data-col="original"><span class="val">ohio</span></td>
+            <td data-col="cleaned"><span class="val">OH</span><span class="note">Explicit input mapped</span></td></tr>
+          <tr data-field="postal"><th scope="row">Postal code</th>
+            <td data-col="original" data-empty="true"><span class="val is-empty"><span class="cmp-dash" aria-hidden="true">—</span><span class="visually-hidden">empty</span></span></td>
+            <td data-col="cleaned" data-empty="true"><span class="val is-empty"><span class="cmp-dash" aria-hidden="true">—</span><span class="visually-hidden">empty</span></span><span class="note">Blank preserved; not guessed or filled</span></td></tr>
+        </tbody>
+      </table>
+      <dl class="cmp-review">
+        <div><dt>Manual verification result</dt><dd data-role="verification">Unresolved — not released</dd></div>
+        <div><dt>Reason · fictional review evidence</dt><dd data-role="evidence">Postal code not available; unresolved</dd></div>
+      </dl>
+    </article>
+
+    <!-- SAMPLE DATA: DEMO-P03 -->
+    <article class="cmp-record" data-record-id="DEMO-P03" data-source="C" data-status="hold" aria-labelledby="rec-p03">
+      <header>
+        <h4 id="rec-p03"><span class="mono">DEMO-P03</span> <span class="sub">· Fictional source C</span></h4>
+        <p class="cmp-status cmp-status--hold" data-role="outcome"><span aria-hidden="true">!</span><span>Review — source association uncertain</span></p>
+      </header>
+      <table>
+        <caption class="visually-hidden">DEMO-P03: Original and Cleaned values by field</caption>
+        <thead><tr><th scope="col">Field</th><th scope="col">Original</th><th scope="col">Cleaned</th></tr></thead>
+        <tbody>
+          <tr data-field="contact"><th scope="row">Contact label</th>
+            <td data-col="original"><span class="val">sample contact gamma</span></td>
+            <td data-col="cleaned"><span class="val">SAMPLE CONTACT GAMMA</span><span class="note">Uppercased</span></td></tr>
+          <tr data-field="locality"><th scope="row">Locality</th>
+            <td data-col="original"><span class="val">example village</span></td>
+            <td data-col="cleaned"><span class="val">EXAMPLE VILLAGE</span><span class="note">Uppercased</span></td></tr>
+          <tr data-field="region"><th scope="row">Region</th>
+            <td data-col="original"><span class="val">ohio</span></td>
+            <td data-col="cleaned"><span class="val">OH</span><span class="note">Explicit input mapped</span></td></tr>
+          <tr data-field="postal"><th scope="row">Postal code</th>
+            <td data-col="original"><span class="val">00003</span></td>
+            <td data-col="cleaned"><span class="val">00003</span><span class="note">Kept as text; leading zeros preserved</span></td></tr>
+        </tbody>
+      </table>
+      <dl class="cmp-review">
+        <div><dt>Manual verification result</dt><dd data-role="verification">Unresolved — not released</dd></div>
+        <div><dt>Reason · fictional review evidence</dt><dd data-role="evidence">Source identity/locality association uncertain; unresolved</dd></div>
+      </dl>
+    </article>
+
+  </div>
+
+  <div class="panel cmp-summary" aria-labelledby="cmp-summary-title">
+    <h3 id="cmp-summary-title">Outcome summary</h3>
+    <div class="cmp-summary-wrap">
+      <table data-role="summary">
+        <caption class="visually-hidden">Review outcome and ready-set status for each fictional sample record</caption>
+        <thead><tr><th scope="col">Record</th><th scope="col">Review outcome</th><th scope="col">Ready set</th></tr></thead>
+        <tbody>
+          <tr data-record-id="DEMO-P01"><th scope="row"><span class="mono">DEMO-P01</span><span class="note">Source A</span></th><td>Ready for manual CRM preparation after review</td><td>Yes</td></tr>
+          <tr data-record-id="DEMO-P02"><th scope="row"><span class="mono">DEMO-P02</span><span class="note">Source B</span></th><td>Review — missing sample postal code</td><td>No (held)</td></tr>
+          <tr data-record-id="DEMO-P03"><th scope="row"><span class="mono">DEMO-P03</span><span class="note">Source C</span></th><td>Review — source association uncertain</td><td>No (held)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid cmp-explain">
+    <div class="panel">
+      <h3>Normalization is not verification</h3>
+      <p>Cleaning changes formatting, such as capitals and a region abbreviation. It does not show that a value is true. DEMO-P03 is fully formatted yet still unresolved, because its source association is uncertain.</p>
+    </div>
+    <div class="panel">
+      <h3>Missing data stays missing</h3>
+      <p>DEMO-P02 has no postal code, so the Cleaned cell stays empty. The record is held for review instead of being filled in or guessed.</p>
+    </div>
+    <div class="panel">
+      <h3>Corrections need source support</h3>
+      <p>A value would change only when the authoritative source supports it, followed by another review. In this example neither held record is corrected, and neither is released.</p>
+    </div>
+  </div>
+</section>
+
+</div>
+</body>
+</html>

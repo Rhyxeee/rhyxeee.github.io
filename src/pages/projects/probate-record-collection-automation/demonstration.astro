@@ -1,0 +1,25 @@
+---
+// Project 02 supporting demonstration (native adaptation of the accepted standalone artifact).
+import CaseStudyLayout from '../../../layouts/CaseStudyLayout.astro';
+import P02Demonstration from '../../../components/demonstrations/P02Demonstration.astro';
+import { p02, p02DemonstrationPath } from '../../../data/case-studies/p02';
+import '../../../styles/case-study/demonstration-p02.css';
+
+// Approved P02-D1 wording: title "... — Workflow Demonstrations" (standalone: "Demonstration Drafts"), approved meta description.
+// The site-name suffix follows the accepted Project 01 convention.
+const title = `${p02.titleText} — Workflow Demonstrations | Mark Anthony Nene`;
+const description =
+  'Explore two synthetic demonstrations of probate-record collection, Original-to-Cleaned data preparation, and manual verification.';
+---
+
+<CaseStudyLayout title={title} description={description} path={p02DemonstrationPath}>
+  <div class="cs-wrap pd-shell">
+    <nav class="pd-nav" aria-label="Return navigation">
+      <a class="cs-back" href={p02.path}><span aria-hidden="true">←</span> Back to Case Study</a>
+    </nav>
+    <P02Demonstration />
+    <nav class="pd-nav pd-nav--end" aria-label="Return to case study">
+      <a class="cs-secondary" href={p02.path}><span aria-hidden="true">←</span> Back to Case Study</a>
+    </nav>
+  </div>
+</CaseStudyLayout>

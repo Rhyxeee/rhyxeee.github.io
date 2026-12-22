@@ -1,0 +1,60 @@
+---
+import SiteHeader from '../components/home/SiteHeader.astro';
+import SiteFooter from '../components/home/SiteFooter.astro';
+import ProjectDialog from '../components/home/ProjectDialog.astro';
+import { meta, sectionIds } from '../data/homepage';
+import '../styles/home/tokens.css';
+import '../styles/home/base.css';
+import '../styles/home/hero.css';
+import '../styles/home/projects.css';
+import '../styles/home/experience.css';
+import '../styles/home/about-contact.css';
+import '../styles/home/motion.css';
+// Imported last on purpose: it keeps the generated stylesheet order exactly as accepted (importing it first reorders data-manager.css relative to case-study.css).
+import '../styles/fonts.css';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{meta.title}</title>
+    <meta name="description" content={meta.description} />
+    <link rel="canonical" href={meta.canonical} />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon_io/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon_io/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon_io/apple-touch-icon.png" />
+
+    {/* Approved typography: Manrope, Plus Jakarta Sans and Source Sans 3, self-hosted (src/styles/fonts.css; files and licences in public/fonts). */}
+
+    <!-- Theme before first paint: explicit saved choice, else system preference, else dark.
+         Storage failures fall back safely to the default without errors. -->
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add('js');
+        var theme = null;
+        try { theme = window.localStorage.getItem('man-theme'); } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        root.setAttribute('data-theme', theme);
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href={`#${sectionIds.main}`}>Skip to main content</a>
+    <SiteHeader />
+    <main id={sectionIds.main} tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter />
+    <ProjectDialog />
+    <script>
+      import '../scripts/home.ts';
+    </script>
+  </body>
+</html>

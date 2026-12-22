@@ -1,0 +1,8 @@
+---
+// Site 404 page on the current portfolio design. Copy: src/data/compat.ts
+// Links are root-absolute because GitHub Pages serves this page for missing URLs at any depth.
+import CompatPage from '../components/compat/CompatPage.astro';
+import { compatPages } from '../data/compat';
+---
+
+<CompatPage page={compatPages.notFound} />

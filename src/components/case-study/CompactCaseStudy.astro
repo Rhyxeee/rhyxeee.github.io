@@ -1,0 +1,60 @@
+---
+// Compact case-study template (Project 04): the same hero, narrative sections, contribution list, workflow cards,
+// demonstration preview and status panel as the detailed template, in a single reading column with no sticky section index.
+// Styling for the compact layout: styles/case-study/compact-case-study.css (imported by the route).
+import type { CaseStudy } from '../../data/case-studies/types';
+import CaseStudyHero from './CaseStudyHero.astro';
+import NarrativeSection from './NarrativeSection.astro';
+import ContributionList from './ContributionList.astro';
+import WorkflowCards from './WorkflowCards.astro';
+import DemoPreview from './DemoPreview.astro';
+import StatusPanel from './StatusPanel.astro';
+
+interface Props {
+  study: CaseStudy;
+}
+const { study } = Astro.props;
+if (study.variant !== 'compact') throw new Error(`CompactCaseStudy cannot render the "${study.variant}" variant`);
+---
+
+<div class="cs-page cs-page--compact">
+  <div class="cs-wrap cs-crumb">
+    <a class="cs-back" href={study.back.href}><span aria-hidden="true">←</span> {study.back.label}</a>
+  </div>
+
+  <CaseStudyHero study={study} />
+
+  <div class="cs-wrap cs-compact-body">
+    <article class="cs-article">
+      {study.sections.map((s) => (
+        <NarrativeSection id={s.id} kicker={s.kicker} heading={s.heading} parts={s.kind === 'workflow'}>
+          {s.kind === 'prose' && s.paragraphs.map((p) => <p>{p}</p>)}
+          {s.kind === 'contributions' && (
+            <>
+              <p>{Array.isArray(s.intro) ? s.intro[0] : s.intro}</p>
+              {Array.isArray(s.intro) && s.intro.slice(1).map((p) => <p>{p}</p>)}
+              <ContributionList items={s.items} />
+            </>
+          )}
+          {s.kind === 'workflow' && (
+            <>
+              <WorkflowCards cards={s.cards} layout="row" />
+              <p class="cs-tools"><b>{s.tools.label}:</b> {s.tools.text}</p>
+              {study.demonstration && study.demonstration.placement === s.id && (
+                <DemoPreview demonstration={study.demonstration} />
+              )}
+            </>
+          )}
+          {s.kind === 'status' && <StatusPanel status={s.status} paragraphs={s.paragraphs} />}
+        </NarrativeSection>
+      ))}
+
+      <nav class="cs-onward" aria-label="Case study navigation">
+        <a class="cs-secondary" href={study.back.href}><span aria-hidden="true">←</span> {study.back.label}</a>
+        {study.demonstration && (
+          <a class="action" href={study.demonstration.href}>{study.demonstration.label} <span aria-hidden="true">→</span></a>
+        )}
+      </nav>
+    </article>
+  </div>
+</div>

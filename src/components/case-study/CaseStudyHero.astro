@@ -1,0 +1,21 @@
+---
+import type { CaseStudy } from '../../data/case-studies/types';
+import WorkflowIllustration from './WorkflowIllustration.astro';
+
+interface Props {
+  study: CaseStudy;
+}
+const { study } = Astro.props;
+---
+
+<section class={study.variant === 'compact' ? 'cs-intro cs-intro--compact' : 'cs-intro'} aria-labelledby="cs-title">
+  <div class="cs-wrap cs-intro-grid">
+    <div class="cs-intro-copy" data-cs-hero-copy>
+      <p class="cs-eyebrow">{study.eyebrow}</p>
+      <h1 id="cs-title">{study.title.before}{study.title.before && <><br />{' '}</>}<span class="cs-accent">{study.title.accent}</span>{study.title.after}</h1>
+      <p class="cs-lede">{study.subtitle}</p>
+      <span class="cs-status"><span class="cs-dot" aria-hidden="true"></span>{study.status}</span>
+    </div>
+    <WorkflowIllustration {...study.illustration} />
+  </div>
+</section>

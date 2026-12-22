@@ -1,0 +1,67 @@
+---
+// Detailed case-study template: editorial intro, sticky section index, continuous narrative sections.
+// A future `compact` variant would get its own template; this one only renders `detailed` content.
+import type { CaseStudy } from '../../data/case-studies/types';
+import CaseStudyHero from './CaseStudyHero.astro';
+import SectionIndex from './SectionIndex.astro';
+import NarrativeSection from './NarrativeSection.astro';
+import ContributionList from './ContributionList.astro';
+import WorkflowCards from './WorkflowCards.astro';
+import ConnectedWorkflow from './ConnectedWorkflow.astro';
+import DemoPreview from './DemoPreview.astro';
+import StatusPanel from './StatusPanel.astro';
+
+interface Props {
+  study: CaseStudy;
+}
+const { study } = Astro.props;
+if (study.variant !== 'detailed') throw new Error(`DetailedCaseStudy cannot render the "${study.variant}" variant`);
+---
+
+<div class="cs-page">
+  <div class="cs-wrap cs-crumb">
+    <a class="cs-back" href={study.back.href}><span aria-hidden="true">←</span> {study.back.label}</a>
+  </div>
+
+  <CaseStudyHero study={study} />
+
+  <div class="cs-wrap cs-page-grid">
+    <SectionIndex title={study.indexTitle ?? 'In this case study'} sections={study.sections} />
+
+    <article class="cs-article">
+      {study.sections.map((s) => {
+        // Card grid by default; the connected vertical workflow only for a project that opts in with `connected` data (Project 03).
+        const Workflow = s.kind === 'workflow' && s.connected ? ConnectedWorkflow : WorkflowCards;
+        return (
+        <NarrativeSection id={s.id} kicker={s.kicker} heading={s.heading} parts={s.kind === 'workflow'}>
+          {s.kind === 'prose' && s.paragraphs.map((p) => <p>{p}</p>)}
+          {s.kind === 'contributions' && (
+            <>
+              <p>{Array.isArray(s.intro) ? s.intro[0] : s.intro}</p>
+              {Array.isArray(s.intro) && s.intro.slice(1).map((p) => <p>{p}</p>)}
+              <ContributionList items={s.items} />
+            </>
+          )}
+          {s.kind === 'workflow' && (
+            <>
+              <Workflow cards={s.cards} connected={s.connected} />
+              <p class="cs-tools"><b>{s.tools.label}:</b> {s.tools.text}</p>
+              {study.demonstration && study.demonstration.placement === s.id && (
+                <DemoPreview demonstration={study.demonstration} />
+              )}
+            </>
+          )}
+          {s.kind === 'status' && <StatusPanel status={s.status} paragraphs={s.paragraphs} />}
+        </NarrativeSection>
+        );
+      })}
+
+      <nav class="cs-onward" aria-label="Case study navigation">
+        <a class="cs-secondary" href={study.back.href}><span aria-hidden="true">←</span> {study.back.label}</a>
+        {study.demonstration && (
+          <a class="action" href={study.demonstration.href}>{study.demonstration.label} <span aria-hidden="true">→</span></a>
+        )}
+      </nav>
+    </article>
+  </div>
+</div>

@@ -1,0 +1,388 @@
+/* Work Experience: two stacked copper-accented role cards with an in-place responsibilities face.
+   Desktop: both faces share one grid cell, so the card never changes size (no layout shift).
+   Locked timings: 1200ms hover trigger (script), 360ms entrance, 320ms exit. */
+
+.exp-section { background: var(--bg); border-top: 1px solid var(--line-section); }
+.exp-inner { max-width: 1440px; margin: 0 auto; padding: 104px 5% 112px; }
+
+.role-intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 52px;
+}
+
+.role-entries {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(32px, 4vw, 56px);
+  align-items: start;
+}
+
+.role-entry {
+  position: relative;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--surface-card);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--copper);
+  border-radius: 6px;
+  box-shadow: var(--shadow-card);
+  transition: border-color .2s ease, background .2s ease;
+}
+.role-entry:focus-within,
+.role-entry.is-active { border-color: var(--copper); }
+@media (hover: hover) and (pointer: fine) {
+  .role-entry:hover { background: var(--surface-card-hover); border-color: var(--copper); }
+}
+
+.role-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  isolation: isolate;
+  min-width: 0;
+}
+
+.role-face {
+  grid-area: 1 / 1;
+  align-self: stretch;
+  min-width: 0;
+  padding: 32px clamp(24px, 3vw, 40px) 34px;
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+  transition:
+    opacity var(--dur-role-in) var(--ease-role),
+    transform var(--dur-role-in) var(--ease-role),
+    visibility 0s;
+}
+.role-face[aria-hidden="true"],
+html.js .role-face--details:not([aria-hidden="false"]) {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(.975);
+  transition:
+    opacity var(--dur-role-in) var(--ease-role),
+    transform var(--dur-role-in) var(--ease-role),
+    visibility 0s linear var(--dur-role-in);
+}
+.role-face--summary[aria-hidden="true"] { transform: scale(.99); }
+
+/* Faster return to the summary (exit 320ms); the reveal keeps 360ms. */
+.role-entry:not(.is-active) .role-face {
+  transition:
+    opacity var(--dur-role-out) var(--ease-role),
+    transform var(--dur-role-out) var(--ease-role),
+    visibility 0s;
+}
+.role-entry:not(.is-active) .role-face[aria-hidden="true"],
+html.js .role-entry:not(.is-active) .role-face--details:not([aria-hidden="false"]) {
+  transition:
+    opacity var(--dur-role-out) var(--ease-role),
+    transform var(--dur-role-out) var(--ease-role),
+    visibility 0s linear var(--dur-role-out);
+}
+
+/* ---------- Summary face ---------- */
+.role-face--summary { display: flex; flex-direction: column; justify-content: center; }
+.role-summary-copy { min-width: 0; }
+
+.role-summary-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 0 0 18px;
+}
+.role-period {
+  display: block;
+  width: fit-content;
+  flex: none;
+  margin: 0;
+  color: var(--copper);
+  font: 600 14px/1.5 var(--font-body);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.role-employer-meta {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0 0 0 auto;
+  text-align: right;
+  font: 500 14px/1.5 var(--font-body);
+  text-transform: uppercase;
+  overflow-wrap: normal;
+  white-space: normal;
+}
+.exp-company { font-weight: 600; color: var(--text); }
+.exp-date { font-weight: 500; color: var(--text-muted); }
+.role-meta-separator { color: var(--text-muted); margin-inline: 3px; }
+
+.exp-role {
+  margin: 0 0 18px;
+  font: 800 clamp(28px, 2.8vw, 38px)/1.25 var(--font-display);
+  letter-spacing: 0;
+  color: var(--copper);
+}
+.exp-desc {
+  margin: 0;
+  max-width: 82ch;
+  color: var(--text-body);
+  font: 400 18px/1.55 var(--font-body);
+}
+
+.role-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: 26px;
+}
+.role-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid var(--copper);
+  border-radius: 6px;
+  font: 600 16px/1.4 var(--font-body);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.role-trigger { background: transparent; color: var(--copper); }
+.role-explore { background: var(--cta-bg); color: var(--cta-text); }
+@media (hover: hover) and (pointer: fine) {
+  .role-trigger:hover { background: var(--copper-tint); color: var(--copper); }
+  .role-explore:hover { background: var(--copper-hover); color: var(--on-copper); }
+}
+.role-action:focus-visible { outline: 2px solid var(--focus-on-card-button); outline-offset: 4px; }
+
+/* Work at a glance: conceptual line-icon overview (aria-hidden; not employer imagery). */
+.role-glance { display: none; }
+@media (min-width: 1000px) {
+  .role-face--summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+    gap: clamp(24px, 3vw, 48px);
+    align-items: center;
+    justify-content: normal;
+  }
+  .role-face--summary .role-summary-copy {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    padding-block: 4px 14px;
+  }
+  .role-face--summary .role-summary-top,
+  .role-face--summary .exp-role,
+  .role-face--summary .exp-desc,
+  .role-face--summary .role-actions { margin: 0; }
+
+  .role-glance {
+    display: block;
+    min-width: 0;
+    border-left: 1px solid var(--line);
+    padding-left: clamp(40px, 4.5vw, 64px);
+    padding-block: 8px;
+    margin-left: clamp(12px, calc(8vw - 80px), 32px);
+  }
+  .role-glance-label {
+    margin: 0 0 24px;
+    color: var(--copper);
+    font: 600 12px/1.5 var(--font-body);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+  .role-glance-steps { display: grid; gap: 24px; }
+  .role-glance-step {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+    color: var(--text);
+    font: 600 18px/1.4 var(--font-body);
+  }
+  .role-glance-icon {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 48px; height: 48px;
+    flex: 0 0 48px;
+    border: 1px solid var(--copper-line);
+    border-radius: 6px;
+    background: var(--surface-tile);
+    color: var(--copper);
+  }
+  .role-glance-icon svg { width: 25px; height: 25px; }
+  .role-glance-step:not(:last-child) .role-glance-icon::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: 1px;
+    height: 25px;
+    background: var(--copper-line);
+  }
+}
+
+/* ---------- Responsibilities face ---------- */
+.role-face--details {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  z-index: 1;
+  margin: 0;
+  background: var(--surface-card);
+  transform-origin: center;
+}
+.role-preview-identity {
+  margin: 0 0 8px;
+  color: var(--copper);
+  font: 600 13px/1.5 var(--font-body);
+  letter-spacing: .04em;
+  overflow-wrap: anywhere;
+}
+.role-preview-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.role-preview-heading h4 {
+  margin: 0;
+  color: var(--text);
+  font: 800 clamp(22px, 2.2vw, 29px)/1.25 var(--font-display);
+}
+.role-close {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  visibility: hidden;
+  border: 1px solid var(--copper-line-strong);
+  border-radius: 5px;
+  background: transparent;
+  color: var(--copper);
+  font: 600 16px/1.4 var(--font-body);
+  cursor: pointer;
+}
+.role-entry.is-pinned .role-close,
+.role-face--details:focus-within .role-close { visibility: visible; }
+.role-close:focus-visible { outline: 2px solid var(--copper); outline-offset: 5px; }
+
+.role-duty {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  align-content: stretch;
+  gap: 16px;
+  margin: 0;
+}
+.role-duty > div {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 20px 22px 20px 38px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface-tile);
+  overflow-wrap: anywhere;
+}
+.role-duty dt { color: var(--text); font: 600 17px/1.35 var(--font-body); }
+.role-duty dd { margin: 5px 0 0; color: var(--text-soft); font: 400 16px/1.45 var(--font-body); }
+
+/* Data Manager: six tiles, 3 x 2 on wide desktop; marker anchored to the tile. */
+.role-entry[data-role="manager"] .role-duty > div { justify-content: flex-start; }
+.role-entry[data-role="manager"] .role-duty > div::before {
+  content: "";
+  position: absolute;
+  left: 17px; top: 26px;
+  width: 6px; height: 6px;
+  border-radius: 2px;
+  background: var(--copper);
+}
+@media (min-width: 1100px) {
+  .role-entry[data-role="manager"] .role-duty { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* Data Processor: four tiles, 2 x 2; marker anchored to the title's first line. */
+.role-entry[data-role="processor"] .role-duty dt { position: relative; }
+.role-entry[data-role="processor"] .role-duty dt::before {
+  content: "";
+  position: absolute;
+  left: -21px;
+  top: calc(.675em - 3px);
+  width: 6px; height: 6px;
+  border-radius: 2px;
+  background: var(--copper);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1120px) {
+  .exp-inner { padding: 80px 5% 88px; }
+}
+@media (max-width: 1023px) {
+  .role-employer-meta { margin-left: 0; text-align: left; }
+}
+@media (max-width: 900px) {
+  .role-intro { display: block; margin-bottom: 36px; }
+  .role-entries { gap: 28px; }
+  .role-face { padding: 28px 24px 30px; }
+}
+@media (max-width: 760px) {
+  .exp-inner { padding: 64px 6% 72px; }
+  .role-face { padding: 24px 20px; }
+  .role-face--summary { justify-content: flex-start; }
+  .role-summary-top { flex-direction: column; align-items: flex-start; gap: 8px; margin-bottom: 18px; }
+  .role-employer-meta { overflow-wrap: anywhere; }
+  .exp-role { margin-bottom: 14px; }
+  .exp-desc { font-size: 17px; }
+
+  /* Manual mobile reveal: size to visible content, no reserved empty face. */
+  .role-stage { display: block; }
+  .role-face[aria-hidden="true"],
+  html.js .role-face--details:not([aria-hidden="false"]) { display: none; }
+  .role-entry.is-active .role-face--details { animation: mobileReveal 320ms ease-out; }
+  .role-close { visibility: visible; }
+
+  .role-preview-heading { margin-bottom: 16px; gap: 10px; flex-wrap: wrap; }
+  .role-duty,
+  .role-entry[data-role="manager"] .role-duty { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; gap: 10px; }
+  .role-duty > div { min-height: 0; justify-content: flex-start; padding: 12px 14px 12px 28px; }
+  .role-entry[data-role="manager"] .role-duty > div::before { left: 12px; top: 18px; }
+  .role-entry[data-role="processor"] .role-duty dt::before { left: -16px; }
+  .role-duty dt { font-size: 16px; }
+  .role-duty dd { font-size: 15px; line-height: 1.4; margin-top: 3px; }
+}
+@media (max-width: 480px) {
+  .role-face { padding: 22px 16px; }
+  .role-actions .role-action { flex: 1 1 100%; max-width: 100%; }
+  .role-period, .role-employer-meta { font-size: 13px; }
+  .role-preview-heading { align-items: center; }
+}
+@keyframes mobileReveal { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+
+/* Essential-content fallback without JavaScript: both faces stacked, no hover/timer behaviour. */
+html:not(.js) .role-stage { display: block; }
+html:not(.js) .role-face--details { border-top: 1px solid var(--line); }
+html:not(.js) .role-trigger,
+html:not(.js) .role-close { display: none; }
+html:not(.js) .role-duty { grid-auto-rows: auto; }

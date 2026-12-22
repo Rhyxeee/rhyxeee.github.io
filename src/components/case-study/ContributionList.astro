@@ -1,0 +1,14 @@
+---
+import type { Contribution } from '../../data/case-studies/types';
+
+interface Props {
+  items: Contribution[];
+}
+const { items } = Astro.props;
+---
+
+<ul class="cs-contributions">
+  {items.map((item) => (
+    <li><div>{item.label ? <><b>{item.label}:</b>{' '}</> : null}{item.text}</div></li>
+  ))}
+</ul>

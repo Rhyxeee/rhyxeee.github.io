@@ -1,0 +1,321 @@
+/* Case-study pages (cs- prefix). Colour, type, shadow, focus and motion values come from the shared
+   homepage tokens in styles/home/tokens.css; only case-study layout and spacing are defined here.
+   Composition follows the accepted P01 motion preview. */
+
+.cs-body main { background: var(--surface-work); color: var(--text); }
+
+.cs-page { font-family: var(--font-body); font-size: 18px; line-height: 1.65; }
+.cs-page :is(h1, h2, h3) {
+  margin-top: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.cs-page :is(a, button):focus-visible { outline: 2px solid var(--copper); outline-offset: 4px; }
+.cs-page :is(.cs-article, .cs-intro-copy, .cs-demo, .cs-limits) p { margin: 0 0 18px; color: var(--text-muted); }
+.cs-page :is(.cs-article, .cs-intro-copy, .cs-demo, .cs-limits) p:last-child { margin-bottom: 0; }
+
+.cs-wrap { width: min(1280px, calc(100% - 112px)); margin-inline: auto; }
+
+/* ---------- Breadcrumb / return ---------- */
+.cs-crumb { padding-top: 24px; }
+.cs-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--copper);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.cs-back:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- Intro ---------- */
+.cs-intro {
+  position: relative;
+  isolation: isolate;
+  padding: 40px 0 64px;
+  border-bottom: 1px solid var(--line-section);
+}
+.cs-intro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse at 95% 10%, color-mix(in srgb, var(--support-blue) 10%, transparent), transparent 50%);
+  pointer-events: none;
+}
+.cs-intro-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+.cs-intro-copy { min-width: 0; }
+.cs-page .cs-intro-copy .cs-eyebrow {
+  margin: 0 0 22px;
+  color: var(--copper);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.cs-intro h1 { margin: 0 0 24px; font-size: clamp(36px, 4.4vw, 64px); letter-spacing: 0; }
+.cs-accent { color: var(--copper); }
+.cs-page .cs-intro-copy .cs-lede {
+  max-width: 690px;
+  margin: 0 0 24px;
+  padding-left: 20px;
+  border-left: 2px solid var(--copper);
+  font-size: 20px;
+  line-height: 1.55;
+}
+.cs-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 12px;
+  border: 1px solid var(--line-section);
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.cs-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--copper); }
+
+/* Conceptual illustration */
+.cs-schema {
+  margin: 0;
+  padding: 26px;
+  border: 1px solid var(--line-section);
+  border-radius: 12px;
+  background: var(--surface-card);
+  box-shadow: var(--shadow-card);
+}
+.cs-schema-label {
+  display: block;
+  margin-bottom: 18px;
+  color: var(--support-blue);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+.cs-flow { margin: 0; padding: 0; list-style: none; }
+.cs-flow li:not(:last-child)::after {
+  content: "↓";
+  content: "↓" / "";
+  display: block;
+  color: var(--support-blue);
+  font-size: 20px;
+  line-height: 1.25;
+  text-align: center;
+}
+.cs-node {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 15px;
+  border: 1px solid var(--line-section);
+  border-radius: 7px;
+  background: var(--surface-work);
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.cs-node span { color: var(--copper); font-size: 12px; font-variant-numeric: tabular-nums; }
+.cs-flow li:last-child .cs-node { border-color: var(--support-blue); }
+.cs-schema figcaption { margin-top: 18px; color: var(--text-muted); font-size: 13px; line-height: 1.5; }
+
+/* ---------- Body: section index + narrative ---------- */
+.cs-page-grid {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 800px);
+  justify-content: space-between;
+  gap: clamp(36px, 5.5vw, 88px);
+  padding-block: 56px 80px;
+}
+.cs-side-inner { position: sticky; top: 24px; }
+.cs-page .cs-side-title {
+  margin: 0 0 14px;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.cs-index { margin: 0; padding: 0; list-style: none; border-left: 1px solid var(--line-section); }
+.cs-index a {
+  display: block;
+  padding: 9px 14px;
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.45;
+  text-decoration: none;
+}
+.cs-index a:hover, .cs-index a:focus-visible { color: var(--copper); }
+.cs-num { margin-right: 8px; color: var(--copper); font-size: 11px; }
+
+.cs-article > section {
+  margin: 0 0 48px;
+  padding: 0 0 48px;
+  border-bottom: 1px solid var(--line-section);
+  scroll-margin-top: 28px;
+}
+.cs-article > section:last-of-type { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+.cs-section-no {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--copper);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .12em;
+}
+.cs-article h2 { margin-bottom: 22px; font-size: clamp(27px, 3vw, 36px); }
+.cs-article h3 { margin: 0 0 8px; font-size: 20px; line-height: 1.4; }
+
+.cs-contributions { display: grid; gap: 0; margin: 24px 0 0; padding: 0; list-style: none; }
+.cs-contributions li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 12px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line-section);
+  color: var(--text-muted);
+}
+.cs-contributions li:last-child { padding-bottom: 0; }
+.cs-contributions li::before { content: "↳"; content: "↳" / ""; color: var(--copper); font-size: 19px; line-height: 1.5; }
+.cs-contributions b { color: var(--text); font-weight: 600; }
+
+.cs-workflow-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 24px 0; }
+.cs-workflow-card {
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--line-section);
+  border-radius: 8px;
+  background: var(--surface-card);
+  box-shadow: var(--shadow-card);
+}
+.cs-workflow-card::before { content: ""; display: block; width: 26px; height: 3px; margin-bottom: 15px; background: var(--support-blue); }
+.cs-article .cs-workflow-card h3 { font-size: 18px; }
+.cs-page .cs-article .cs-workflow-card p { font-size: 16px; line-height: 1.55; }
+.cs-page .cs-article .cs-tools {
+  margin: 0;
+  padding: 16px 20px;
+  border-left: 2px solid var(--copper);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-card);
+  font-size: 16px;
+}
+.cs-tools b { color: var(--text); font-weight: 600; }
+
+/* Supporting demonstration preview */
+.cs-demo {
+  margin-top: 32px;
+  padding: 26px;
+  border: 1px solid var(--line-section);
+  border-radius: 9px;
+  background: var(--surface-card);
+  box-shadow: var(--shadow-card);
+}
+.cs-article .cs-demo h3 { font-size: 24px; }
+.cs-demo-label {
+  margin-bottom: 10px;
+  color: var(--support-blue);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.cs-page .cs-demo p { font-size: 14px; }
+.cs-demo-items { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0; padding: 0; list-style: none; }
+.cs-demo-item {
+  padding: 14px 16px;
+  border: 1px solid var(--line-section);
+  border-radius: 6px;
+  background: var(--surface-work);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+}
+.cs-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.cs-page .action { min-height: 48px; }
+
+.cs-limits { margin-top: 24px; padding-left: 22px; border-left: 2px solid var(--copper); }
+.cs-limits .cs-status { margin-bottom: 20px; }
+
+/* Return / onward navigation */
+.cs-onward { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line-section); }
+.cs-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 18px;
+  border: 1px solid var(--copper);
+  border-radius: 9px;
+  background: transparent;
+  color: var(--copper);
+  font: 600 16px/1.4 var(--font-body);
+  text-decoration: none;
+}
+.cs-secondary:hover { background: var(--copper-tint); }
+
+/* ---------- Motion (approved Subtle Motion; entrances are started by the script) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html:has(> body.cs-body) { scroll-behavior: smooth; }
+  :is(.cs-index a, .cs-back, .cs-secondary, .cs-page .action) {
+    transition:
+      color var(--dur-feedback) ease,
+      background-color var(--dur-feedback) ease,
+      border-color var(--dur-feedback) ease,
+      box-shadow var(--dur-feedback) ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .cs-index a:hover { background-color: var(--copper-tint); }
+    .cs-page .action:hover { box-shadow: 0 0 0 2px var(--copper); }
+  }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1050px) {
+  .cs-wrap { width: calc(100% - 72px); }
+  .cs-intro-grid { gap: 32px; }
+  .cs-page-grid { grid-template-columns: 188px minmax(0, 1fr); gap: 36px; }
+  .cs-workflow-card { padding: 20px; }
+}
+
+/* Stack earlier than the prototype's 760px: the 761-900px band was too tight for two columns beside
+   the section index (cards ~220px wide). Below 901px the index becomes a pill row above the article. */
+@media (max-width: 900px) {
+  .cs-intro { padding: 32px 0 48px; }
+  .cs-intro-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .cs-schema { max-width: 560px; }
+  .cs-page-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-block: 40px 64px; }
+  .cs-side-inner { position: static; }
+  .cs-index { display: flex; flex-wrap: wrap; gap: 8px; border: 0; }
+  .cs-index a { padding: 7px 10px; border: 1px solid var(--line-section); border-radius: 5px; font-size: 14px; }
+}
+
+@media (max-width: 760px) {
+  .cs-wrap { width: calc(100% - 40px); }
+  .cs-intro { padding: 24px 0 36px; }
+  .cs-intro h1 { font-size: clamp(32px, 7vw, 48px); }
+  .cs-page .cs-intro-copy .cs-lede { padding-left: 15px; font-size: 18px; }
+  .cs-schema { padding: 20px; }
+  .cs-page-grid { padding-block: 32px 52px; }
+  .cs-article > section { margin-bottom: 32px; padding-bottom: 32px; }
+  .cs-workflow-grid { gap: 12px; }
+}
+
+@media (max-width: 480px) {
+  .cs-wrap { width: calc(100% - 32px); }
+  .cs-page { font-size: 17px; }
+  .cs-intro h1 { font-size: clamp(31px, 8.5vw, 40px); }
+  .cs-contributions li { gap: 8px; }
+  .cs-article h2 { font-size: 27px; }
+  .cs-workflow-grid, .cs-demo-items { grid-template-columns: 1fr; }
+  .cs-demo { padding: 20px; }
+  .cs-onward { align-items: stretch; flex-direction: column; }
+  .cs-onward > a { width: 100%; }
+}

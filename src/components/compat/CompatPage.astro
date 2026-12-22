@@ -1,0 +1,49 @@
+---
+// Notice page for a retired legacy URL or the 404. Uses the shared native layout (header, footer,
+// tokens and the `man-theme` handling), loads none of the legacy router or enhancement scripts, and
+// is kept out of search indexes (see the `noindex` prop on CaseStudyLayout).
+import CaseStudyLayout from '../../layouts/CaseStudyLayout.astro';
+import type { CompatPageData } from '../../data/compat';
+
+interface Props {
+  page: CompatPageData;
+}
+const { page } = Astro.props;
+---
+
+<CaseStudyLayout title={page.title} description={page.description} path={page.path} current="" noindex>
+  <div class="cs-page compat-page">
+    <section class="cs-intro compat-notice" aria-labelledby="compat-heading">
+      <div class="cs-wrap">
+        <div class="cs-intro-copy">
+          <p class="cs-eyebrow">{page.eyebrow}</p>
+          <h1 id="compat-heading">{page.heading}</h1>
+          <p class="cs-lede">{page.lede}</p>
+          <nav class="cs-actions" aria-label="Continue to the current portfolio">
+            {page.links.map((link, index) => (
+              <a class={index === 0 ? 'action' : 'cs-secondary'} href={link.href}>{link.label}</a>
+            ))}
+          </nav>
+        </div>
+      </div>
+    </section>
+  </div>
+</CaseStudyLayout>
+
+<style>
+  /* This stylesheet is only ever loaded by the notice pages, so the two global rules below cannot
+     reach any other route. They keep the footer at the bottom of a tall window. */
+  :global(body.cs-body) { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+  :global(body.cs-body > main) { display: flex; flex-direction: column; flex: 1 0 auto; }
+
+  .compat-page { display: flex; flex-direction: column; flex: 1 0 auto; }
+  .compat-notice { display: flex; align-items: center; flex: 1 0 auto; padding-block: 56px; border-bottom: 0; }
+  .compat-notice .cs-intro-copy { max-width: 760px; }
+  .compat-notice .cs-actions { margin-top: 28px; }
+
+  @media (max-width: 480px) {
+    .compat-notice { padding-block: 32px 48px; }
+    .compat-notice .cs-actions { flex-direction: column; align-items: stretch; }
+    .compat-notice .cs-actions > a { width: 100%; text-align: center; justify-content: center; }
+  }
+</style>

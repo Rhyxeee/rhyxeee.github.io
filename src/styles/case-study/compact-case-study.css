@@ -1,0 +1,58 @@
+/* Compact case-study variant (Project 04), imported by that route only. Colour, type, shadow, focus and motion values come from the shared
+   homepage tokens; the base case-study rules (case-study.css) still apply. Everything here is scoped to .cs-page--compact,
+   .cs-intro--compact or .cs-workflow-grid--row, so the detailed pages (Projects 01-03) are untouched.
+
+   Differences from the detailed variant:
+   - one reading column (62rem wide, centred), no sticky section index and no page grid;
+   - hero: title, lede and status on top, the conceptual process below as a horizontal three-step row (vertical on narrow screens);
+   - the three workflow cards sit in one row from 901px up and stack below it;
+   - paragraphs and lists keep a comfortable reading measure while the cards, tools note and demonstration preview use the full column. */
+
+/* ---------- Column ---------- */
+.cs-page--compact .cs-wrap { max-width: 62rem; }
+
+/* ---------- Hero ---------- */
+.cs-intro--compact { padding: 32px 0 56px; }
+.cs-intro--compact .cs-intro-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; align-items: start; }
+.cs-intro--compact .cs-schema { max-width: none; padding: 22px 26px 24px; }
+.cs-intro--compact .cs-schema figcaption { max-width: 46rem; }
+
+/* Conceptual process: horizontal row with a connector arrow between nodes (decoration only; the order is carried by the numbers and the list). */
+@media (min-width: 761px) {
+  .cs-intro--compact .cs-flow { display: flex; align-items: stretch; gap: 40px; }
+  .cs-intro--compact .cs-flow > li { position: relative; flex: 1 1 0; min-width: 0; }
+  .cs-intro--compact .cs-node { height: 100%; }
+  .cs-intro--compact .cs-flow li:not(:last-child)::after {
+    content: "→";
+    content: "→" / "";
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    width: 40px;
+    transform: translateY(-50%);
+    line-height: 1;
+  }
+}
+@media (min-width: 761px) and (max-width: 900px) {
+  .cs-intro--compact .cs-flow { gap: 32px; }
+  .cs-intro--compact .cs-flow li:not(:last-child)::after { width: 32px; }
+}
+
+/* ---------- Body ---------- */
+.cs-compact-body { padding-block: 48px 72px; }
+.cs-page--compact .cs-article { min-width: 0; }
+.cs-page--compact .cs-article > section > :is(p:not(.cs-tools), .cs-contributions) { max-width: 46rem; }
+.cs-page--compact .cs-article .cs-limits { max-width: 49rem; }
+
+/* Three workflow cards in one row on wide screens, one column below. The two-column default of the detailed variant would orphan the third card. */
+.cs-article .cs-workflow-grid--row { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 901px) {
+  .cs-article .cs-workflow-grid--row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 760px) {
+  .cs-intro--compact { padding: 24px 0 36px; }
+  .cs-intro--compact .cs-schema { padding: 20px; }
+  .cs-compact-body { padding-block: 32px 52px; }
+}

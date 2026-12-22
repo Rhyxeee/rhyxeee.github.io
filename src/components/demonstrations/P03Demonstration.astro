@@ -1,0 +1,303 @@
+---
+// Native Astro adaptation of the accepted standalone demonstration (src/demonstrations/p03/foreclosure-collection-demonstrations.html,
+// kept byte-identical). Generated from it (scripts/make_p03_demo_component.py in the evidence folder); content, structure, ids, aria,
+// data- attributes, fwv-/cpm- classes and disclosures are unchanged. The only changes are the approved ones: the eyebrow and
+// introduction, "Deliverable" -> "Demonstration", the fictional-defaults disclosure, the footer note, and the page title / meta
+// description (set in the route). Scoped <style> blocks and development comments are not carried over.
+// Styling: styles/case-study/demonstration-p03.css (shared tokens; the site theme controls it).
+---
+
+<div class="p3-page">
+  <header class="p3-head">
+    <p class="p3-eyebrow">Project 03 · Synthetic Demonstration</p>
+    <h1>Foreclosure record collection: verification demonstrations</h1>
+    <p>Two independent, fictional demonstrations. The first illustrates collection and property verification; the second compares four fictional cases with different review outcomes.</p>
+    <nav class="p3-nav" aria-label="Demonstrations">
+      <a href="#workflow">A · Collection and verification workflow</a>
+      <a href="#matching">B · Case-to-property matching comparison</a>
+    </nav>
+  </header>
+
+<section class="fwv" id="workflow" aria-labelledby="fwv-title">
+  <p class="fwv-eyebrow">Demonstration A · Conceptual workflow</p>
+  <h2 id="fwv-title">Collection and property verification workflow</h2>
+  <p class="fwv-synth">Synthetic example — for demonstration only</p>
+  <p class="fwv-lede">How case information becomes a candidate property, how an operator verifies it, and why only a reviewed record moves on to manual CRM preparation. Conceptual stages only, not an implementation description.</p>
+
+  <ol class="fwv-phases" aria-label="The four stages and what each one means">
+    <li><strong>Candidate discovery</strong><span>A possible property is found. A candidate is not a verified relationship.</span></li>
+    <li><strong>Supporting evidence</strong><span>Court and supporting-document information is compared with county property records.</span></li>
+    <li><strong>Manual verification</strong><span>The operator decides whether the relationship is sufficiently supported.</span></li>
+    <li><strong>CRM preparation</strong><span>Manual preparation and upload, for the ready branch only.</span></li>
+  </ol>
+
+  <ol class="fwv-flow">
+    <li class="fwv-stage" data-stage="1">
+      <h3><span class="fwv-kicker">Stage 1</span> Candidate discovery</h3>
+      <div class="fwv-lanes">
+        <div class="fwv-lane fwv-lane--auto" data-lane="automated">
+          <span class="fwv-tag">Application-supported</span>
+          <ul class="fwv-sources" aria-label="Automated sources">
+            <li>Source A</li><li>Source B</li><li>Source C</li>
+          </ul>
+          <p>Automated collection support gathers case and supporting-document information.</p>
+          <p>The application supports comparing case evidence with candidate property information.</p>
+          <p class="fwv-out"><strong>Cleaned CSV</strong> — a structured output for review. Not verified, and not yet CRM-ready.</p>
+        </div>
+        <div class="fwv-lane fwv-lane--manual" data-lane="manual">
+          <span class="fwv-tag">Operator-collected</span>
+          <ul class="fwv-sources" aria-label="Manual source">
+            <li>Source D</li>
+          </ul>
+          <p>Collected manually by the operator. This path is separate from the application: no application collection and no automatic CSV.</p>
+        </div>
+      </div>
+    </li>
+
+    <li class="fwv-stage" data-stage="2">
+      <h3><span class="fwv-kicker">Stage 2</span> Supporting evidence</h3>
+      <p class="fwv-intro">The operator compares court and supporting-document evidence against county property records, including county auditor information.</p>
+      <p class="fwv-callout"><strong>Generated reference link unavailable?</strong> Search the county auditor website directly. An unavailable link is an access problem, not proof that a property is missing or invalid, and no successful lookup is assumed.</p>
+      <p class="fwv-return" data-node="return-target">Re-evaluation from the hold branch returns to this stage.</p>
+    </li>
+
+    <li class="fwv-stage" data-stage="3">
+      <h3><span class="fwv-kicker">Stage 3</span> Manual verification</h3>
+      <p class="fwv-decision">Is the case-to-property relationship sufficiently supported, with review completed?</p>
+      <div class="fwv-branches">
+        <div class="fwv-branch fwv-branch--ready" data-branch="ready">
+          <h4><span class="fwv-state">Ready</span> Yes — ready branch</h4>
+          <p>Sufficient evidence and review completed.</p>
+          <span class="fwv-link" aria-hidden="true"></span>
+          <div class="fwv-node fwv-node--upload" data-node="upload">
+            <span class="fwv-kicker">Stage 4 · CRM preparation</span>
+            <h5>Manual CRM preparation and upload</h5>
+            <p>The operator prepares the reviewed record and uploads it manually. There is no automatic upload.</p>
+          </div>
+        </div>
+        <div class="fwv-branch fwv-branch--hold" data-branch="hold">
+          <h4><span class="fwv-state">Hold</span> No, or not yet — hold branch</h4>
+          <p class="fwv-node fwv-node--hold">Evidence is missing, contradictory or ambiguous. Hold and investigate.</p>
+          <p class="fwv-node fwv-node--hold">Resolve only with supported evidence.</p>
+          <p class="fwv-node fwv-node--return" data-node="return">Re-evaluate: return to Stage 2 once evidence is available.</p>
+          <p class="fwv-nolink">This branch has no route to upload.</p>
+        </div>
+      </div>
+    </li>
+  </ol>
+
+  <div class="fwv-split">
+    <div data-scope="operational">
+      <h3>Operational case-to-property checking</h3>
+      <p>What this workflow does: it compares case evidence with property records to decide whether a record is sufficiently supported for manual preparation.</p>
+    </div>
+    <div data-scope="legal">
+      <h3>Legal ownership and title</h3>
+      <p>Outside this workflow. It supports property research only and does not determine, or imply a determination of, legal title or ownership.</p>
+    </div>
+  </div>
+
+  <details class="fwv-text">
+    <summary>Plain-text equivalent of this workflow</summary>
+    <ol>
+      <li><strong>Candidate discovery.</strong> Sources A, B and C use automated collection support to gather case and supporting-document information. The application supports comparing case evidence with candidate property information and produces Cleaned CSV outputs for review; these are structured outputs, not verified and not yet CRM-ready. Source D is collected manually by the operator, separately from the application, with no automatic CSV.</li>
+      <li><strong>Supporting evidence.</strong> The operator compares court and supporting-document evidence with county property records. If a generated reference link is unavailable, the operator searches the county auditor website directly. An unavailable link is an access problem, not proof that a property is missing or invalid.</li>
+      <li><strong>Manual verification.</strong> The operator decides whether the relationship is sufficiently supported and review is complete. If yes, the record takes the ready branch. If evidence is missing, contradictory or ambiguous, the record is held and investigated, resolved only with supported evidence, and re-evaluated by returning to stage 2.</li>
+      <li><strong>CRM preparation (ready branch only).</strong> The operator prepares the reviewed record and uploads it manually. There is no automatic upload, and the hold branch never leads to upload.</li>
+    </ol>
+  </details>
+
+  <p class="fwv-note">Conceptual illustration of an operational process. It is not independent certification of current matching behavior, and it does not describe implementation architecture, search precedence or business rules. Selected matching enhancements have been developed and tested separately and still require validation.</p>
+</section>
+
+<section class="cpm" id="matching" aria-labelledby="cpm-title">
+  <p class="cpm-eyebrow">Demonstration B · Illustrative comparison</p>
+  <h2 id="cpm-title">Synthetic case-to-property matching comparison</h2>
+  <p class="cpm-synth">Synthetic example — for demonstration only</p>
+  <p class="cpm-lede">Four invented cases, with court-side evidence and property-side candidate evidence shown side by side, followed by the reason, the review outcome and what the operator does next. Location labels and parcel tokens are invented identifiers, not geographic addresses.</p>
+
+  <h3>Outcome counts</h3>
+  <ul class="cpm-tiles" aria-label="Derived counts for the four fictional cases">
+    <li class="cpm-tile cpm-tile--cases">
+      <span class="cpm-num" data-count="cases">4</span><span class="cpm-tile-label">distinct fictional cases</span>
+    </li>
+    <li class="cpm-tile cpm-tile--ready">
+      <span class="cpm-num" data-count="ready">1</span><span class="cpm-tile-label">ready after illustrative review</span>
+    </li>
+    <li class="cpm-tile cpm-tile--held">
+      <span class="cpm-num" data-count="held">3</span><span class="cpm-tile-label">held</span>
+      <ul class="cpm-sub" aria-label="Why the three cases are held">
+        <li><span class="cpm-num" data-count="held-conflict">1</span>conflict</li>
+        <li><span class="cpm-num" data-count="held-missing">1</span>missing source evidence</li>
+        <li><span class="cpm-num" data-count="held-ambiguous">1</span>ambiguous match</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Discovery, corroboration, manual release</h3>
+  <ol class="cpm-steps">
+    <li><strong>Candidate discovery</strong>A property-source candidate is found. Finding a candidate is not a match.</li>
+    <li><strong>Corroboration</strong>The supplied distinguishing evidence is compared with the candidate. Agreement supports a case; it does not settle one.</li>
+    <li><strong>Manual release</strong>Only after the illustrative manual review is complete can a record be prepared manually.</li>
+  </ol>
+  <div class="cpm-rules">
+    <div data-rules="ready">
+      <h4>Ready only when all of these hold</h4>
+      <ul>
+        <li>A single candidate</li>
+        <li>Agreement on the supplied distinguishing evidence</li>
+        <li>Available sources</li>
+        <li>Completed illustrative manual review</li>
+      </ul>
+    </div>
+    <div data-rules="held">
+      <h4>Any of these prevents readiness</h4>
+      <ul>
+        <li>Contradictory evidence</li>
+        <li>Unavailable evidence</li>
+        <li>Unresolved multiple candidates</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Case comparison</h3>
+  <div class="cpm-cases">
+
+    <article class="cpm-case" data-case="DEMO-F01" data-state="ready" aria-labelledby="cpm-f01">
+      <div class="cpm-case-head">
+        <h4 id="cpm-f01">DEMO-F01</h4>
+        <span class="cpm-state" data-field="state">Ready</span>
+      </div>
+      <div class="cpm-evidence">
+        <div class="cpm-panel cpm-panel--court">
+          <h5>Court-side: supporting case evidence</h5>
+          <dl class="cpm-kv">
+            <dt>Parcel</dt><dd data-field="court-parcel">DEMO-PARCEL-A</dd>
+            <dt>Location label</dt><dd data-field="court-location">SAMPLE LOCATION A</dd>
+          </dl>
+        </div>
+        <div class="cpm-panel cpm-panel--prop">
+          <h5>Property-side: candidate evidence</h5>
+          <p class="cpm-count" data-field="cand-count">1 candidate</p>
+          <ul class="cpm-cand">
+            <li data-field="cand"><dl class="cpm-kv"><dt>Parcel</dt><dd data-field="cand-parcel">DEMO-PARCEL-A</dd><dt>Location label</dt><dd data-field="cand-location">SAMPLE LOCATION A</dd></dl></li>
+          </ul>
+        </div>
+        <div class="cpm-panel cpm-panel--access">
+          <h5>Evidence access</h5>
+          <p data-field="access">Available</p>
+        </div>
+      </div>
+      <div class="cpm-verdict">
+        <div><h5>Reason</h5><p data-field="reason">A single candidate. Parcel and location label both agree with the case evidence, the sources are available, and the illustrative manual review is complete.</p></div>
+        <div class="cpm-outcome"><h5>Expected review outcome</h5><p data-field="outcome">Ready for manual CRM preparation after illustrative review</p></div>
+        <div><h5>Operator next action</h5><p data-field="action">Prepare reviewed record manually</p></div>
+      </div>
+    </article>
+
+    <article class="cpm-case" data-case="DEMO-F02" data-state="held-conflict" aria-labelledby="cpm-f02">
+      <div class="cpm-case-head">
+        <h4 id="cpm-f02">DEMO-F02</h4>
+        <span class="cpm-state" data-field="state">Held · Conflict</span>
+      </div>
+      <div class="cpm-evidence">
+        <div class="cpm-panel cpm-panel--court">
+          <h5>Court-side: supporting case evidence</h5>
+          <dl class="cpm-kv">
+            <dt>Parcel</dt><dd data-field="court-parcel">DEMO-PARCEL-B</dd>
+            <dt>Location label</dt><dd data-field="court-location">SAMPLE LOCATION B</dd>
+          </dl>
+        </div>
+        <div class="cpm-panel cpm-panel--prop">
+          <h5>Property-side: candidate evidence</h5>
+          <p class="cpm-count" data-field="cand-count">1 candidate</p>
+          <ul class="cpm-cand">
+            <li data-field="cand"><dl class="cpm-kv"><dt>Parcel</dt><dd data-field="cand-parcel">DEMO-PARCEL-B</dd><dt>Location label</dt><dd data-field="cand-location">SAMPLE LOCATION X</dd></dl><span class="cpm-flag" data-field="cand-flag">Location differs from case evidence</span></li>
+          </ul>
+        </div>
+        <div class="cpm-panel cpm-panel--access">
+          <h5>Evidence access</h5>
+          <p data-field="access">Available</p>
+        </div>
+      </div>
+      <div class="cpm-verdict">
+        <div><h5>Reason</h5><p data-field="reason">The parcel agrees but the location label does not (B versus X). Identifier agreement does not override the contradiction, and no corrected value is assumed.</p></div>
+        <div class="cpm-outcome"><h5>Expected review outcome</h5><p data-field="outcome">Review — conflicting location evidence</p></div>
+        <div><h5>Operator next action</h5><p data-field="action">Investigate discrepancy; do not release</p></div>
+      </div>
+    </article>
+
+    <article class="cpm-case" data-case="DEMO-F03" data-state="held-missing" aria-labelledby="cpm-f03">
+      <div class="cpm-case-head">
+        <h4 id="cpm-f03">DEMO-F03</h4>
+        <span class="cpm-state" data-field="state">Held · Missing source evidence</span>
+      </div>
+      <div class="cpm-evidence">
+        <div class="cpm-panel cpm-panel--court">
+          <h5>Court-side: supporting case evidence</h5>
+          <dl class="cpm-kv">
+            <dt>Parcel</dt><dd data-field="court-parcel">DEMO-PARCEL-C</dd>
+            <dt>Location label</dt><dd data-field="court-location">SAMPLE LOCATION C</dd>
+          </dl>
+        </div>
+        <div class="cpm-panel cpm-panel--prop">
+          <h5>Property-side: candidate evidence</h5>
+          <p class="cpm-count" data-field="cand-count">Not yet retrieved</p>
+          <p class="cpm-note">No candidate evidence is available to compare yet.</p>
+        </div>
+        <div class="cpm-panel cpm-panel--access">
+          <h5>Evidence access</h5>
+          <p data-field="access">Generated reference unavailable; direct lookup not yet completed</p>
+        </div>
+      </div>
+      <div class="cpm-verdict">
+        <div><h5>Reason</h5><p data-field="reason">Property-side evidence has not been retrieved: the generated reference is unavailable and direct lookup is not yet complete. Unavailable evidence is not a no-match result.</p></div>
+        <div class="cpm-outcome"><h5>Expected review outcome</h5><p data-field="outcome">Review — direct source lookup required</p></div>
+        <div><h5>Operator next action</h5><p data-field="action">Search property source manually; reassess only after evidence is obtained</p></div>
+      </div>
+    </article>
+
+    <article class="cpm-case" data-case="DEMO-F04" data-state="held-ambiguous" aria-labelledby="cpm-f04">
+      <div class="cpm-case-head">
+        <h4 id="cpm-f04">DEMO-F04</h4>
+        <span class="cpm-state" data-field="state">Held · Ambiguous match</span>
+      </div>
+      <div class="cpm-evidence">
+        <div class="cpm-panel cpm-panel--court">
+          <h5>Court-side: supporting case evidence</h5>
+          <dl class="cpm-kv">
+            <dt>Parcel</dt><dd class="cpm-plain" data-field="court-parcel">Not provided</dd>
+            <dt>Location label</dt><dd data-field="court-location">SAMPLE LOCATION D</dd>
+          </dl>
+          <p class="cpm-note" data-field="court-note">Insufficient to distinguish candidates</p>
+        </div>
+        <div class="cpm-panel cpm-panel--prop">
+          <h5>Property-side: candidate evidence</h5>
+          <p class="cpm-count" data-field="cand-count">2 candidates</p>
+          <ul class="cpm-cand">
+            <li data-field="cand"><dl class="cpm-kv"><dt>Parcel</dt><dd data-field="cand-parcel">DEMO-PARCEL-D1</dd><dt>Location label</dt><dd data-field="cand-location">SAMPLE LOCATION D</dd></dl></li>
+            <li data-field="cand"><dl class="cpm-kv"><dt>Parcel</dt><dd data-field="cand-parcel">DEMO-PARCEL-D2</dd><dt>Location label</dt><dd data-field="cand-location">SAMPLE LOCATION D</dd></dl></li>
+          </ul>
+        </div>
+        <div class="cpm-panel cpm-panel--access">
+          <h5>Evidence access</h5>
+          <p data-field="access">Available</p>
+        </div>
+      </div>
+      <div class="cpm-verdict">
+        <div><h5>Reason</h5><p data-field="reason">No parcel was provided, and the location label fits both candidates, so the evidence cannot distinguish them. Neither candidate is selected by default.</p></div>
+        <div class="cpm-outcome"><h5>Expected review outcome</h5><p data-field="outcome">Review — multiple possible property matches</p></div>
+        <div><h5>Operator next action</h5><p data-field="action">Obtain additional distinguishing evidence; do not select arbitrarily</p></div>
+      </div>
+    </article>
+  </div>
+
+  <div class="cpm-foot">
+    <p><strong>Candidate count is not case count.</strong> DEMO-F04 is one case with two candidates; DEMO-F03 is one case with no candidate retrieved yet.</p>
+    <p>All statuses are fictional operational review outcomes, not a determination of foreclosure validity, eligibility, ownership or title. A source that is unavailable is not a no-match result. Held cases keep their evidence as supplied; no corrected values are invented.</p>
+    <p>The four cases and the sample decision rules are fictional defaults, not production business logic. Nothing here is exported or uploaded, and it does not describe deployed application behavior or measured results.</p>
+  </div>
+</section>
+
+  <p class="p3-foot">Fictional fixture and conceptual process only; no live county, CRM or application access was used.</p>
+</div>

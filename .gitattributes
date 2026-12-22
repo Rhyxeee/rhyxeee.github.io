@@ -1,0 +1,4 @@
+*.pdf binary
+
+# Vendored accepted demonstration artifacts must stay byte-identical on every checkout (no EOL conversion).
+src/demonstrations/**/*.html -text

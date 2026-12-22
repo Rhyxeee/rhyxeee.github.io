@@ -1,0 +1,144 @@
+---
+import CaseStudyLayout from '../../layouts/CaseStudyLayout.astro';
+import RoleIcon from '../../components/experience/RoleIcon.astro';
+import ProcessorIcon from '../../components/experience/ProcessorIcon.astro';
+import { sectionIds } from '../../data/homepage';
+import {
+  dataProcessorPath, overview, glance, responsibilities, workflow, tool, capabilities,
+} from '../../data/experience/data-processor';
+import '../../styles/experience/data-processor.css';
+
+const sections = [
+  ['overview', 'Overview'],
+  ['responsibilities', 'Responsibilities'],
+  ['workflow', 'Workflow'],
+  ['capabilities', 'Capabilities'],
+];
+---
+<CaseStudyLayout
+  title="Data Processor | Mark Anthony Nene"
+  description={overview.summary}
+  path={dataProcessorPath}
+  current={sectionIds.experience}
+>
+  <div class="dp-page">
+    <section class="hero" id="overview" aria-labelledby="role-heading" tabindex="-1">
+      <div class="wrap">
+        <a class="breadcrumb" href={`/#${sectionIds.experience}`}><RoleIcon name="back" /><span class="breadcrumb-label">Work Experience</span></a>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="dot" aria-hidden="true"></span>{overview.status}</div>
+            <h1 id="role-heading">{overview.title}<span class="accent">.</span></h1>
+            <div class="company">{overview.company}</div>
+            <div class="period">{overview.period}</div>
+            <p>{overview.summary}</p>
+          </div>
+          <aside class="glance" aria-label="Work at a glance">
+            <h2>Work at a Glance</h2>
+            {glance.map((item, index) => (
+              <>
+                {index > 0 && <div class="glance-line" aria-hidden="true"></div>}
+                <div class="glance-row">
+                  <span class="iconbox"><ProcessorIcon name={item.icon} /></span>
+                  <div><strong>{item.title}</strong><p>{item.detail}</p></div>
+                </div>
+              </>
+            ))}
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <nav class="section-nav" aria-label="On this page">
+      <div class="wrap">
+        {sections.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+      </div>
+    </nav>
+
+    <section class="band" id="responsibilities" aria-labelledby="responsibilities-heading" tabindex="-1">
+      <div class="wrap">
+        <div class="section-head"><h2 id="responsibilities-heading">Core <span class="accent">responsibilities</span></h2></div>
+        <div class="cards">
+          {responsibilities.map((item) => (
+            <article class="card">
+              <span class="iconbox"><ProcessorIcon name={item.icon} /></span>
+              <div><h3>{item.title}</h3><p>{item.detail}</p></div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="workflow" aria-labelledby="workflow-heading" tabindex="-1">
+      <div class="wrap">
+        <div class="section-head"><h2 id="workflow-heading">Audio processing <span class="accent">workflow</span></h2></div>
+        <div class="workflow">
+          <div class="pipeline" role="list" aria-label={workflow.label}>
+            {workflow.stages.map((stage, index) => (
+              <>
+                {index > 0 && <span class="flow-arrow" aria-hidden="true"><RoleIcon name="arrow" /></span>}
+                <div class="stage" role="listitem">
+                  <ProcessorIcon name={stage.icon} />
+                  <h3>{stage.title}</h3>
+                  <p>{stage.detail}</p>
+                </div>
+              </>
+            ))}
+          </div>
+          <p class="caption">{workflow.caption}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="capabilities" aria-labelledby="capabilities-heading" tabindex="-1">
+      <div class="wrap">
+        <div class="section-head"><h2 id="capabilities-heading">Tools &amp; <span class="accent">capabilities</span></h2></div>
+        <div class="tools-layout">
+          <article class="tool">
+            <span class="iconbox"><ProcessorIcon name={tool.icon} /></span>
+            <div><h3>{tool.title}</h3><p>{tool.detail}</p></div>
+          </article>
+          <article class="cap">
+            <h3>{capabilities.title}</h3>
+            <div class="tags">{capabilities.tags.map((tag) => <span class="tag">{tag}</span>)}</div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </div>
+</CaseStudyLayout>
+
+<script>
+  const sectionNav = document.querySelector<HTMLElement>('.dp-page .section-nav');
+  const links = Array.from(sectionNav?.querySelectorAll<HTMLAnchorElement>('a') ?? []);
+  const sections = links.map((link) => document.getElementById(link.hash.slice(1)));
+
+  function updateSection() {
+    let current = 0;
+    sections.forEach((section, index) => {
+      if (!section) return;
+      // A section is current once it has reached the position its link scrolls it to (its scroll-margin-top).
+      const snap = parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
+      if (section.getBoundingClientRect().top <= snap + 8) current = index;
+    });
+    // At the very bottom the last section is current, even when it is too short to reach the threshold.
+    const doc = document.documentElement;
+    if (window.scrollY > 0 && window.innerHeight + window.scrollY >= doc.scrollHeight - 4) current = links.length - 1;
+    links.forEach((link, index) => {
+      if (index === current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+
+  let frame = 0;
+  function scheduleUpdate() {
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      updateSection();
+    });
+  }
+  window.addEventListener('scroll', scheduleUpdate, { passive: true });
+  window.addEventListener('resize', scheduleUpdate);
+  updateSection();
+</script>

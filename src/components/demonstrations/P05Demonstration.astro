@@ -1,0 +1,77 @@
+---
+// Native adaptation of the accepted standalone P05 fixture. All task content is fictional.
+const groups = [
+  {
+    id: 'p5-collection',
+    name: 'Collection & review',
+    tasks: [
+      { id: 'DEMO-T01', name: 'Collect sample records', reference: 'Procedure A', note: 'Gather the fictional sample records for this exercise.', initial: true },
+      { id: 'DEMO-T02', name: 'Review collected information', reference: 'Procedure B', note: 'Compare the sample fields with the supplied fictional reference.', initial: true },
+      { id: 'DEMO-T03', name: 'Investigate discrepancies', reference: 'Procedure C', note: 'Flag inconsistent sample values for follow-up.', initial: false },
+    ],
+  },
+  {
+    id: 'p5-preparation',
+    name: 'Preparation & monitoring',
+    tasks: [
+      { id: 'DEMO-T04', name: 'Prepare reviewed records', reference: 'Procedure D', note: 'Organize only the reviewed sample records for the next step.', initial: false },
+      { id: 'DEMO-T05', name: 'Review daily submissions', reference: 'Procedure E', note: 'Check whether the illustrative daily entries were submitted.', initial: false },
+    ],
+  },
+];
+---
+
+<section class="p5-checklist" data-p05-checklist aria-labelledby="p5-title">
+  <p class="p5-eyebrow">Project 05 · Synthetic Demonstration</p>
+  <p class="p5-banner">Synthetic example — for demonstration only</p>
+  <h1 id="p5-title">Personal Daily Workflow Tracker</h1>
+  <p class="p5-lede">A grouped daily checklist with completion tracking and a manual reset for reuse.</p>
+  <div class="p5-notice">
+    <p><strong>This is an interactive browser recreation, not the original Google Sheets workbook or Apps Script.</strong> Every task, procedure reference and note is fictional.</p>
+    <p>The reset demonstrates the concept only. The original manually activated Google Apps Script reset's runtime, binding and authorization remain independently unverified.</p>
+  </div>
+  <noscript>
+    <p class="p5-notice"><strong>JavaScript is turned off.</strong> Progress tracking and reset require JavaScript. The locked checklist shows the sample starting state (2 of 5 complete, 40%, 3 outstanding).</p>
+  </noscript>
+
+  <h2>Daily checklist</h2>
+  <div class="p5-progress" data-p5-progress hidden>
+    <p class="p5-summary" data-p5-summary role="status" aria-live="polite" aria-atomic="true"></p>
+    <progress data-p5-meter max="5" value="2" aria-label="Checklist completion">40%</progress>
+  </div>
+
+  {groups.map((group) => (
+    <section class="p5-group" aria-labelledby={group.id}>
+      <h3 id={group.id}>{group.name}</h3>
+      <ul class="p5-tasks">
+        {group.tasks.map((task) => (
+          <li class="p5-task" data-task={task.id} data-done={String(task.initial)}>
+            <div class="p5-row">
+              <label class="p5-label">
+                <input type="checkbox" checked={task.initial} disabled autocomplete="off" data-initial={String(task.initial)} aria-describedby={`p5-id-${task.id}`} />
+                <span class="p5-task-name">{task.name}</span>
+              </label>
+              <div class="p5-meta">
+                <span class="p5-task-id" id={`p5-id-${task.id}`}>{task.id}</span>
+                <span class="p5-status" aria-hidden="true">{task.initial ? 'Done' : 'Outstanding'}</span>
+              </div>
+            </div>
+            <details>
+              <summary>{task.reference}</summary>
+              <p class="p5-note"><span>Fictional note</span>{task.note}</p>
+            </details>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+  <div class="p5-reset" data-p5-controls hidden>
+    <button class="action" type="button" data-p5-reset aria-describedby="p5-reset-hint">Reset completion</button>
+    <p id="p5-reset-hint">Manual only. Unchecks all five tasks and preserves the task names, groups, references and notes. You can tick tasks again afterwards.</p>
+  </div>
+  <p class="p5-foot">Nothing is saved. Reloading this page restores the sample start (2 of 5 complete).</p>
+</section>
+
+<script>
+  import '../../scripts/p05-checklist';
+</script>

@@ -1,0 +1,33 @@
+---
+import RoleIcon from './RoleIcon.astro';
+import type { RoleIconName } from '../../data/experience/data-manager';
+
+interface Props {
+  icon: RoleIconName;
+  title: string;
+  detail: string;
+  summary?: string;
+  ongoing?: boolean;
+}
+const { icon, title, detail, summary, ongoing = false } = Astro.props;
+---
+{summary ? (
+  <details class="card">
+    <summary>
+      <span class="iconbox"><RoleIcon name={icon} /></span>
+      <h3>{title}</h3>
+      <span class="summary-copy">{summary}</span>
+      <span class="toggle"><RoleIcon name="plus" /></span>
+    </summary>
+    <div class="detail">{detail}</div>
+  </details>
+) : (
+  <details class:list={['stage', { support: ongoing }]}>
+    <summary>
+      <RoleIcon name={icon} />
+      <strong>{title}</strong>
+      <span class="toggle"><RoleIcon name="plus" /></span>
+    </summary>
+    <p>{detail}</p>
+  </details>
+)}

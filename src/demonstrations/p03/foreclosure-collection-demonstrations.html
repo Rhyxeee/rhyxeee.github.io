@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Foreclosure Record Collection — Synthetic Verification Demonstrations (Draft)</title>
+
+<!--
+  PROJECT 03 — two standalone, synthetic demonstrations in one editable file.
+  No JavaScript, no external fonts, scripts, images or requests.
+
+  HOW TO REUSE: each demonstration is one <section> that carries its own scoped <style>
+  block directly above it (.fwv = Deliverable A, .cpm = Deliverable B). Copy a
+  <style> + <section> pair on its own; nothing else on the page is required.
+  The small ".demo-" rules below only frame this page and are not needed by either section.
+
+  THEMES: light and dark follow the visitor's system setting (prefers-color-scheme).
+  Edit the --tokens at the top of each scoped block to restyle.
+-->
+
+<style>
+  /* Page frame only (not required by either section) */
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: #ecebe5; color: #1c2128; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .demo-page { max-width: 1120px; margin: 0 auto; padding: clamp(12px, 3vw, 32px); display: grid; gap: clamp(20px, 4vw, 40px); }
+  .demo-head { padding: 4px 2px 0; }
+  .demo-head h1 { margin: 0 0 6px; font: 600 clamp(1.5rem, 1.1rem + 2vw, 2.3rem)/1.15 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; letter-spacing: -0.01em; }
+  .demo-head p { margin: 0; max-width: 62ch; color: #4a525c; }
+  .demo-nav { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 10px; font-size: 0.95rem; }
+  .demo-nav a { color: #0b4f59; }
+  .demo-foot { font-size: 0.85rem; color: #4a525c; padding: 0 2px 8px; max-width: 80ch; }
+  .demo-skip { position: absolute; left: -9999px; }
+  .demo-skip:focus { left: 8px; top: 8px; background: #fff; color: #000; padding: 6px 10px; z-index: 10; }
+  a:focus-visible, summary:focus-visible { outline: 3px solid #1d6fd6; outline-offset: 2px; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #0c0e12; color: #ebe9e4; }
+    .demo-head p, .demo-foot { color: #aab1bb; }
+    .demo-nav a { color: #7fd0db; }
+    .demo-skip:focus { background: #000; color: #fff; }
+    a:focus-visible, summary:focus-visible { outline-color: #8ebcf2; }
+  }
+</style>
+</head>
+<body>
+<a class="demo-skip" href="#workflow">Skip to the demonstrations</a>
+
+<main class="demo-page">
+  <header class="demo-head">
+    <h1>Foreclosure record collection: verification demonstrations</h1>
+    <p>Two standalone, fictional demonstrations. The first shows how a candidate property becomes a reviewed record; the second compares four invented cases side by side. Draft for coordinator review.</p>
+    <nav class="demo-nav" aria-label="Demonstrations">
+      <a href="#workflow">A · Collection and verification workflow</a>
+      <a href="#matching">B · Case-to-property matching comparison</a>
+    </nav>
+  </header>
+
+<!-- ======================================================================
+     DELIVERABLE A — Collection and property verification workflow
+     ====================================================================== -->
+<style>
+  .fwv, .fwv *, .fwv *::before, .fwv *::after { box-sizing: border-box; }
+  .fwv {
+    --bg: #fbfaf7; --surface: #ffffff; --surface-2: #f3f1ea; --ink: #1c2128; --muted: #4a525c;
+    --rule: #d4d0c4; --line: #55606c; --accent: #0b4f59; --accent-bg: #e3f0f2;
+    --ready: #14633a; --ready-bg: #e4f2ea; --hold: #8a4300; --hold-bg: #fbeedd;
+    --info: #1d4f91; --info-bg: #e6eef8;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+    color-scheme: light dark;
+    background: var(--bg); color: var(--ink); font: 16px/1.55 var(--sans);
+    border: 1px solid var(--rule); border-radius: 14px;
+    padding: clamp(14px, 3.5vw, 36px); min-width: 0; overflow-wrap: break-word;
+  }
+  @media (prefers-color-scheme: dark) {
+    .fwv {
+      --bg: #13161b; --surface: #1b1f26; --surface-2: #222730; --ink: #ebe9e4; --muted: #aab1bb;
+      --rule: #383e49; --line: #98a2ae; --accent: #7fd0db; --accent-bg: #15303a;
+      --ready: #84dba3; --ready-bg: #16301f; --hold: #f2b96f; --hold-bg: #33260f;
+      --info: #92bff3; --info-bg: #17283f;
+    }
+  }
+  :where(.fwv) :where(h2, h3, h4) { font-family: var(--serif); font-weight: 600; line-height: 1.2; margin: 0; letter-spacing: -0.005em; }
+  :where(.fwv) p { margin: 0; }
+  .fwv-eyebrow { font: 600 0.75rem/1.3 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  .fwv h2 { font-size: clamp(1.45rem, 1.1rem + 1.6vw, 2.05rem); }
+  .fwv-synth {
+    display: inline-block; margin: 12px 0 10px; padding: 5px 12px; border: 2px solid var(--hold); border-radius: 6px;
+    background: var(--hold-bg); color: var(--hold); font: 700 0.9rem/1.3 var(--sans); letter-spacing: 0.01em;
+  }
+  .fwv-lede { max-width: 66ch; color: var(--muted); }
+
+  /* four-phase legend */
+  .fwv-phases { list-style: none; margin: 20px 0 26px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; counter-reset: ph; }
+  .fwv-phases li { counter-increment: ph; border-top: 3px solid var(--accent); background: var(--surface-2); padding: 10px 12px 12px; border-radius: 0 0 8px 8px; min-width: 0; }
+  .fwv-phases li::before { content: "Stage " counter(ph); display: block; font: 600 0.7rem/1.2 var(--sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .fwv-phases strong { display: block; font: 600 1rem/1.25 var(--serif); margin-bottom: 4px; }
+  .fwv-phases span { display: block; font-size: 0.85rem; line-height: 1.4; color: var(--muted); }
+
+  /* flow */
+  .fwv-flow { list-style: none; margin: 0; padding: 0; }
+  .fwv-stage { position: relative; background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 16px clamp(12px, 2.5vw, 20px) 18px; margin: 0 0 38px; min-width: 0; }
+  .fwv-stage:not(:last-child)::after { content: ""; position: absolute; left: 50%; top: 100%; width: 2px; height: 32px; margin-left: -1px; background: var(--line); }
+  .fwv-stage:not(:last-child)::before { content: ""; position: absolute; left: 50%; top: calc(100% + 24px); margin-left: -6px; border: 6px solid transparent; border-top: 8px solid var(--line); border-bottom: 0; z-index: 1; }
+  .fwv-stage > h3 { font-size: 1.2rem; margin-bottom: 10px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+  .fwv-kicker { font: 700 0.72rem/1.2 var(--sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+  .fwv-intro { color: var(--muted); margin-bottom: 12px; max-width: 70ch; }
+
+  .fwv-lanes { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 14px; }
+  .fwv-lane { border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px 14px; background: var(--bg); min-width: 0; }
+  .fwv-lane--auto { border-left: 5px solid var(--info); }
+  .fwv-lane--manual { border: 2px dashed var(--line); }
+  .fwv-tag { display: inline-block; font: 700 0.72rem/1.2 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; margin-bottom: 8px; border: 1px solid currentColor; }
+  .fwv-lane--auto .fwv-tag { color: var(--info); background: var(--info-bg); }
+  .fwv-lane--manual .fwv-tag { color: var(--ink); background: var(--surface-2); }
+  .fwv-sources { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .fwv-sources li { font: 600 0.85rem/1 var(--mono); padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+  .fwv-lane p + p { margin-top: 8px; }
+  .fwv-lane p, .fwv-lane .fwv-out { font-size: 0.95rem; }
+  .fwv-out { margin-top: 10px; padding: 8px 10px; border-radius: 6px; background: var(--surface-2); border-left: 4px solid var(--info); }
+  .fwv-out strong { font-family: var(--mono); font-size: 0.9rem; }
+
+  .fwv-callout { margin-top: 12px; padding: 10px 14px; border-radius: 8px; background: var(--hold-bg); border-left: 5px solid var(--hold); font-size: 0.95rem; }
+  .fwv-callout strong { color: var(--hold); }
+  .fwv-return { margin-top: 10px; font-size: 0.85rem; color: var(--muted); }
+
+  .fwv-decision { margin: 0 auto; max-width: 560px; text-align: center; padding: 12px 16px; border: 2px solid var(--accent); border-radius: 10px; background: var(--accent-bg); font-weight: 600; }
+  .fwv-branches { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding-top: 34px; margin-top: 18px; }
+  .fwv-branches::before { content: ""; position: absolute; top: 0; left: calc(25% - 4px); right: calc(25% - 4px); height: 18px; border: 2px solid var(--line); border-bottom: 0; }
+  .fwv-branches::after { content: ""; position: absolute; top: -18px; left: 50%; height: 18px; width: 2px; margin-left: -1px; background: var(--line); }
+  .fwv-branch { border-radius: 10px; padding: 14px; min-width: 0; background: var(--bg); }
+  .fwv-branch--ready { border: 2px solid var(--ready); }
+  .fwv-branch--hold { border: 2px dashed var(--hold); }
+  .fwv-branch > h4 { font-size: 1.05rem; margin-bottom: 8px; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
+  .fwv-state { font: 700 0.72rem/1.2 var(--sans); letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; border: 1px solid currentColor; }
+  .fwv-state::before { margin-right: 5px; }
+  .fwv-branch--ready .fwv-state { color: var(--ready); background: var(--ready-bg); }
+  .fwv-branch--ready .fwv-state::before { content: "\2713"; content: "\2713" / ""; }
+  .fwv-branch--hold .fwv-state { color: var(--hold); background: var(--hold-bg); }
+  .fwv-branch--hold .fwv-state::before { content: "\23F8"; content: "\23F8" / ""; }
+  .fwv-branch ul { margin: 8px 0 0; padding-left: 1.2em; font-size: 0.95rem; }
+  .fwv-branch li + li { margin-top: 4px; }
+  .fwv-link { position: relative; display: block; width: 2px; height: 34px; margin: 12px auto 12px; background: var(--ready); }
+  .fwv-link::after { content: ""; position: absolute; left: 50%; bottom: -2px; margin-left: -7px; border: 7px solid transparent; border-top: 9px solid var(--ready); border-bottom: 0; }
+  .fwv-node { border-radius: 8px; padding: 10px 12px; font-size: 0.95rem; }
+  .fwv-node--upload { border: 2px solid var(--ready); background: var(--ready-bg); }
+  .fwv-node--upload h5 { margin: 0 0 4px; font: 600 1rem/1.25 var(--serif); }
+  .fwv-node--upload .fwv-kicker { color: var(--ready); }
+  .fwv-node--hold { border: 1px dashed var(--hold); background: var(--hold-bg); }
+  .fwv-node--hold + .fwv-node--hold { margin-top: 8px; }
+  .fwv-node--return { border: 2px dashed var(--hold); background: var(--surface); margin-top: 8px; }
+  .fwv-node--return::before { content: "\21BA\00a0"; content: "\21BA\00a0" / ""; color: var(--hold); font-weight: 700; }
+  .fwv-nolink { margin-top: 10px; font-size: 0.85rem; color: var(--muted); font-style: italic; }
+
+  .fwv-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 26px; }
+  .fwv-split > div { border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px; background: var(--surface); min-width: 0; }
+  .fwv-split h3 { font-size: 1.05rem; margin-bottom: 6px; }
+  .fwv-split > div:last-child { background: var(--surface-2); border-style: dashed; }
+  .fwv-split p { font-size: 0.95rem; color: var(--muted); }
+
+  .fwv-text { margin-top: 18px; border-top: 1px solid var(--rule); padding-top: 12px; }
+  .fwv-text summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+  .fwv-text ol { margin: 8px 0 0; padding-left: 1.3em; font-size: 0.95rem; }
+  .fwv-text li + li { margin-top: 6px; }
+  .fwv-note { margin-top: 14px; font-size: 0.82rem; color: var(--muted); max-width: 90ch; }
+  .fwv summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  @media (max-width: 860px) { .fwv-phases { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 700px) {
+    .fwv-lanes, .fwv-branches, .fwv-split { grid-template-columns: minmax(0, 1fr); }
+    .fwv-branches { padding-top: 0; margin-top: 14px; }
+    .fwv-branches::before, .fwv-branches::after { display: none; }
+    .fwv-branch--hold { margin-top: 2px; }
+  }
+  @media (max-width: 420px) { .fwv-phases { grid-template-columns: minmax(0, 1fr); } }
+</style>
+
+<section class="fwv" id="workflow" aria-labelledby="fwv-title">
+  <p class="fwv-eyebrow">Deliverable A · Conceptual workflow</p>
+  <h2 id="fwv-title">Collection and property verification workflow</h2>
+  <p class="fwv-synth">Synthetic example — for demonstration only</p>
+  <p class="fwv-lede">How case information becomes a candidate property, how an operator verifies it, and why only a reviewed record moves on to manual CRM preparation. Conceptual stages only, not an implementation description.</p>
+
+  <ol class="fwv-phases" aria-label="The four stages and what each one means">
+    <li><strong>Candidate discovery</strong><span>A possible property is found. A candidate is not a verified relationship.</span></li>
+    <li><strong>Supporting evidence</strong><span>Court and supporting-document information is compared with county property records.</span></li>
+    <li><strong>Manual verification</strong><span>The operator decides whether the relationship is sufficiently supported.</span></li>
+    <li><strong>CRM preparation</strong><span>Manual preparation and upload, for the ready branch only.</span></li>
+  </ol>
+
+  <ol class="fwv-flow">
+    <li class="fwv-stage" data-stage="1">
+      <h3><span class="fwv-kicker">Stage 1</span> Candidate discovery</h3>
+      <div class="fwv-lanes">
+        <div class="fwv-lane fwv-lane--auto" data-lane="automated">
+          <span class="fwv-tag">Application-supported</span>
+          <ul class="fwv-sources" aria-label="Automated sources">
+            <li>Source A</li><li>Source B</li><li>Source C</li>
+          </ul>
+          <p>Automated collection support gathers case and supporting-document information.</p>
+          <p>The application supports comparing case evidence with candidate property information.</p>
+          <p class="fwv-out"><strong>Cleaned CSV</strong> — a structured output for review. Not verified, and not yet CRM-ready.</p>
+        </div>
+        <div class="fwv-lane fwv-lane--manual" data-lane="manual">
+          <span class="fwv-tag">Operator-collected</span>
+          <ul class="fwv-sources" aria-label="Manual source">
+            <li>Source D</li>
+          </ul>
+          <p>Collected manually by the operator. This path is separate from the application: no application collection and no automatic CSV.</p>
+        </div>
+      </div>
+    </li>
+
+    <li class="fwv-stage" data-stage="2">
+      <h3><span class="fwv-kicker">Stage 2</span> Supporting evidence</h3>
+      <p class="fwv-intro">The operator compares court and supporting-document evidence against county property records, including county auditor information.</p>
+      <p class="fwv-callout"><strong>Generated reference link unavailable?</strong> Search the county auditor website directly. An unavailable link is an access problem, not proof that a property is missing or invalid, and no successful lookup is assumed.</p>
+      <p class="fwv-return" data-node="return-target">Re-evaluation from the hold branch returns to this stage.</p>
+    </li>
+
+    <li class="fwv-stage" data-stage="3">
+      <h3><span class="fwv-kicker">Stage 3</span> Manual verification</h3>
+      <p class="fwv-decision">Is the case-to-property relationship sufficiently supported, with review completed?</p>
+      <div class="fwv-branches">
+        <div class="fwv-branch fwv-branch--ready" data-branch="ready">
+          <h4><span class="fwv-state">Ready</span> Yes — ready branch</h4>
+          <p>Sufficient evidence and review completed.</p>
+          <span class="fwv-link" aria-hidden="true"></span>
+          <div class="fwv-node fwv-node--upload" data-node="upload">
+            <span class="fwv-kicker">Stage 4 · CRM preparation</span>
+            <h5>Manual CRM preparation and upload</h5>
+            <p>The operator prepares the reviewed record and uploads it manually. There is no automatic upload.</p>
+          </div>
+        </div>
+        <div class="fwv-branch fwv-branch--hold" data-branch="hold">
+          <h4><span class="fwv-state">Hold</span> No, or not yet — hold branch</h4>
+          <p class="fwv-node fwv-node--hold">Evidence is missing, contradictory or ambiguous. Hold and investigate.</p>
+          <p class="fwv-node fwv-node--hold">Resolve only with supported evidence.</p>
+          <p class="fwv-node fwv-node--return" data-node="return">Re-evaluate: return to Stage 2 once evidence is available.</p>
+          <p class="fwv-nolink">This branch has no route to upload.</p>
+        </div>
+      </div>
+    </li>
+  </ol>
+
+  <div class="fwv-split">
+    <div data-scope="operational">
+      <h3>Operational case-to-property checking</h3>
+      <p>What this workflow does: it compares case evidence with property records to decide whether a record is sufficiently supported for manual preparation.</p>
+    </div>
+    <div data-scope="legal">
+      <h3>Legal ownership and title</h3>
+      <p>Outside this workflow. It supports property research only and does not determine, or imply a determination of, legal title or ownership.</p>
+    </div>
+  </div>
+
+  <details class="fwv-text">
+    <summary>Plain-text equivalent of this workflow</summary>
+    <ol>
+      <li><strong>Candidate discovery.</strong> Sources A, B and C use automated collection support to gather case and supporting-document information. The application supports comparing case evidence with candidate property information and produces Cleaned CSV outputs for review; these are structured outputs, not verified and not yet CRM-ready. Source D is collected manually by the operator, separately from the application, with no automatic CSV.</li>
+      <li><strong>Supporting evidence.</strong> The operator compares court and supporting-document evidence with county property records. If a generated reference link is unavailable, the operator searches the county auditor website directly. An unavailable link is an access problem, not proof that a property is missing or invalid.</li>
+      <li><strong>Manual verification.</strong> The operator decides whether the relationship is sufficiently supported and review is complete. If yes, the record takes the ready branch. If evidence is missing, contradictory or ambiguous, the record is held and investigated, resolved only with supported evidence, and re-evaluated by returning to stage 2.</li>
+      <li><strong>CRM preparation (ready branch only).</strong> The operator prepares the reviewed record and uploads it manually. There is no automatic upload, and the hold branch never leads to upload.</li>
+    </ol>
+  </details>
+
+  <p class="fwv-note">Conceptual illustration of an operational process. It is not independent certification of current matching behavior, and it does not describe implementation architecture, search precedence or business rules. Selected matching enhancements have been developed and tested separately and still require validation.</p>
+</section>
+
+<!-- ======================================================================
+     DELIVERABLE B — Synthetic case-to-property matching comparison
+     ====================================================================== -->
+<style>
+  .cpm, .cpm *, .cpm *::before, .cpm *::after { box-sizing: border-box; }
+  .cpm {
+    --bg: #fbfaf7; --surface: #ffffff; --surface-2: #f3f1ea; --ink: #1c2128; --muted: #4a525c;
+    --rule: #d4d0c4; --line: #55606c; --accent: #0b4f59; --accent-bg: #e3f0f2;
+    --ready: #14633a; --ready-bg: #e4f2ea;
+    --conf: #a1262b; --conf-bg: #fbe7e7;
+    --miss: #8a4300; --miss-bg: #fbeedd;
+    --amb: #5b3a9a; --amb-bg: #efe9f9;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+    color-scheme: light dark;
+    background: var(--bg); color: var(--ink); font: 16px/1.55 var(--sans);
+    border: 1px solid var(--rule); border-radius: 14px;
+    padding: clamp(14px, 3.5vw, 36px); min-width: 0; overflow-wrap: break-word;
+  }
+  @media (prefers-color-scheme: dark) {
+    .cpm {
+      --bg: #13161b; --surface: #1b1f26; --surface-2: #222730; --ink: #ebe9e4; --muted: #aab1bb;
+      --rule: #383e49; --line: #98a2ae; --accent: #7fd0db; --accent-bg: #15303a;
+      --ready: #84dba3; --ready-bg: #16301f;
+      --conf: #ff9fa0; --conf-bg: #3a1b1d;
+      --miss: #f2b96f; --miss-bg: #33260f;
+      --amb: #c8afff; --amb-bg: #2a2142;
+    }
+  }
+  :where(.cpm) :where(h2, h3, h4) { font-family: var(--serif); font-weight: 600; line-height: 1.2; margin: 0; letter-spacing: -0.005em; }
+  :where(.cpm) p { margin: 0; }
+  .cpm-eyebrow { font: 600 0.75rem/1.3 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  .cpm h2 { font-size: clamp(1.45rem, 1.1rem + 1.6vw, 2.05rem); }
+  .cpm-synth {
+    display: inline-block; margin: 12px 0 10px; padding: 5px 12px; border: 2px solid var(--miss); border-radius: 6px;
+    background: var(--miss-bg); color: var(--miss); font: 700 0.9rem/1.3 var(--sans);
+  }
+  .cpm-lede { max-width: 68ch; color: var(--muted); }
+  .cpm h3 { font-size: 1.2rem; margin: 26px 0 10px; }
+
+  /* counts */
+  .cpm-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .cpm-tile { border: 1px solid var(--rule); border-top-width: 4px; border-radius: 10px; padding: 12px 14px; background: var(--surface); min-width: 0; }
+  .cpm-tile--cases { border-top-color: var(--accent); }
+  .cpm-tile--ready { border-top-color: var(--ready); }
+  .cpm-tile--held { border-top-color: var(--miss); border-top-style: dashed; }
+  .cpm-num { font: 600 2.2rem/1 var(--serif); margin-right: 6px; }
+  .cpm-tile-label { font-weight: 600; }
+  .cpm-tile-sub { margin-top: 6px; font-size: 0.82rem; color: var(--muted); }
+  .cpm-sub { list-style: none; margin: 10px 0 0; padding: 8px 0 0; border-top: 1px solid var(--rule); display: grid; gap: 4px; font-size: 0.9rem; }
+  .cpm-sub .cpm-num { font-size: 1.05rem; margin-right: 4px; font-family: var(--sans); font-weight: 700; }
+
+  /* how to read */
+  .cpm-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; counter-reset: s; }
+  .cpm-steps li { counter-increment: s; border-top: 3px solid var(--accent); background: var(--surface-2); padding: 10px 12px 12px; border-radius: 0 0 8px 8px; min-width: 0; font-size: 0.92rem; }
+  .cpm-steps li::before { content: counter(s); display: inline-block; font: 700 0.8rem/1 var(--mono); margin-bottom: 6px; color: var(--accent); }
+  .cpm-steps strong { display: block; font: 600 1rem/1.25 var(--serif); margin-bottom: 3px; }
+  .cpm-rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+  .cpm-rules > div { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 14px; background: var(--surface); min-width: 0; font-size: 0.92rem; }
+  .cpm-rules > div:last-child { border-style: dashed; }
+  .cpm-rules h4 { font: 700 0.75rem/1.3 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; color: var(--muted); }
+  .cpm-rules ul { margin: 0; padding-left: 1.2em; }
+
+  /* case cards */
+  .cpm-cases { display: grid; gap: 16px; }
+  .cpm-case { --c: var(--ready); --cbg: var(--ready-bg); border: 1px solid var(--rule); border-left: 6px solid var(--c); border-radius: 12px; background: var(--surface); padding: 14px clamp(12px, 2.5vw, 18px) 16px; min-width: 0; }
+  .cpm-case[data-state="held-conflict"] { --c: var(--conf); --cbg: var(--conf-bg); }
+  .cpm-case[data-state="held-missing"] { --c: var(--miss); --cbg: var(--miss-bg); }
+  .cpm-case[data-state="held-ambiguous"] { --c: var(--amb); --cbg: var(--amb-bg); }
+  .cpm-case-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 12px; }
+  .cpm-case-head h4 { font: 700 1.05rem/1.2 var(--mono); margin: 0; }
+  .cpm-state { font: 700 0.76rem/1.2 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 9px; border-radius: 4px; border: 1px solid var(--c); color: var(--c); background: var(--cbg); }
+  .cpm-state::before { margin-right: 6px; content: "\2713"; content: "\2713" / ""; }
+  .cpm-case[data-state="held-conflict"] .cpm-state::before { content: "\2260"; content: "\2260" / ""; }
+  .cpm-case[data-state="held-missing"] .cpm-state::before { content: "\2205"; content: "\2205" / ""; }
+  .cpm-case[data-state="held-ambiguous"] .cpm-state::before { content: "\2248"; content: "\2248" / ""; }
+  .cpm-evidence { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.8fr); gap: 12px; }
+  .cpm-panel { border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; background: var(--bg); min-width: 0; }
+  .cpm-panel--court { border-top: 3px solid var(--accent); }
+  .cpm-panel--prop { border-top: 3px solid var(--amb); }
+  .cpm-panel--access { border-top: 3px solid var(--line); border-top-style: dotted; }
+  .cpm-panel h5 { margin: 0 0 6px; font: 700 0.72rem/1.3 var(--sans); letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+  .cpm-kv { margin: 0; display: grid; gap: 6px; font-size: 0.92rem; }
+  .cpm-kv dt { font-size: 0.74rem; color: var(--muted); font-weight: 600; }
+  .cpm-kv dd { margin: 0; font-family: var(--mono); font-size: 0.88rem; overflow-wrap: anywhere; }
+  .cpm-kv dd.cpm-plain { font-family: var(--sans); font-size: 0.92rem; }
+  .cpm-cand { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+  .cpm-cand li { border: 1px solid var(--rule); border-radius: 6px; padding: 6px 8px; background: var(--surface); }
+  .cpm-cand .cpm-kv { gap: 2px; }
+  .cpm-count { font-weight: 700; font-size: 0.92rem; }
+  .cpm-flag { display: inline-block; margin-top: 4px; padding: 2px 7px; border-radius: 4px; border: 1px solid var(--conf); background: var(--conf-bg); color: var(--conf); font: 700 0.74rem/1.3 var(--sans); }
+  .cpm-flag::before { content: "\2260\00a0"; content: "\2260\00a0" / ""; }
+  .cpm-note { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+  .cpm-verdict { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+  .cpm-verdict > div { min-width: 0; padding: 10px 12px; border-radius: 8px; background: var(--surface-2); font-size: 0.93rem; }
+  .cpm-verdict > div.cpm-outcome { background: var(--cbg); border: 1px solid var(--c); }
+  .cpm-verdict h5 { margin: 0 0 4px; font: 700 0.72rem/1.3 var(--sans); letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+  .cpm-outcome p { font-weight: 600; }
+  .cpm-foot { margin-top: 18px; display: grid; gap: 8px; font-size: 0.83rem; color: var(--muted); max-width: 90ch; }
+  .cpm-foot strong { color: var(--ink); }
+
+  @media (max-width: 860px) {
+    .cpm-evidence { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cpm-panel--access { grid-column: 1 / -1; }
+    .cpm-verdict { grid-template-columns: minmax(0, 1fr); }
+    .cpm-steps { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .cpm-tiles, .cpm-rules, .cpm-evidence { grid-template-columns: minmax(0, 1fr); }
+    .cpm-panel--access { grid-column: auto; }
+  }
+</style>
+
+<section class="cpm" id="matching" aria-labelledby="cpm-title">
+  <p class="cpm-eyebrow">Deliverable B · Illustrative comparison</p>
+  <h2 id="cpm-title">Synthetic case-to-property matching comparison</h2>
+  <p class="cpm-synth">Synthetic example — for demonstration only</p>
+  <p class="cpm-lede">Four invented cases, with court-side evidence and property-side candidate evidence shown side by side, followed by the reason, the review outcome and what the operator does next. Location labels and parcel tokens are invented identifiers, not geographic addresses.</p>
+
+  <h3>Outcome counts</h3>
+  <ul class="cpm-tiles" aria-label="Derived counts for the four fictional cases">
+    <li class="cpm-tile cpm-tile--cases">
+      <span class="cpm-num" data-count="cases">4</span><span class="cpm-tile-label">distinct fictional cases</span>
+    </li>
+    <li class="cpm-tile cpm-tile--ready">
+      <span class="cpm-num" data-count="ready">1</span><span class="cpm-tile-label">ready after illustrative review</span>
+    </li>
+    <li class="cpm-tile cpm-tile--held">
+      <span class="cpm-num" data-count="held">3</span><span class="cpm-tile-label">held</span>
+      <ul class="cpm-sub" aria-label="Why the three cases are held">
+        <li><span class="cpm-num" data-count="held-conflict">1</span>conflict</li>
+        <li><span class="cpm-num" data-count="held-missing">1</span>missing source evidence</li>
+        <li><span class="cpm-num" data-count="held-ambiguous">1</span>ambiguous match</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Discovery, corroboration, manual release</h3>
+  <ol class="cpm-steps">
+    <li><strong>Candidate discovery</strong>A property-source candidate is found. Finding a candidate is not a match.</li>
+    <li><strong>Corroboration</strong>The supplied distinguishing evidence is compared with the candidate. Agreement supports a case; it does not settle one.</li>
+    <li><strong>Manual release</strong>Only after the illustrative manual review is complete can a record be prepared manually.</li>
+  </ol>
+  <div class="cpm-rules">
+    <div data-rules="ready">
+      <h4>Ready only when all of these hold</h4>
+      <ul>
+        <li>A single candidate</li>
+        <li>Agreement on the supplied distinguishing evidence</li>
+        <li>Available sources</li>
+        <li>Completed illustrative manual review</li>
+      </ul>
+    </div>
+    <div data-rules="held">
+      <h4>Any of these prevents readiness</h4>
+      <ul>
+        <li>Contradictory evidence</li>
+        <li>Unavailable evidence</li>
+        <li>Unresolved multiple candidates</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Case comparison</h3>
+  <div class="cpm-cases">
+
+    <article class="cpm-case" data-case="DEMO-F01" data-state="ready" aria-labelledby="cpm-f01">
+      <div class="cpm-case-head">
+        <h4 id="cpm-f01">DEMO-F01</h4>
+        <span class="cpm-state" data-field="state">Ready</span>
+      </div>
+      <div class="cpm-evidence">
+        <div class="cpm-panel cpm-panel--court">
+          <h5>Court-side: supporting case evidence</h5>
+          <dl class="cpm-kv">
+            <dt>Parcel</dt><dd data-field="court-parcel">DEMO-PARCEL-A</dd>
+            <dt>Location label</dt><dd data-field="court-location">SAMPLE LOCATION A</dd>
+          </dl>
+        </div>
+        <div class="cpm-panel cpm-panel--prop">
+          <h5>Property-side: candidate evidence</h5>
+          <p class="cpm-count" data-field="cand-count">1 candidate</p>
+          <ul class="cpm-cand">
+            <li data-field="cand"><dl class="cpm-kv"><dt>Parcel</dt><dd data-field="cand-parcel">DEMO-PARCEL-A</dd><dt>Location label</dt><dd data-field="cand-location">SAMPLE LOCATION A</dd></dl></li>
+          </ul>
+        </div>
+        <div class="cpm-panel cpm-panel--access">
+          <h5>Evidence access</h5>
+          <p data-field="access">Available</p>
+        </div>
+      </div>
+      <div class="cpm-verdict">
+        <div><h5>Reason</h5><p data-field="reason">A single candidate. Parcel and location label both agree with the case evidence, the sources are available, and the illustrative manual review is complete.</p></div>
+        <div class="cpm-outcome"><h5>Expected review outcome</h5><p data-field="outcome">Ready for manual CRM preparation after illustrative review</p></div>
+        <div><h5>Operator next action</h5><p data-field="action">Prepare reviewed record manually</p></div>
+      </div>
+    </article>
+
+    <article class="cpm-case" data-case="DEMO-F02" data-state="held-conflict" aria-labelledby="cpm-f02">
+      <div class="cpm-case-head">
+        <h4 id="cpm-f02">DEMO-F02</h4>
+        <span class="cpm-state" data-field="state">Held · Conflict</span>
+      </div>
+      <div class="cpm-evidence">
+        <div class="cpm-panel cpm-panel--court">
+          <h5>Court-side: supporting case evidence</h5>
+          <dl class="cpm-kv">
+            <dt>Parcel</dt><dd data-field="court-parcel">DEMO-PARCEL-B</dd>
+            <dt>Location label</dt><dd data-field="court-location">SAMPLE LOCATION B</dd>
+          </dl>
+        </div>
+        <div class="cpm-panel cpm-panel--prop">
+          <h5>Property-side: candidate evidence</h5>
+          <p class="cpm-count" data-field="cand-count">1 candidate</p>
+          <ul class="cpm-cand">
+            <li data-field="cand"><dl class="cpm-kv"><dt>Parcel</dt><dd data-field="cand-parcel">DEMO-PARCEL-B</dd><dt>Location label</dt><dd data-field="cand-location">SAMPLE LOCATION X</dd></dl><span class="cpm-flag" data-field="cand-flag">Location differs from case evidence</span></li>
+          </ul>
+        </div>
+        <div class="cpm-panel cpm-panel--access">
+          <h5>Evidence access</h5>
+          <p data-field="access">Available</p>
+        </div>
+      </div>
+      <div class="cpm-verdict">
+        <div><h5>Reason</h5><p data-field="reason">The parcel agrees but the location label does not (B versus X). Identifier agreement does not override the contradiction, and no corrected value is assumed.</p></div>
+        <div class="cpm-outcome"><h5>Expected review outcome</h5><p data-field="outcome">Review — conflicting location evidence</p></div>
+        <div><h5>Operator next action</h5><p data-field="action">Investigate discrepancy; do not release</p></div>
+      </div>
+    </article>
+
+    <article class="cpm-case" data-case="DEMO-F03" data-state="held-missing" aria-labelledby="cpm-f03">
+      <div class="cpm-case-head">
+        <h4 id="cpm-f03">DEMO-F03</h4>
+        <span class="cpm-state" data-field="state">Held · Missing source evidence</span>
+      </div>
+      <div class="cpm-evidence">
+        <div class="cpm-panel cpm-panel--court">
+          <h5>Court-side: supporting case evidence</h5>
+          <dl class="cpm-kv">
+            <dt>Parcel</dt><dd data-field="court-parcel">DEMO-PARCEL-C</dd>
+            <dt>Location label</dt><dd data-field="court-location">SAMPLE LOCATION C</dd>
+          </dl>
+        </div>
+        <div class="cpm-panel cpm-panel--prop">
+          <h5>Property-side: candidate evidence</h5>
+          <p class="cpm-count" data-field="cand-count">Not yet retrieved</p>
+          <p class="cpm-note">No candidate evidence is available to compare yet.</p>
+        </div>
+        <div class="cpm-panel cpm-panel--access">
+          <h5>Evidence access</h5>
+          <p data-field="access">Generated reference unavailable; direct lookup not yet completed</p>
+        </div>
+      </div>
+      <div class="cpm-verdict">
+        <div><h5>Reason</h5><p data-field="reason">Property-side evidence has not been retrieved: the generated reference is unavailable and direct lookup is not yet complete. Unavailable evidence is not a no-match result.</p></div>
+        <div class="cpm-outcome"><h5>Expected review outcome</h5><p data-field="outcome">Review — direct source lookup required</p></div>
+        <div><h5>Operator next action</h5><p data-field="action">Search property source manually; reassess only after evidence is obtained</p></div>
+      </div>
+    </article>
+
+    <article class="cpm-case" data-case="DEMO-F04" data-state="held-ambiguous" aria-labelledby="cpm-f04">
+      <div class="cpm-case-head">
+        <h4 id="cpm-f04">DEMO-F04</h4>
+        <span class="cpm-state" data-field="state">Held · Ambiguous match</span>
+      </div>
+      <div class="cpm-evidence">
+        <div class="cpm-panel cpm-panel--court">
+          <h5>Court-side: supporting case evidence</h5>
+          <dl class="cpm-kv">
+            <dt>Parcel</dt><dd class="cpm-plain" data-field="court-parcel">Not provided</dd>
+            <dt>Location label</dt><dd data-field="court-location">SAMPLE LOCATION D</dd>
+          </dl>
+          <p class="cpm-note" data-field="court-note">Insufficient to distinguish candidates</p>
+        </div>
+        <div class="cpm-panel cpm-panel--prop">
+          <h5>Property-side: candidate evidence</h5>
+          <p class="cpm-count" data-field="cand-count">2 candidates</p>
+          <ul class="cpm-cand">
+            <li data-field="cand"><dl class="cpm-kv"><dt>Parcel</dt><dd data-field="cand-parcel">DEMO-PARCEL-D1</dd><dt>Location label</dt><dd data-field="cand-location">SAMPLE LOCATION D</dd></dl></li>
+            <li data-field="cand"><dl class="cpm-kv"><dt>Parcel</dt><dd data-field="cand-parcel">DEMO-PARCEL-D2</dd><dt>Location label</dt><dd data-field="cand-location">SAMPLE LOCATION D</dd></dl></li>
+          </ul>
+        </div>
+        <div class="cpm-panel cpm-panel--access">
+          <h5>Evidence access</h5>
+          <p data-field="access">Available</p>
+        </div>
+      </div>
+      <div class="cpm-verdict">
+        <div><h5>Reason</h5><p data-field="reason">No parcel was provided, and the location label fits both candidates, so the evidence cannot distinguish them. Neither candidate is selected by default.</p></div>
+        <div class="cpm-outcome"><h5>Expected review outcome</h5><p data-field="outcome">Review — multiple possible property matches</p></div>
+        <div><h5>Operator next action</h5><p data-field="action">Obtain additional distinguishing evidence; do not select arbitrarily</p></div>
+      </div>
+    </article>
+  </div>
+
+  <div class="cpm-foot">
+    <p><strong>Candidate count is not case count.</strong> DEMO-F04 is one case with two candidates; DEMO-F03 is one case with no candidate retrieved yet.</p>
+    <p>All statuses are fictional operational review outcomes, not a determination of foreclosure validity, eligibility, ownership or title. A source that is unavailable is not a no-match result. Held cases keep their evidence as supplied; no corrected values are invented.</p>
+    <p>The four cases and the sample decision rules are coordinator-proposed fictional defaults, not production business logic. Nothing here is exported or uploaded, and it does not describe deployed application behavior or measured results.</p>
+  </div>
+</section>
+
+  <p class="demo-foot">Draft for independent coordinator review. Fictional fixture and conceptual process only; no live county, CRM or application access was used, and nothing is published from this file.</p>
+</main>
+</body>
+</html>

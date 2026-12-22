@@ -1,0 +1,15 @@
+---
+// Retired legacy project URLs (/projects/<slug>/) kept as compatibility notices. The slug list is in
+// src/data/compat-routes.ts; the five current project pages are static routes and take precedence.
+import CompatPage from '../../components/compat/CompatPage.astro';
+import { retiredProjectPage } from '../../data/compat';
+import { retiredProjectSlugs } from '../../data/compat-routes';
+
+export function getStaticPaths() {
+  return retiredProjectSlugs.map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+---
+
+<CompatPage page={retiredProjectPage(slug as string)} />

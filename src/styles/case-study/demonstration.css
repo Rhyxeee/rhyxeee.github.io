@@ -1,0 +1,192 @@
+/* Native styling for the Project 01 demonstration page (dm- prefix).
+   Adapted from the accepted standalone's stylesheet: same components and responsive structure, but colour,
+   typography, focus and shadows now come from the shared homepage tokens, so the page follows the site theme
+   (light/dark toggle) instead of the standalone's OS-only dark mode. Local aliases below only rename shared tokens. */
+
+.dm-shell { padding-block: 24px 80px; font-family: var(--font-body); font-size: 16px; line-height: 1.55; color: var(--text); }
+.dm-shell :is(a, button, [tabindex="0"]):focus-visible { outline: 2px solid var(--copper); outline-offset: 4px; }
+
+.dm-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.dm-nav--end { margin-top: clamp(40px, 6vw, 64px); padding-top: 28px; border-top: 1px solid var(--line-section); }
+
+.dm-page {
+  --dm-surface: var(--surface-card);
+  --dm-surface-2: var(--surface-tile);
+  --dm-ink: var(--text);
+  --dm-muted: var(--text-muted);
+  --dm-line: var(--line);
+  --dm-accent: var(--support-blue);
+  --dm-accent-ink: var(--on-copper);
+  --dm-accent-soft: color-mix(in srgb, var(--support-blue) 16%, var(--surface-card));
+  --dm-hold-soft: var(--copper-tint);
+  --dm-hold-ink: var(--copper);
+  --dm-mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; /* fixture identifiers; the site has no monospace face */
+  margin-top: 24px;
+}
+.dm-page :is(h1, h2, h3, h4) { margin: 0; font-family: var(--font-display); font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
+.dm-page p { margin: 0; }
+.dm-page :is(ul, ol, dl) { margin: 0; }
+.dm-page :is(code, .dm-mono) { font-family: var(--dm-mono); font-size: .92em; }
+.dm-page strong { font-weight: 600; }
+
+.dm-masthead { margin-bottom: clamp(1.5rem, 4vw, 3rem); padding-bottom: clamp(1.5rem, 4vw, 2.5rem); border-bottom: 1px solid var(--line-section); }
+.dm-eyebrow { margin-bottom: .6rem; color: var(--copper); font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.dm-masthead h1 { max-width: 22ch; font-size: clamp(1.7rem, 4.5vw, 2.6rem); }
+.dm-masthead .dm-lede { max-width: 62ch; margin-top: .9rem; color: var(--dm-muted); font-size: 1.125rem; }
+
+/* ---------- Shared demo component ---------- */
+.dm-demo { margin-bottom: clamp(2.5rem, 6vw, 4.5rem); }
+.dm-demo > header { margin-bottom: 1.25rem; }
+.dm-demo h2 { margin-top: .75rem; font-size: clamp(1.4rem, 3.2vw, 1.9rem); }
+.dm-demo .dm-intro { max-width: 66ch; margin-top: .6rem; color: var(--dm-muted); }
+.dm-badge {
+  display: inline-block;
+  padding: .3rem .7rem;
+  border: 2px dashed var(--dm-accent);
+  border-radius: .4rem;
+  background: var(--dm-surface);
+  color: var(--dm-accent);
+  font-size: .82rem;
+  font-weight: 600;
+}
+.dm-panel { padding: clamp(1rem, 2.5vw, 1.5rem); border: 1px solid var(--dm-line); border-radius: .75rem; background: var(--dm-surface); box-shadow: var(--shadow-card); }
+.dm-demo > * + * { margin-top: 1.25rem; }
+.dm-panel > h3, .dm-panel > header > h3 { margin-bottom: .6rem; font-size: 1.15rem; }
+.dm-sub { color: var(--dm-muted); font-size: .9rem; }
+.dm-grid { display: grid; gap: 1rem; }
+
+/* ---------- A. Lifecycle ---------- */
+.dm-roles { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+.dm-role { padding: .85rem 1rem; border: 1px solid var(--dm-line); border-radius: .6rem; background: var(--dm-surface); box-shadow: var(--shadow-card); }
+.dm-role h3 { margin-bottom: .25rem; font-size: 1rem; }
+.dm-role p { color: var(--dm-muted); font-size: .9rem; }
+.dm-role--mgmt { border-style: dashed; }
+
+.dm-flow { display: grid; gap: 1.6rem; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.dm-node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+  padding: .8rem .65rem 1rem;
+  border: 1px solid var(--dm-line);
+  border-top: 4px solid var(--dm-accent);
+  border-radius: .6rem;
+  background: var(--dm-surface);
+}
+.dm-node__num {
+  align-self: flex-start;
+  padding: .3rem .5rem;
+  border-radius: .3rem;
+  background: var(--dm-accent);
+  color: var(--dm-accent-ink);
+  font: 600 .8rem/1 var(--dm-mono);
+}
+.dm-node__title { font-family: var(--font-display); font-size: 1.05rem; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
+.dm-node__desc { color: var(--dm-muted); font-size: .88rem; }
+.dm-node__owner { margin-top: auto; padding-top: .3rem; }
+.dm-tag { display: inline-block; padding: .12rem .45rem; border: 1.5px solid var(--dm-accent); border-radius: 999px; color: var(--dm-accent); font-size: .72rem; font-weight: 600; white-space: nowrap; }
+.dm-tag--caller { background: var(--dm-accent); color: var(--dm-accent-ink); }
+.dm-node__flag {
+  padding: .25rem .45rem;
+  border: 1.5px dashed var(--dm-hold-ink);
+  border-radius: .35rem;
+  background: var(--dm-hold-soft);
+  color: var(--dm-hold-ink);
+  font-size: .8rem;
+  font-weight: 600;
+}
+/* connector triangle: pure decoration, no generated text */
+.dm-node:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -1.15rem;
+  margin-left: -.55rem;
+  border: .55rem solid transparent;
+  border-top-color: var(--dm-accent);
+  border-bottom: 0;
+}
+/* Seven columns only where each step is >=140px wide. The standalone used 62rem inside a 78rem container; the shared page
+   width is narrower, so 62rem left ~105px steps with mid-word breaks. Below 80rem the steps stack (the standalone's narrow layout). */
+@media (min-width: 80rem) {
+  .dm-flow { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1.4rem; }
+  .dm-node:not(:last-child)::after {
+    left: auto;
+    right: -1.05rem;
+    bottom: auto;
+    top: 2rem;
+    margin: 0;
+    border: .55rem solid transparent;
+    border-left-color: var(--dm-accent);
+    border-right: 0;
+  }
+}
+
+.dm-branches { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.dm-branch { padding: 1rem; border: 2px dashed var(--dm-hold-ink); border-radius: .6rem; background: var(--dm-surface); }
+.dm-branch h4 { margin: .5rem 0 .6rem; font-size: 1.05rem; }
+.dm-branch .dm-label {
+  display: inline-block;
+  padding: .15rem .5rem;
+  border-radius: .3rem;
+  background: var(--dm-hold-soft);
+  color: var(--dm-hold-ink);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.dm-branch dl { display: grid; grid-template-columns: 7.5rem 1fr; gap: .35rem .75rem; font-size: .9rem; }
+.dm-branch dt { color: var(--dm-muted); font-weight: 600; }
+.dm-branch dd { margin: 0; }
+
+.dm-rules { display: grid; gap: .35rem; padding-left: 1.2rem; }
+.dm-textalt { font-size: .95rem; }
+.dm-textalt :is(ol, ul) { display: grid; gap: .3rem; margin-top: .35rem; padding-left: 1.3rem; }
+.dm-textalt > ol > li { margin-bottom: .35rem; }
+
+/* ---------- B. Eligibility ---------- */
+.dm-concepts { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.dm-concepts .dm-role p { font-size: .92rem; }
+.dm-rulelist { display: grid; gap: .3rem; padding-left: 1.2rem; }
+.dm-twocol { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+@media (min-width: 56rem) { .dm-twocol { grid-template-columns: 1fr 1fr; } }
+
+.dm-table-wrap { overflow-x: auto; }
+.dm-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.dm-table caption { padding-bottom: .5rem; font-family: var(--font-display); font-size: 1.1rem; font-weight: 800; text-align: left; }
+.dm-table th, .dm-table td { padding: .55rem .6rem; border-bottom: 1px solid var(--dm-line); text-align: left; vertical-align: top; }
+.dm-table thead th { border-bottom: 2px solid var(--dm-ink); color: var(--dm-muted); font-size: .78rem; letter-spacing: .05em; text-transform: uppercase; }
+.dm-table tbody th { font-family: var(--dm-mono); font-weight: 600; white-space: nowrap; }
+.dm-table tbody th.dm-label { font-family: var(--font-body); font-weight: 600; white-space: normal; }
+.dm-table .dm-num { text-align: right; font-variant-numeric: tabular-nums; }
+.dm-table tr.dm-changed td, .dm-table tr.dm-changed th { background: var(--dm-accent-soft); }
+.dm-table tr.dm-group th { background: var(--dm-surface-2); color: var(--dm-muted); font-family: var(--font-body); font-size: .8rem; letter-spacing: .05em; text-transform: uppercase; white-space: normal; }
+.dm-chip { display: inline-block; padding: .1rem .5rem; border: 1.5px solid var(--dm-accent); border-radius: .3rem; color: var(--dm-accent); font-weight: 600; white-space: nowrap; }
+.dm-chip--none { border-style: dashed; border-color: var(--dm-hold-ink); background: var(--dm-hold-soft); color: var(--dm-hold-ink); }
+/* Conflict chip: text uses the existing theme-aware --copper-hover token; the changed-row tint beneath it left --copper at 4.33:1 in the dark theme (needs 4.5:1). Border and tint are unchanged. */
+.dm-chip--conflict { border-color: var(--dm-hold-ink); background: var(--dm-hold-soft); color: var(--copper-hover); }
+.dm-note-changed { display: block; margin-top: .2rem; color: var(--dm-accent); font-size: .8rem; font-weight: 600; }
+
+.dm-wl { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.dm-wl li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem .6rem; padding: .55rem .7rem; border: 1px solid var(--dm-line); border-radius: .5rem; }
+.dm-wl .dm-name { min-width: 7.5rem; font-weight: 600; }
+.dm-wl .dm-count { margin-left: auto; color: var(--dm-muted); font-size: .85rem; }
+.dm-cmp h3 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem; }
+.dm-cmp .dm-excl { margin-top: .75rem; color: var(--dm-muted); font-size: .9rem; }
+
+.dm-footnote { max-width: 72ch; margin-top: 1rem; color: var(--dm-muted); font-size: .85rem; }
+.dm-pagefoot { max-width: 72ch; padding-top: 1rem; border-top: 1px solid var(--dm-line); color: var(--dm-muted); font-size: .85rem; }
+
+@media (max-width: 36rem) {
+  .dm-branch dl { grid-template-columns: 1fr; gap: 0; }
+  .dm-branch dt { margin-top: .5rem; }
+  .dm-panel { padding: .65rem; }
+  .dm-table { font-size: .82rem; }
+  .dm-table th, .dm-table td { padding: .4rem .2rem; }
+  .dm-table thead th { font-size: .68rem; letter-spacing: 0; }
+  .dm-table tbody th { font-size: .74rem; }
+  .dm-chip { padding: .05rem .35rem; }
+  .dm-wl .dm-count { width: 100%; margin-left: 0; }
+}

@@ -1,0 +1,39 @@
+/* Approved Subtle Motion. Content is never hidden waiting for an animation; entrance effects
+   are started by the script from a readable state. Reduced motion removes non-essential motion. */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Button and link feedback: 180ms */
+  :is(.site-nav a, .theme-toggle, .actions .action, .contact-link, .ft-top, .role-action) {
+    transition:
+      color var(--dur-feedback) ease,
+      background-color var(--dur-feedback) ease,
+      border-color var(--dur-feedback) ease,
+      box-shadow var(--dur-feedback) ease;
+  }
+  .contact-arrow { transition: transform var(--dur-feedback) var(--ease-motion); }
+
+  @media (hover: hover) and (pointer: fine) {
+    :is(.actions .action, .site-nav .action, .contact-email):hover { box-shadow: 0 0 0 2px var(--copper); }
+    .contact-link:not(.contact-email):hover .contact-arrow { transform: translate(2px, -2px); }
+
+    /* Featured Projects: full-row 12px lift, 220ms, no delay, no layout shift (translate only). */
+    .work-item { transition: translate var(--dur-lift) var(--ease-motion), border-color var(--dur-lift) ease; }
+    .work-item:hover { translate: 0 var(--lift); border-color: var(--copper); }
+  }
+
+  .project-dialog[open] { animation: projectOpen 300ms var(--ease-motion) both; }
+}
+
+@keyframes projectOpen {
+  from { opacity: 0; transform: translateY(8px) scale(.985); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* !important: must also beat the higher-specificity open/close timing rules in experience.css. */
+  .role-entry,
+  .role-entry .role-face { transition: none !important; transform: none !important; }
+  .role-entry.is-active .role-face--details { animation: none; }
+  .work-item { transition: none; translate: none !important; }
+  .project-dialog[open] { animation: none; }
+}

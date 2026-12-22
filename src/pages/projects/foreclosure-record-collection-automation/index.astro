@@ -1,0 +1,12 @@
+---
+// Project 03 case study (detailed variant). Content: src/data/case-studies/p03.ts
+import CaseStudyLayout from '../../../layouts/CaseStudyLayout.astro';
+import DetailedCaseStudy from '../../../components/case-study/DetailedCaseStudy.astro';
+import { p03 } from '../../../data/case-studies/p03';
+// Opt-in connected workflow presentation (also removes the decorative arrow after hero node 4); loaded by this page only.
+import '../../../styles/case-study/connected-workflow.css';
+---
+
+<CaseStudyLayout title={p03.meta.title} description={p03.meta.description} path={p03.path}>
+  <DetailedCaseStudy study={p03} />
+</CaseStudyLayout>

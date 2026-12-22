@@ -1,0 +1,23 @@
+---
+// Public-safe conceptual illustration: generic concepts from the approved narrative only.
+interface Props {
+  label: string;
+  nodes: string[];
+  caption: string;
+  /** 1-based node numbers after which no downward connector is drawn (conditional continuation). */
+  noConnectorAfter?: number[];
+}
+const { label, nodes, caption, noConnectorAfter = [] } = Astro.props;
+---
+
+<figure class="cs-schema" data-cs-illustration>
+  <small class="cs-schema-label">{label}</small>
+  <ol class="cs-flow">
+    {nodes.map((node, i) => (
+      <li data-no-connector={noConnectorAfter.includes(i + 1) ? '' : undefined}>
+        <div class="cs-node"><span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{node}</div>
+      </li>
+    ))}
+  </ol>
+  <figcaption>{caption}</figcaption>
+</figure>

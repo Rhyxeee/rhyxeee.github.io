@@ -1,0 +1,204 @@
+---
+import CaseStudyLayout from '../../layouts/CaseStudyLayout.astro';
+import RoleIcon from '../../components/experience/RoleIcon.astro';
+import RoleDisclosure from '../../components/experience/RoleDisclosure.astro';
+import { sectionIds } from '../../data/homepage';
+import {
+  dataManagerPath, overview, glance, responsibilities, pipeline, ongoingResponsibilities,
+  contributions, businessValue, capabilities, relatedProjects,
+} from '../../data/experience/data-manager';
+import '../../styles/experience/data-manager.css';
+
+const sections = [
+  ['overview', 'Overview'],
+  ['responsibilities', 'Responsibilities'],
+  ['workflow', 'Workflow'],
+  ['contributions', 'Contributions'],
+  ['value', 'Business value'],
+  ['capabilities', 'Capabilities'],
+  ['related', 'Projects'],
+];
+const relatedId = (key: string) => `related-${key.toLowerCase()}`;
+---
+<CaseStudyLayout
+  title="Data Manager | Mark Anthony Nene"
+  description={overview.paragraphs[0]}
+  path={dataManagerPath}
+  current={sectionIds.experience}
+>
+  <div class="dm-page">
+    <section class="hero" id="overview" aria-labelledby="role-heading" tabindex="-1">
+      <div class="wrap">
+        <a class="breadcrumb" href={`/#${sectionIds.experience}`}><RoleIcon name="back" /><span class="breadcrumb-label">Work Experience</span></a>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="dot" aria-hidden="true"></span>{overview.status}</div>
+            <h1 id="role-heading">{overview.title}<span class="accent">.</span></h1>
+            <div class="company">{overview.company}</div>
+            <div class="period">{overview.period}</div>
+            {overview.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          </div>
+          <aside class="glance" aria-label="Conceptual workflow">
+            <h2>Work at a glance</h2>
+            {glance.map((item, index) => (
+              <>
+                {index > 0 && <div class="glance-line" aria-hidden="true"></div>}
+                <div class="glance-row">
+                  <span class="iconbox"><RoleIcon name={item.icon} /></span>
+                  <div><strong>{item.title}</strong><p>{item.detail}</p></div>
+                </div>
+              </>
+            ))}
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <nav class="section-nav" aria-label="On this page">
+      <div class="wrap">
+        {sections.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+      </div>
+    </nav>
+
+    <section class="band" id="responsibilities" aria-labelledby="responsibilities-heading" tabindex="-1">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="responsibilities-heading">Core <span class="accent">responsibilities</span></h2>
+          <p>Explore each area of my day-to-day work.</p>
+        </div>
+        <div class="cards">
+          {responsibilities.map((item) => <RoleDisclosure {...item} />)}
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="workflow" aria-labelledby="workflow-heading" tabindex="-1">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="workflow-heading">Operational <span class="accent">workflow</span></h2>
+          <p>How data preparation, CRM administration and ongoing reviews support real estate operations.</p>
+        </div>
+        <div class="workflow">
+          <div class="pipeline">
+            {pipeline.map((item, index) => (
+              <>
+                {index > 0 && <span class="flow-arrow" aria-hidden="true"><RoleIcon name="arrow" /></span>}
+                <RoleDisclosure {...item} />
+              </>
+            ))}
+          </div>
+          <p class="boundary">Only reviewed records proceed to CRM preparation.</p>
+          <div class="support-zone">
+            <p class="support-label">Ongoing responsibilities across the workflow</p>
+            <div class="support-grid">
+              {ongoingResponsibilities.map((item) => <RoleDisclosure {...item} ongoing />)}
+            </div>
+            <p class="feedback"><RoleIcon name="back" /> Findings and exceptions inform earlier collection, preparation, validation or CRM activities as appropriate.</p>
+          </div>
+        </div>
+        <p class="caption">Conceptual operating model. Responsibilities may occur in parallel, and this diagram does not represent a mandatory sequence or the employer’s actual workflow rules.</p>
+      </div>
+    </section>
+
+    <section class="band" id="contributions" aria-labelledby="contributions-heading" tabindex="-1">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="contributions-heading">Professional <span class="accent">contributions</span></h2>
+          <p>Practical improvements I contributed to as part of my role.</p>
+        </div>
+        <div class="contributions">
+          <div class="contrib-heading" aria-hidden="true"><span>Problem</span><span>My contribution</span><span>Business value</span></div>
+          {contributions.map((entry) => (
+            <article class="contrib">
+              <div><span class="small-label">Problem</span><strong>{entry.problem}</strong></div>
+              <div>
+                <span class="small-label">My contribution</span>
+                <p>{entry.contribution}</p>
+                <div class="project-refs">
+                  {entry.projects.map((key) => (
+                    <a href={`#${relatedId(key)}`} aria-label={`Related project ${key}: ${relatedProjects[key].title}`}>{key} <RoleIcon name="arrow" /></a>
+                  ))}
+                </div>
+              </div>
+              <div><span class="small-label">Business value</span><p class="benefit">{entry.value}</p></div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="value" aria-labelledby="value-heading" tabindex="-1">
+      <div class="wrap">
+        <div class="section-head"><h2 id="value-heading">Business <span class="accent">value</span></h2></div>
+        <div class="value-grid">
+          {businessValue.map((item) => (
+            <article class="value"><RoleIcon name={item.icon} /><h3>{item.title}</h3><p>{item.detail}</p></article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="capabilities" aria-labelledby="capabilities-heading" tabindex="-1">
+      <div class="wrap">
+        <div class="section-head"><h2 id="capabilities-heading">Tools &amp; <span class="accent">capabilities</span></h2></div>
+        <div class="cap-grid">
+          {capabilities.map((item) => (
+            <article class="cap">
+              <div class="cap-title"><RoleIcon name={item.icon} /><h3>{item.title}</h3></div>
+              <div class="tags">{item.tools.map((tool) => <span class="tag">{tool}</span>)}</div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="related" aria-labelledby="related-heading" tabindex="-1">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="related-heading">Related <span class="accent">projects</span></h2>
+          <p>Explore the supporting projects for more detail on my contributions and their illustrative demonstrations.</p>
+        </div>
+        <div class="project-list">
+          {Object.entries(relatedProjects).map(([key, project]) => (
+            <article class="project" id={relatedId(key)} tabindex="-1">
+              <span class="iconbox"><RoleIcon name={project.icon} /></span>
+              <div><h3>{project.title}</h3><span class="cap-label">{project.capability}</span></div>
+              <p>{project.description}</p>
+              <a class="link" href={project.path} aria-label={`Explore project: ${project.title}`}>Explore Project <RoleIcon name="arrow" /></a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  </div>
+</CaseStudyLayout>
+
+<script>
+  const sectionNav = document.querySelector('.dm-page .section-nav');
+  const links = Array.from(sectionNav?.querySelectorAll<HTMLAnchorElement>('a') ?? []);
+  const sections = links.map((link) => document.getElementById(link.hash.slice(1)));
+
+  function updateSection() {
+    const threshold = (sectionNav?.getBoundingClientRect().height ?? 0) + 32;
+    let current = 0;
+    sections.forEach((section, index) => {
+      if (section && section.getBoundingClientRect().top <= threshold) current = index;
+    });
+    links.forEach((link, index) => {
+      if (index === current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+
+  let frame = 0;
+  function scheduleUpdate() {
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      updateSection();
+    });
+  }
+  window.addEventListener('scroll', scheduleUpdate, { passive: true });
+  window.addEventListener('resize', scheduleUpdate);
+  updateSection();
+</script>
