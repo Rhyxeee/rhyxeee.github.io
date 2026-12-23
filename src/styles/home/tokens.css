@@ -63,6 +63,7 @@
   --diagram-node-accent: #c58d62;
   --diagram-connector: #c6a17e;
   --diagram-caption: #b7c8d1;
+  --diagram-node-active: #4a3626; /* CRM picture: fill of the active step while playing */
 
   /* Contact primary action */
   --contact-email-text: #10191d;
@@ -139,6 +140,7 @@ html[data-theme="light"] {
   --diagram-node-accent: #a97251;
   --diagram-connector: #8f4622;
   --diagram-caption: #455861;
+  --diagram-node-active: #f3dfd0;
 
   --contact-email-text: #ffffff;
   --contact-email-sub: #ffffff;

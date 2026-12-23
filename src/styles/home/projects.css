@@ -94,13 +94,6 @@
   font: 500 13px/1 var(--font-body);
 }
 .work-connector { font-size: 17px; line-height: 22px; color: var(--diagram-connector); }
-.work-visual small {
-  position: absolute;
-  bottom: 11px;
-  right: 13px;
-  color: var(--diagram-caption);
-  font-size: 12px;
-}
 
 .work-copy { min-width: 0; }
 .work-status {
@@ -254,4 +247,112 @@ html:not(.js) .work-item { cursor: auto; }
 @media (prefers-reduced-motion: no-preference) {
   .project-deep-dive { transition: color var(--dur-feedback) ease, background-color var(--dur-feedback) ease, border-color var(--dur-feedback) ease, box-shadow var(--dur-feedback) ease; }
   @media (hover: hover) and (pointer: fine) { .project-deep-dive:hover { box-shadow: 0 0 0 2px var(--copper); } }
+}
+
+/* ---------- Project 01 (CRM) picture: approved mockup B, 24 December 2026 ----------
+   One drawing at every width, never scaled: three fluid grid columns (main | dashed connector | side), centred and
+   at most 426px wide. States are set by home.ts while playing; without data-state every part shows its resting look. */
+.work-item .work-visual--crm {
+  container: crm-visual / inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 360px; /* two-column rows: the picture box keeps its height and the diagram is centred in it */
+  padding: 20px 14px;
+}
+
+.crm-stage { display: flex; flex-direction: column; align-items: flex-start; width: 100%; max-width: 426px; }
+.crm-flow { width: 100%; }
+.crm-draw {
+  --crm-box-h: 34px;
+  --crm-node-font: 14px;
+  display: grid;
+  grid-template-columns: minmax(136px, 220px) minmax(14px, 56px) minmax(100px, 150px);
+  grid-template-rows:
+    26px 20px
+    var(--crm-box-h) 22px var(--crm-box-h) 22px var(--crm-box-h) 22px var(--crm-box-h) 22px var(--crm-box-h);
+  color: var(--diagram-node-text);
+  font-family: var(--font-body);
+  white-space: nowrap;
+}
+@container crm-visual (width >= 426px) { .crm-draw { --crm-node-font: 15px; } }
+
+.crm-status {
+  grid-area: 1 / 1;
+  justify-self: start;
+  width: max-content;
+  min-width: 100%; /* at least as wide as the main column; grows with its text */
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid var(--diagram-node-accent);
+  border-radius: 13px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 24px;
+  text-align: center;
+}
+
+.crm-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  background: var(--diagram-node);
+  border-radius: 4px;
+}
+.crm-node {
+  grid-column: 1;
+  border: 1px solid var(--diagram-node-accent);
+  font-size: var(--crm-node-font);
+  font-weight: 500;
+  line-height: 1.2;
+}
+.crm-n1 { grid-row: 3; }
+.crm-n2 { grid-row: 5; }
+.crm-n3 { grid-row: 7; }
+.crm-n4 { grid-row: 9; }
+.crm-n5 { grid-row: 11; }
+.crm-decision { border-radius: calc(var(--crm-box-h) / 2); font-weight: 600; }
+
+.crm-line { grid-column: 1; justify-self: center; width: 2px; background: var(--diagram-connector); }
+.crm-line-1 { grid-row: 4; }
+.crm-line-2 { grid-row: 6; }
+.crm-line-3 { grid-row: 8; }
+.crm-line-4 { grid-row: 10; }
+
+.crm-dash { grid-column: 2; align-self: center; height: 0; border-top: 2px dashed var(--support-blue-frame); }
+.crm-branch { grid-column: 3; border: 1px dashed var(--support-blue-frame); font-size: 13px; line-height: 1.2; }
+.crm-dash-research, .crm-research { grid-row: 5; }
+.crm-dash-hold, .crm-hold { grid-row: 7; }
+
+/* Playing states (home.ts). Not yet reached: blue frame; reached: resting accent; active: copper on the active fill. */
+.crm-box[data-state="todo"] { border-color: var(--support-blue-frame); }
+.crm-box[data-state="seen"] { border-color: var(--diagram-node-accent); }
+.crm-box[data-state="active"] { border-color: var(--copper); background: var(--diagram-node-active); }
+.crm-line[data-state="todo"] { background: var(--support-blue-frame); }
+
+/* Play flow: only for devices without a fine hovering pointer, and never with reduced motion (home.ts unhides it). */
+.crm-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 16px;
+  padding: 0 18px;
+  border: 1px solid var(--support-blue-frame);
+  border-radius: 6px;
+  background: var(--diagram-node);
+  color: var(--diagram-node-text);
+  font: 600 15px/1 var(--font-body);
+  cursor: pointer;
+}
+.crm-play[hidden] { display: none; }
+.crm-play:focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; }
+
+@media (max-width: 760px) {
+  /* Phones: the picture box fits its content. */
+  .work-item .work-visual--crm { min-height: 0; padding: 20px 10px; }
+  .crm-draw { --crm-box-h: 36px; }
 }

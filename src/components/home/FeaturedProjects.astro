@@ -1,5 +1,9 @@
 ---
 import { projects, projectTitle, sectionIds } from '../../data/homepage';
+import CrmFlowVisual from './CrmFlowVisual.astro';
+
+// Project 01 has its own approved picture; the other four keep the shared three-step diagram.
+const CRM_PROJECT_ID = 1;
 ---
 
 <section class="work-section" id={sectionIds.projects} aria-labelledby="projects-heading" tabindex="-1">
@@ -13,21 +17,22 @@ import { projects, projectTitle, sectionIds } from '../../data/homepage';
         const title = projectTitle(p);
         return (
           <article class="work-item" aria-labelledby={`project-title-${p.id}`} data-project={p.id}>
-            <div class="work-visual" role="group" aria-label={`Illustrative workflow for ${title}`}>
-              <div class="diagram-grid" aria-hidden="true"></div>
-              <div class="work-flow">
-                {p.diagram.map((step, i) => (
-                  <>
-                    {i > 0 && <span class="work-connector" aria-hidden="true">↓</span>}
-                    <div class="work-node">
-                      <span class="node-index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                      <span>{step}</span>
-                    </div>
-                  </>
-                ))}
+            {p.id === CRM_PROJECT_ID ? <CrmFlowVisual title={title} /> : (
+              <div class="work-visual" role="group" aria-label={`Illustrative workflow for ${title}`}>
+                <div class="diagram-grid" aria-hidden="true"></div>
+                <div class="work-flow">
+                  {p.diagram.map((step, i) => (
+                    <>
+                      {i > 0 && <span class="work-connector" aria-hidden="true">↓</span>}
+                      <div class="work-node">
+                        <span class="node-index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                        <span>{step}</span>
+                      </div>
+                    </>
+                  ))}
+                </div>
               </div>
-              <small>Illustrative workflow</small>
-            </div>
+            )}
 
             <div class="work-copy">
               <p class="work-status"><span aria-hidden="true"></span>{p.status}</p>

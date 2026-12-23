@@ -177,6 +177,13 @@ scheduleFit();
 
 /* ------------------------------------------------------------------ Project preview dialog */
 const dialog = document.getElementById('project-dialog') as HTMLDialogElement | null;
+// True from opening the preview until focus has been handed back to its trigger (both the browser's own
+// restore inside close() and the explicit one below), so that return is not mistaken for a visitor's focus.
+let dialogFocusReturn = false;
+// True from the preview starting to close until the pointer next moves: closing makes the browser re-send hover to
+// whatever is under a pointer that has not moved (before the close event fires), and that is not a visitor hovering.
+let previewClosedSincePointerMove = false;
+addEventListener('pointermove', () => { previewClosedSincePointerMove = false; }, { passive: true });
 if (dialog && typeof dialog.showModal === 'function') {
   const byId = (id: string) => document.getElementById(id)!;
   const closeButton = byId('project-dialog-close') as HTMLButtonElement;
@@ -198,6 +205,7 @@ if (dialog && typeof dialog.showModal === 'function') {
     actions.hidden = !deepDive;
     dialog!.scrollTop = 0;
     bodyOverflow = document.body.style.overflow;
+    dialogFocusReturn = true;
     dialog!.showModal();
     document.body.style.overflow = 'hidden';
     closeButton.focus({ preventScroll: true });
@@ -213,17 +221,88 @@ if (dialog && typeof dialog.showModal === 'function') {
     });
   });
 
-  closeButton.addEventListener('click', () => dialog.close());
+  const closePreview = () => { previewClosedSincePointerMove = true; dialog.close(); };
+  closeButton.addEventListener('click', closePreview);
+  dialog.addEventListener('cancel', () => { previewClosedSincePointerMove = true; }); // Escape
   dialog.addEventListener('click', (e) => {
     if (e.target !== dialog) return;
     const r = dialog.getBoundingClientRect();
-    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closePreview();
   });
   dialog.addEventListener('close', () => {
     document.body.style.overflow = bodyOverflow;
     origin?.focus({ preventScroll: true });
+    dialogFocusReturn = false;
   });
 }
+
+/* ------------------------------------------------------------------ CRM workflow picture (Project 01) */
+// Still by default. Plays once, 700ms a step, then returns to rest; new triggers are ignored while it plays.
+// Triggers: mouse hover of the row, keyboard focus of its Preview button (not the return from the preview),
+// or the Play flow button, which is shown only without a fine hovering pointer. Reduced motion: nothing plays
+// and no button. The picture is one role="img" with a fixed description, so status changes are not announced.
+const CRM_STEP_MS = 700;
+const CRM_PATH: ReadonlyArray<readonly [string, string]> = [
+  ['n1', 'New'], ['n2', 'Verifying'], ['n3', 'In review'], ['hold', 'On hold'],
+  ['n3', 'Eligible'], ['n4', 'Handed off'], ['n5', 'Follow-up'],
+];
+const fineHover = matchMedia('(hover: hover) and (pointer: fine)');
+
+document.querySelectorAll<HTMLElement>('[data-crm-flow]').forEach((visual) => {
+  const row = visual.closest<HTMLElement>('.work-item');
+  const status = visual.querySelector<HTMLElement>('[data-crm-status]');
+  const boxes = [...visual.querySelectorAll<HTMLElement>('[data-crm-box]')];
+  const lines = [...visual.querySelectorAll<HTMLElement>('[data-crm-line]')];
+  const playButton = visual.querySelector<HTMLButtonElement>('[data-crm-play]');
+  const trigger = row?.querySelector<HTMLElement>('.project-preview-trigger');
+  const restStatus = status?.textContent ?? '';
+  let timer = 0;
+
+  function show(step: number) {
+    const [active, word] = CRM_PATH[step];
+    const seen = new Set(CRM_PATH.slice(0, step + 1).map(([key]) => key));
+    for (const box of boxes) {
+      const key = box.dataset.crmBox!;
+      box.dataset.state = key === active ? 'active' : seen.has(key) ? 'seen' : 'todo';
+    }
+    for (const line of lines) line.dataset.state = seen.has(line.dataset.crmLine!) ? 'seen' : 'todo';
+    if (status) status.textContent = `Sample lead: ${word}`;
+  }
+  function rest() {
+    clearTimeout(timer);
+    timer = 0;
+    for (const el of [...boxes, ...lines]) delete el.dataset.state;
+    if (status) status.textContent = restStatus;
+  }
+  function play() {
+    if (timer || reducedMotion.matches) return;
+    let step = 0;
+    show(step);
+    const advance = () => {
+      step += 1;
+      if (step >= CRM_PATH.length) { rest(); return; }
+      show(step);
+      timer = window.setTimeout(advance, CRM_STEP_MS);
+    };
+    timer = window.setTimeout(advance, CRM_STEP_MS);
+  }
+
+  const syncButton = () => { if (playButton) playButton.hidden = fineHover.matches || reducedMotion.matches; };
+  syncButton();
+  fineHover.addEventListener('change', syncButton);
+  reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) rest(); syncButton(); });
+
+  playButton?.addEventListener('click', play);
+  row?.addEventListener('pointerenter', (e) => {
+    if (e.pointerType === 'mouse' && fineHover.matches && !previewClosedSincePointerMove) play();
+  });
+  trigger?.addEventListener('focus', () => {
+    if (dialogFocusReturn) return;
+    let keyboard = true;
+    try { keyboard = trigger.matches(':focus-visible'); } catch { /* selector unsupported: treat as keyboard */ }
+    if (keyboard) play();
+  });
+});
 
 /* ------------------------------------------------------------------ Work Experience role cards */
 // Locked: automatic reveal after 1200ms of eligible desktop hover; never while over a button/link;
