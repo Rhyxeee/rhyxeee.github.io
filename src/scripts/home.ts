@@ -43,7 +43,6 @@ function applyTheme(theme: 'light' | 'dark') {
   const light = theme === 'light';
   if (themeButton) {
     const label = light ? 'Switch to dark mode' : 'Switch to light mode';
-    themeButton.setAttribute('aria-pressed', String(light));
     themeButton.setAttribute('aria-label', label);
     themeButton.title = label;
   }
