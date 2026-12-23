@@ -31,7 +31,7 @@ export const p04: CaseStudy = {
     label: 'Conceptual workflow illustration',
     nodes: ['Manual data entry', 'Formula-driven reporting', 'Weekly KPI monitoring'],
     caption:
-      "Conceptual overview of the KPI reporting workflow. This illustration does not represent the employer's actual tracker, formulas or results.",
+      "Conceptual overview of the KPI reporting workflow. This illustration does not represent the employer's actual tracker, formulas, or results.",
   },
   sections: [
     {

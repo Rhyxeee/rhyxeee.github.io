@@ -70,9 +70,9 @@ export const projects: Project[] = [
       'Managing and improving real estate CRM workflows through lead qualification, structured follow-up, record verification, and operational troubleshooting.',
     diagram: ['Lead qualification', 'Follow-up & review', 'Record verification'],
     contribution:
-      'Configured and reviewed calling filters, workflow rules and record classifications; investigated conflicting assignments and record discrepancies.',
+      'Configured and reviewed calling filters, workflow rules, and record classifications; investigated conflicting assignments and record discrepancies.',
     workflow:
-      'Saved filters, statuses and tags support lead qualification. Holding stages and scheduled reviews organize follow-up activities.',
+      'Saved filters, statuses, and tags support lead qualification. Holding stages and scheduled reviews organize follow-up activities.',
     caseStudy: { href: p01Path },
   },
   {
@@ -83,9 +83,9 @@ export const projects: Project[] = [
       'An AI-assisted Python application I initiated to simplify probate-record collection, organize extracted data, and support manual verification before CRM entry.',
     diagram: ['Court records', 'Original / Cleaned CSV', 'Manual verification'],
     contribution:
-      'Defined collection requirements and output formats, directed AI-assisted development and reviewed extracted information against source records.',
+      'Defined collection requirements and output formats, directed AI-assisted development, and reviewed extracted information against source records.',
     workflow:
-      'Retrieve relevant probate information, produce Original and Cleaned CSV files, consolidate outputs and manually verify records before CRM entry.',
+      'Retrieve relevant probate information, produce Original and Cleaned CSV files, consolidate outputs, and manually verify records before CRM entry.',
     caseStudy: { href: p02Path },
   },
   {
@@ -96,9 +96,9 @@ export const projects: Project[] = [
       'An AI-assisted application I initiated to simplify foreclosure-record collection, support case-to-property cross-checking, and prepare structured data for manual verification before CRM entry.',
     diagram: ['Court cases', 'Property cross-check', 'Cleaned CSV & review'],
     contribution:
-      'Defined collection and verification requirements, directed AI-assisted development and reviewed extracted property information against supporting records.',
+      'Defined collection and verification requirements, directed AI-assisted development, and reviewed extracted property information against supporting records.',
     workflow:
-      'Collect foreclosure cases, cross-check property details, generate Cleaned CSV outputs and manually verify before CRM entry.',
+      'Collect foreclosure cases, cross-check property details, generate Cleaned CSV outputs, and manually verify before CRM entry.',
     caseStudy: { href: p03Path },
   },
   {
@@ -109,7 +109,7 @@ export const projects: Project[] = [
       'Collaborative improvements to an existing Google Sheets KPI tracker through simplified layouts, formula-driven summaries, and routine submission monitoring.',
     diagram: ['Daily entries', 'Formula-driven summaries', 'Weekly review'],
     contribution:
-      'Collaborated with management to simplify spreadsheet layouts, improve formulas and organize reporting summaries.',
+      'Collaborated with management to simplify spreadsheet layouts, improve formulas, and organize reporting summaries.',
     workflow:
       'Daily entries feed formula-driven summaries; weekly reviews check whether required KPI submissions have been recorded.',
     caseStudy: { href: p04Path },
@@ -122,9 +122,9 @@ export const projects: Project[] = [
       'A Google Sheets checklist I created to organize recurring work responsibilities, track task completion, and centralize procedural references within a reusable workflow.',
     diagram: ['Task groups', 'Completion tracking', 'Checklist reset'],
     contribution:
-      'Organized recurring tasks, checkboxes, procedural references and requirements for a reusable reset function.',
+      'Organized recurring tasks, checkboxes, procedural references, and requirements for a reusable reset function.',
     workflow:
-      'Group daily tasks, mark completion and manually activate the checklist reset to prepare for the next shift.',
+      'Group daily tasks, mark completion, and manually activate the checklist reset to prepare for the next shift.',
     caseStudy: { href: p05Path },
   },
 ];
@@ -152,19 +152,19 @@ export const roles: Role[] = [
     dates: 'February 2026 – Present',
     title: 'Data Manager',
     description:
-      'Manage CRM operations and real estate data workflows, supporting the business through data collection, quality control, workflow management, investigative research, and operational reporting.',
+      'I manage CRM operations and real estate data workflows, supporting the business through data collection, quality control, workflow management, investigative research, and operational reporting.',
     glance: [
       { icon: 'collect', label: 'Collect & verify' },
       { icon: 'crm', label: 'Manage CRM workflows' },
       { icon: 'monitor', label: 'Monitor & improve' },
     ],
     duties: [
-      { title: 'CRM operations', detail: 'Manage lead qualification, follow-up workflows and CRM configurations.' },
+      { title: 'CRM operations', detail: 'Manage lead qualification, follow-up workflows, and CRM configurations.' },
       { title: 'Data collection & automation', detail: 'Collect probate and foreclosure records using automated and manual workflows.' },
-      { title: 'Data quality & validation', detail: 'Clean records, verify source information and investigate discrepancies.' },
+      { title: 'Data quality & validation', detail: 'Clean records, verify source information, and investigate discrepancies.' },
       { title: 'Investigative research', detail: 'Conduct deep prospecting and public-record research.' },
       { title: 'KPI tracking & reporting', detail: 'Maintain operational trackers and review reporting completeness.' },
-      { title: 'Process improvement', detail: 'Identify workflow issues, refine procedures and document processes.' },
+      { title: 'Process improvement', detail: 'Identify workflow issues, refine procedures, and document processes.' },
     ],
   },
   {
@@ -216,7 +216,7 @@ export const about = {
 
 export const contact = {
   summary:
-    'For opportunities in data management, CRM operations and workflow improvement, feel free to get in touch.',
+    'For opportunities in data management, CRM operations, and workflow improvement, feel free to get in touch.',
   links: [
     { kind: 'email', label: 'Send me an email', detail: person.email, href: `mailto:${person.email}` },
     { kind: 'external', label: 'LinkedIn', detail: 'Professional profile', href: person.linkedin },

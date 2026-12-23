@@ -37,7 +37,7 @@ export const p03: CaseStudy = {
       'CRM preparation',
     ],
     caption:
-      "Conceptual overview of the foreclosure collection process. Collection across multiple counties combines automation-assisted and manual methods. This illustration does not represent the employer's actual workflow, rules or results.",
+      "Conceptual overview of the foreclosure collection process. Collection across multiple counties combines automation-assisted and manual methods. This illustration does not represent the employer's actual workflow, rules, or results.",
     // Manual verification continues to CRM preparation only on the ready path, so no unconditional arrow follows node 4.
     noConnectorAfter: [4],
   },

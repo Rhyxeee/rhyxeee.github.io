@@ -24,7 +24,7 @@ export const overview = {
   company: 'GSH Property Group',
   period: 'February 2026 – Present · Remote',
   paragraphs: [
-    'Manage CRM operations and real estate data workflows, supporting the business through data collection, quality control, workflow management, investigative research, and operational reporting.',
+    'I manage CRM operations and real estate data workflows, supporting the business through data collection, quality control, workflow management, investigative research, and operational reporting.',
     'My responsibilities have expanded from routine data management to independently managing core CRM workflows, identifying operational issues, implementing process improvements, and supporting management with practical data solutions.',
   ],
 };
@@ -38,8 +38,8 @@ export const glance: Disclosure[] = [
 export const responsibilities: Responsibility[] = [
   {
     icon: 'crm', title: 'CRM operations',
-    summary: 'Manage lead qualification, follow-up workflows and CRM configurations.',
-    detail: 'Configure and review saved filters, record classifications, follow-up workflows and task assignments. Investigate operational issues and coordinate improvements with management and the calling team.',
+    summary: 'Manage lead qualification, follow-up workflows, and CRM configurations.',
+    detail: 'Configure and review saved filters, record classifications, follow-up workflows, and task assignments. Investigate operational issues and coordinate improvements with management and the calling team.',
   },
   {
     icon: 'records', title: 'Data collection & automation',
@@ -48,23 +48,23 @@ export const responsibilities: Responsibility[] = [
   },
   {
     icon: 'validate', title: 'Data quality & validation',
-    summary: 'Clean records, verify source information and investigate discrepancies.',
+    summary: 'Clean records, verify source information, and investigate discrepancies.',
     detail: 'Standardize records, cross-check information against source documents and county auditor records, and investigate discrepancies before CRM preparation.',
   },
   {
     icon: 'research', title: 'Investigative research',
     summary: 'Conduct deep prospecting and public-record research.',
-    detail: 'Conduct deep prospecting and cross-source research to clarify property ownership, contact information and unresolved records.',
+    detail: 'Conduct deep prospecting and cross-source research to clarify property ownership, contact information, and unresolved records.',
   },
   {
     icon: 'report', title: 'KPI tracking & reporting',
     summary: 'Maintain operational trackers and review reporting completeness.',
-    detail: 'Record collection activity, maintain spreadsheet reporting summaries and review weekly KPI submission completeness.',
+    detail: 'Record collection activity, maintain spreadsheet reporting summaries, and review weekly KPI submission completeness.',
   },
   {
     icon: 'process', title: 'Process improvement',
-    summary: 'Identify workflow issues, refine procedures and document processes.',
-    detail: 'Identify recurring operational challenges, refine existing procedures and develop practical solutions to organize and improve workflows.',
+    summary: 'Identify workflow issues, refine procedures, and document processes.',
+    detail: 'Identify recurring operational challenges, refine existing procedures, and develop practical solutions to organize and improve workflows.',
   },
 ];
 
@@ -76,8 +76,8 @@ export const pipeline: Disclosure[] = [
 ];
 
 export const ongoingResponsibilities: Disclosure[] = [
-  { icon: 'research', title: 'Investigate', detail: 'Investigate ownership, contact and record discrepancies using public records and cross-source checks. Refer uncertain information back for appropriate review.' },
-  { icon: 'report', title: 'Monitor & improve', detail: 'Review reporting completeness, identify workflow issues and refine relevant procedures or configurations.' },
+  { icon: 'research', title: 'Investigate', detail: 'Investigate ownership, contact, and record discrepancies using public records and cross-source checks. Refer uncertain information back for appropriate review.' },
+  { icon: 'report', title: 'Monitor & improve', detail: 'Review reporting completeness, identify workflow issues, and refine relevant procedures or configurations.' },
 ];
 
 interface RelatedProject extends IconEntry {
@@ -128,26 +128,26 @@ export const contributions: Contribution[] = [
   },
   {
     problem: 'Repetitive public-record collection',
-    contribution: 'Initiated automation projects, defined requirements and reviewed extracted information against source records.',
+    contribution: 'Initiated automation projects, defined requirements, and reviewed extracted information against source records.',
     value: 'Reduces repetitive collection and preparation work while retaining manual quality control.',
     projects: ['P02', 'P03'],
   },
   {
     problem: 'Manual KPI reporting requirements',
-    contribution: 'Collaborated with management to refine spreadsheet layouts, formulas and summaries.',
+    contribution: 'Collaborated with management to refine spreadsheet layouts, formulas, and summaries.',
     value: 'Simplifies reporting and supports routine monitoring.',
     projects: ['P04'],
   },
   {
     problem: 'Procedures requiring clarification',
-    contribution: 'Revised existing county-specific SOPs, instructions and field mappings.',
+    contribution: 'Revised existing county-specific SOPs, instructions, and field mappings.',
     value: 'Supports more consistent task execution.',
     projects: [],
   },
   {
     problem: 'Organization of recurring responsibilities',
     contribution: 'Created a reusable personal workflow tracker.',
-    value: 'Centralizes tasks, procedural references and completion tracking.',
+    value: 'Centralizes tasks, procedural references, and completion tracking.',
     projects: ['P05'],
   },
 ];

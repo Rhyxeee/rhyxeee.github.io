@@ -31,7 +31,7 @@ export const p01: CaseStudy = {
       'Data quality and troubleshooting',
     ],
     caption:
-      "Illustrative concepts from the approved narrative; not the employer's actual workflow sequence, rules or results.",
+      "Illustrative concepts from the approved narrative; not the employer's actual workflow sequence, rules, or results.",
   },
   indexTitle: 'In this case study',
   sections: [

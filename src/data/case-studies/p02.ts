@@ -27,7 +27,7 @@ export const p02: CaseStudy = {
     label: 'Conceptual workflow illustration',
     nodes: ['Public-record collection', 'Data preparation', 'Manual quality review', 'CRM preparation'],
     caption:
-      "Conceptual overview of the probate collection process. Collection across multiple counties combines automation-assisted and manual methods. This illustration does not represent the employer's actual workflow, rules or results.",
+      "Conceptual overview of the probate collection process. Collection across multiple counties combines automation-assisted and manual methods. This illustration does not represent the employer's actual workflow, rules, or results.",
   },
   indexTitle: 'In this case study',
   sections: [
@@ -106,7 +106,7 @@ export const p02: CaseStudy = {
       heading: 'Business Value',
       paragraphs: [
         'The application reduces repetitive manual collection and data-preparation work while providing a structured process for reviewing and preparing probate records.',
-        'I previously initiated a Google Apps Script-based workflow to simplify recurring data preparation. The Original-to-Cleaned approach carried forward into the Probate Puller, replacing the need for that standalone cleaning workflow in my daily work.',
+        'I previously initiated a Google Apps Script-based workflow to simplify recurring data preparation. The Original-to-Cleaned approach carried forward into this application, replacing the need for that standalone cleaning workflow in my daily work.',
       ],
     },
     {
@@ -117,7 +117,7 @@ export const p02: CaseStudy = {
       status: 'Operational — Continuous Improvement',
       paragraphs: [
         'The application is used in my recurring probate collection responsibilities while maintenance and improvements continue.',
-        'Changes to county websites can interrupt collection. A previous interruption was addressed through a repair and recovery process, while selected improvements to address extraction remain under development and validation.',
+        'Changes to county websites can interrupt collection. I resolved a previous interruption through a repair and recovery process. Some improvements to how addresses are extracted are still being developed and tested.',
         'Manual source verification remains an essential part of the workflow, particularly when extracted information is incomplete or uncertain.',
       ],
     },
