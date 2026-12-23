@@ -68,14 +68,17 @@ const lowerCopper = ribbon(
 
     <div class="hero-art">
       <figure class="portrait">
-        <img
-          src="/images/home/man-hero-portrait.png"
-          alt={hero.portraitAlt}
-          width="1024"
-          height="1535"
-          fetchpriority="high"
-          decoding="async"
-        />
+        <picture>
+          <source srcset="/images/home/man-hero-portrait.webp" type="image/webp" />
+          <img
+            src="/images/home/man-hero-portrait.png"
+            alt={hero.portraitAlt}
+            width="1024"
+            height="1535"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </picture>
       </figure>
     </div>
   </div>

@@ -53,8 +53,9 @@ jobs:
           test -f dist/sitemap-index.xml
           test -f dist/robots.txt
           test -f dist/images/home/portfolio-social.jpg
+          test -f dist/images/home/man-hero-portrait.webp
           test "$(find dist -type f -name '*.html' | wc -l)" -eq 25
-          test "$(find dist -type f | wc -l)" -eq 58
+          test "$(find dist -type f | wc -l)" -eq 59
           test -z "$(find dist -type l -print -quit)"
           test -f dist/.gitkeep
           test ! -s dist/.gitkeep
