@@ -211,14 +211,9 @@ if (dialog && typeof dialog.showModal === 'function') {
     closeButton.focus({ preventScroll: true });
   }
 
+  // Only the Preview Project button opens the preview; the rest of the row is not a click or tap target.
   document.querySelectorAll<HTMLElement>('.work-item').forEach((row) => {
     row.querySelector('.project-preview-trigger')?.addEventListener('click', () => openProject(row));
-    // The whole row is a pointer/touch target; the button remains the keyboard-accessible trigger.
-    row.addEventListener('click', (e) => {
-      if ((e.target as Element).closest('button,a,input,select,textarea')) return;
-      if (String(getSelection() ?? '').trim()) return;
-      openProject(row);
-    });
   });
 
   const closePreview = () => { previewClosedSincePointerMove = true; dialog.close(); };
