@@ -197,6 +197,13 @@ export const about = {
     'I value accuracy, continuous learning, and practical solutions. Rather than simply completing repetitive tasks, I look for opportunities to make processes more reliable, organized, and efficient.',
     'I continue to develop my skills in data analytics, automation, and business operations, with the goal of helping businesses make better use of their data and systems.',
   ],
+  education: {
+    heading: 'Education',
+    degree: 'Bachelor of Science in Applied Mathematics',
+    school: 'Cavite State University',
+    date: 'July 2026',
+    dateTime: '2026-07',
+  },
   capabilities: [
     { title: 'CRM Operations', detail: 'Workflow management, configuration, record management.' },
     { title: 'Data Management', detail: 'Data collection, cleaning, validation, quality control.' },

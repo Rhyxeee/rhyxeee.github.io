@@ -16,6 +16,13 @@ import { about, sectionIds } from '../../data/homepage';
             <div class="about-bio-copy">
               {about.paragraphs.map((text) => <p>{text}</p>)}
             </div>
+            <section class="about-education" aria-labelledby="education-heading">
+              <h4 class="about-kicker" id="education-heading">{about.education.heading}</h4>
+              <p class="about-edu-degree">{about.education.degree}</p>
+              <p class="about-edu-meta">
+                {about.education.school} · <time datetime={about.education.dateTime}>{about.education.date}</time>
+              </p>
+            </section>
           </article>
         </div>
         <figure class="about-portrait">
