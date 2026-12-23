@@ -44,6 +44,7 @@ export const hero = {
     'I help businesses maintain reliable data, streamline CRM workflows, and simplify repetitive processes through practical automation.',
   primaryCta: { label: 'Explore My Work', href: `#${sectionIds.projects}` },
   secondaryCta: { label: 'Contact Me', href: `#${sectionIds.contact}` },
+  resumeCta: { label: 'Download résumé', href: '/Mark_Anthony_Nene_Resume.pdf' },
   portraitAlt: 'Mark Anthony Nene seated and smiling in a dark business suit',
 } as const;
 
