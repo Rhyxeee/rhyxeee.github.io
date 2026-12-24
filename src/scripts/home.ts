@@ -238,8 +238,8 @@ if (dialog && typeof dialog.showModal === 'function') {
 // and no button. The picture is one role="img" with a fixed description, so status changes are not announced.
 const CRM_STEP_MS = 700;
 const CRM_PATH: ReadonlyArray<readonly [string, string]> = [
-  ['n1', 'New'], ['n2', 'Verifying'], ['n3', 'In review'], ['hold', 'On hold'],
-  ['n3', 'Eligible'], ['n4', 'Handed off'], ['n5', 'Follow-up'],
+  ['n1', 'New'], ['n2', 'Verifying'], ['research', 'In research'], ['n2', 'Verified'],
+  ['n3', 'In review'], ['hold', 'On hold'], ['n3', 'Eligible'], ['n4', 'Handed off'], ['n5', 'Follow-up'],
 ];
 const fineHover = matchMedia('(hover: hover) and (pointer: fine)');
 

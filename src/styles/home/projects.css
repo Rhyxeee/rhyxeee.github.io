@@ -251,7 +251,10 @@ html:not(.js) .project-preview-trigger { display: none; }
 
 /* ---------- Project 01 (CRM) picture: approved mockup B, 24 December 2026 ----------
    One drawing at every width, never scaled: three fluid grid columns (main | dashed connector | side), centred and
-   at most 426px wide. States are set by home.ts while playing; without data-state every part shows its resting look. */
+   at most 426px wide. States are set by home.ts while playing; without data-state every part shows its resting look.
+   The picture box and the Play flow button below it share one wrapper, so the row keeps two grid items. */
+.crm-visual-wrap { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.work-item .crm-visual-wrap > .work-visual--crm { align-self: stretch; order: 0; }
 .work-item .work-visual--crm {
   container: crm-visual / inline-size;
   display: flex;
@@ -262,7 +265,7 @@ html:not(.js) .project-preview-trigger { display: none; }
   padding: 20px 14px;
 }
 
-.crm-stage { display: flex; flex-direction: column; align-items: flex-start; width: 100%; max-width: 426px; }
+.crm-stage { width: 100%; max-width: 426px; }
 .crm-flow { width: 100%; }
 .crm-draw {
   --crm-box-h: 34px;
@@ -359,6 +362,7 @@ html:not(.js) .project-preview-trigger { display: none; }
 
 @media (max-width: 760px) {
   /* Phones: the picture box fits its content. */
+  .work-item .crm-visual-wrap { order: 2; } /* below the text, like the other rows' pictures */
   .work-item .work-visual--crm { min-height: 0; padding: 20px 10px; }
   .crm-draw { --crm-box-h: 36px; }
 }

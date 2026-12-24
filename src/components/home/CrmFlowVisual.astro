@@ -21,31 +21,33 @@ const branches = [
 ];
 ---
 
-<div class="work-visual work-visual--crm" role="group" aria-label={`Illustrative workflow for ${title}`} data-crm-flow>
-  <div class="diagram-grid" aria-hidden="true"></div>
-  <div class="crm-stage">
-    <div class="crm-flow" role="img" aria-label={description}>
-      <div class="crm-draw" aria-hidden="true">
-        <div class="crm-status" data-crm-status>Sample lead: Follow-up</div>
+<div class="crm-visual-wrap" data-crm-flow>
+  <div class="work-visual work-visual--crm" role="group" aria-label={`Illustrative workflow for ${title}`}>
+    <div class="diagram-grid" aria-hidden="true"></div>
+    <div class="crm-stage">
+      <div class="crm-flow" role="img" aria-label={description}>
+        <div class="crm-draw" aria-hidden="true">
+          <div class="crm-status" data-crm-status>Sample lead: Follow-up</div>
 
-        {steps.map((s, i) => (
-          <>
-            {i > 0 && <div class={`crm-line crm-line-${i}`} data-crm-line={s.key}></div>}
-            <div class:list={['crm-box', 'crm-node', `crm-${s.key}`, { 'crm-decision': s.decision }]} data-crm-box={s.key}>{s.label}</div>
-          </>
-        ))}
+          {steps.map((s, i) => (
+            <>
+              {i > 0 && <div class={`crm-line crm-line-${i}`} data-crm-line={s.key}></div>}
+              <div class:list={['crm-box', 'crm-node', `crm-${s.key}`, { 'crm-decision': s.decision }]} data-crm-box={s.key}>{s.label}</div>
+            </>
+          ))}
 
-        {branches.map((b) => (
-          <>
-            <div class={`crm-dash crm-dash-${b.key}`}></div>
-            <div class={`crm-box crm-branch crm-${b.key}`} data-crm-box={b.key}>{b.label}</div>
-          </>
-        ))}
+          {branches.map((b) => (
+            <>
+              <div class={`crm-dash crm-dash-${b.key}`}></div>
+              <div class={`crm-box crm-branch crm-${b.key}`} data-crm-box={b.key}>{b.label}</div>
+            </>
+          ))}
+        </div>
       </div>
     </div>
-    <button class="crm-play" type="button" data-crm-play hidden>
-      <svg aria-hidden="true" viewBox="0 0 10 12" width="10" height="12"><path d="M0 0v12l10-6z" fill="currentColor" /></svg>
-      Play flow
-    </button>
   </div>
+  <button class="crm-play" type="button" data-crm-play hidden>
+    <svg aria-hidden="true" viewBox="0 0 10 12" width="10" height="12"><path d="M0 0v12l10-6z" fill="currentColor" /></svg>
+    Play flow
+  </button>
 </div>
