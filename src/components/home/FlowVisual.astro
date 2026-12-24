@@ -1,0 +1,74 @@
+---
+// Shared animated project-card picture (Projects 01-02; data in flow-pictures.ts, reusable for 03-05).
+// Layout at every width: 1. the sample record card (two rotated sheets behind it, stamp in a reserved footer),
+// 2. a fixed-height stage (step number, name and sentence), 3. the number row: seven step buttons joined by arrows.
+// The page renders the resting state: final card values, the stamp, the intro title on the stage, every number and
+// arrow in copper outline. That is also what shows without JavaScript (the numbers stay disabled) and with reduced
+// motion. home.ts plays it ("Project card flow pictures"). The card and stage are aria-hidden; a visually hidden
+// description lists the steps, and nothing that changes during playback is announced.
+import type { FlowPicture, FlowTone } from './flow-pictures';
+
+interface Props { picture: FlowPicture; title: string }
+const { picture, title } = Astro.props;
+const { intro, steps, rows } = picture;
+
+// Resting values: every step's changes applied in order.
+const restValues = new Map<string, { value: string; tone?: FlowTone }>();
+for (const s of steps) for (const c of s.changes ?? []) restValues.set(c.row, { value: c.value, tone: c.tone });
+const description =
+  `${intro.title}, shown with a made-up sample record. ${steps.length} steps, one after another: ` +
+  steps.map((s, i) => `${i + 1}. ${s.name}: ${s.sentence}`).join(' ');
+const data = JSON.stringify({
+  intro,
+  steps: steps.map((s) => ({ name: s.name, sentence: s.sentence, changes: s.changes ?? [], stamp: Boolean(s.stamp) })),
+});
+---
+
+<div class="flow-wrap" data-flow={picture.key} data-flow-data={data} data-flow-mode="rest">
+  <div class="work-visual work-visual--flow" role="group" aria-label={`Illustrative workflow for ${title}`}>
+    <div class="diagram-grid" aria-hidden="true"></div>
+    <div class="flow-pic">
+      <p class="visually-hidden">{description}</p>
+
+      <div class="flow-deck" aria-hidden="true">
+        <div class="flow-sheet flow-sheet--back"></div>
+        <div class="flow-sheet flow-sheet--mid"></div>
+        <div class="flow-card">
+          <p class="flow-card-title">{picture.cardTitle}</p>
+          <dl class="flow-rows">
+            {rows.map((r) => (
+              <div class="flow-row" data-flow-row={r.key}>
+                <dt>{r.label}</dt>
+                <dd data-tone={restValues.get(r.key)?.tone}>{restValues.get(r.key)?.value ?? '—'}</dd>
+              </div>
+            ))}
+          </dl>
+          <div class="flow-stamp-slot"><span class="flow-stamp" data-flow-stamp>{picture.stamp}</span></div>
+        </div>
+      </div>
+
+      <div class="flow-stage" aria-hidden="true">
+        <span class="flow-stage-slot" data-flow-slot></span>
+        <div class="flow-stage-copy" data-flow-copy>
+          <p class="flow-stage-name" data-flow-name>{intro.title}</p>
+          <p class="flow-stage-text" data-flow-text>{intro.text}</p>
+        </div>
+      </div>
+
+      <ol class="flow-nums" aria-label="Steps">
+        {steps.map((s, i) => (
+          <li class="flow-numi" data-flow-num>
+            <span class="flow-num-home">
+              <button class="flow-num" type="button" aria-label={`Step ${i + 1}: ${s.name}`} disabled>{i + 1}</button>
+            </span>
+            {i < steps.length - 1 && <span class="flow-arrow" aria-hidden="true"></span>}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+  <button class="flow-play" type="button" data-flow-play hidden>
+    <svg aria-hidden="true" viewBox="0 0 10 12" width="10" height="12"><path d="M0 0v12l10-6z" fill="currentColor" /></svg>
+    Play flow
+  </button>
+</div>

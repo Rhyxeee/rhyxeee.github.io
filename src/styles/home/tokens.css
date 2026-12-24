@@ -63,7 +63,22 @@
   --diagram-node-accent: #c58d62;
   --diagram-connector: #c6a17e;
   --diagram-caption: #b7c8d1;
-  --diagram-node-active: #4a3626; /* CRM picture: fill of the active step while playing */
+  --diagram-node-active: #4a3626; /* project card pictures: fill of the active step while playing */
+  /* Project card pictures: the sample record card is light in both themes, so its text is always dark */
+  --flow-card-bg: #f4f2ef;
+  --flow-card-border: #d6cfc5;
+  --flow-card-shadow: 0 12px 30px #0009, 0 2px 6px #0006;
+  --flow-card-shadow-lift: 0 22px 44px #000b, 0 4px 12px #0008;
+  --flow-sheet-bg: #e3dfd8;
+  --flow-sheet-border: #cbc3b8;
+  --flow-card-text: #233037;
+  --flow-card-muted: #4c5a61;
+  --flow-ok: #1f6b45;
+  --flow-warn: #b0350f;
+  --flow-bar: #a5562a; /* spotlight bar for a neutral change (copper, dark enough for the light card) */
+  --flow-band: #a5562a1a;
+  --flow-band-ok: #1f6b451a;
+  --flow-band-warn: #b0350f1a;
 
   /* Contact primary action */
   --contact-email-text: #10191d;
@@ -141,6 +156,12 @@ html[data-theme="light"] {
   --diagram-connector: #8f4622;
   --diagram-caption: #455861;
   --diagram-node-active: #f3dfd0;
+  --flow-card-bg: #ffffff;
+  --flow-card-border: #d8d2c8;
+  --flow-card-shadow: 0 6px 18px #34434d1f, 0 1px 3px #34434d14;
+  --flow-card-shadow-lift: 0 16px 34px #34434d38, 0 3px 8px #34434d1f;
+  --flow-sheet-bg: #f5f2ec;
+  --flow-sheet-border: #ddd6cb;
 
   --contact-email-text: #ffffff;
   --contact-email-sub: #ffffff;

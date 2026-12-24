@@ -1,9 +1,11 @@
 ---
 import { projects, projectTitle, sectionIds } from '../../data/homepage';
-import CrmFlowVisual from './CrmFlowVisual.astro';
+import FlowVisual from './FlowVisual.astro';
+import { flowPictures } from './flow-pictures';
 
-// Project 01 has its own approved picture; the other four keep the shared three-step diagram.
-const CRM_PROJECT_ID = 1;
+// Projects with an entry in flow-pictures.ts (01 and 02) get the animated picture; the others keep the shared
+// three-step diagram. Two-column rows give every animated picture the height of the one with the most card rows.
+const flowRowsMax = Math.max(0, ...projects.map((p) => flowPictures[p.id]?.rows.length ?? 0));
 ---
 
 <section class="work-section" id={sectionIds.projects} aria-labelledby="projects-heading" tabindex="-1">
@@ -12,12 +14,12 @@ const CRM_PROJECT_ID = 1;
       <h2 class="section-title" id="projects-heading">Featured <span>Projects</span></h2>
     </div>
 
-    <div class="work-projects">
+    <div class="work-projects" style={flowRowsMax ? `--flow-rows-max: ${flowRowsMax}` : undefined}>
       {projects.map((p) => {
         const title = projectTitle(p);
         return (
           <article class="work-item" aria-labelledby={`project-title-${p.id}`} data-project={p.id}>
-            {p.id === CRM_PROJECT_ID ? <CrmFlowVisual title={title} /> : (
+            {flowPictures[p.id] ? <FlowVisual picture={flowPictures[p.id]} title={title} /> : (
               <div class="work-visual" role="group" aria-label={`Illustrative workflow for ${title}`}>
                 <div class="diagram-grid" aria-hidden="true"></div>
                 <div class="work-flow">
