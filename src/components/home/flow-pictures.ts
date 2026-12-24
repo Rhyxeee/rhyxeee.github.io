@@ -1,5 +1,5 @@
 // Data for the animated project-card pictures (FlowVisual.astro), keyed by project id. Made-up sample records;
-// illustrative only, not the employer's actual sequence. Projects 03-05 can be added here later.
+// illustrative only, not the employer's actual sequence. Projects 01-03; Projects 04-05 can be added here later.
 export type FlowTone = 'ok' | 'warn';
 export interface FlowChange { row: string; value: string; tone?: FlowTone }
 export interface FlowStep {
@@ -89,4 +89,36 @@ const probate: FlowPicture = {
   ],
 };
 
-export const flowPictures: Readonly<Record<number, FlowPicture>> = { 1: crm, 2: probate };
+const foreclosure: FlowPicture = {
+  key: 'foreclosure',
+  intro: { title: 'How a foreclosure case is checked', text: 'Seven steps, one after another.' },
+  cardTitle: 'Sample foreclosure case (made up)',
+  rows: [
+    { key: 'case', label: 'Case' },
+    { key: 'filing', label: 'Property in filing' },
+    { key: 'results', label: 'Search results' },
+    { key: 'parcel', label: 'Parcel' },
+    { key: 'owner', label: 'Recorded owner' },
+  ],
+  stamp: 'PROPERTY CONFIRMED',
+  steps: [
+    {
+      name: 'Collect cases', sentence: 'Pulled from court sources.',
+      changes: [
+        { row: 'case', value: 'SAMPLE F-01' }, { row: 'filing', value: '—' },
+        { row: 'results', value: '—' }, { row: 'parcel', value: '—' }, { row: 'owner', value: '—' },
+      ],
+    },
+    { name: 'Read the filing', sentence: 'Find the property in the case.', changes: [{ row: 'filing', value: '12 Sample Street' }] },
+    { name: 'Search county records', sentence: 'One search, several results.', changes: [{ row: 'results', value: '3 matches?', tone: 'warn' }] },
+    {
+      name: 'Match the parcel', sentence: 'Which one belongs to this case?',
+      changes: [{ row: 'results', value: '1 match ✓', tone: 'ok' }, { row: 'parcel', value: 'PARCEL-0001 ✓', tone: 'ok' }],
+    },
+    { name: 'Check the owner', sentence: 'Who is the recorded owner?', changes: [{ row: 'owner', value: 'Unconfirmed', tone: 'warn' }] },
+    { name: 'Investigate', sentence: 'Look for supporting proof.', changes: [{ row: 'owner', value: 'J. Sample ✓', tone: 'ok' }] },
+    { name: 'Decide', sentence: 'Proven cases go to the CRM.', stamp: true },
+  ],
+};
+
+export const flowPictures: Readonly<Record<number, FlowPicture>> = { 1: crm, 2: probate, 3: foreclosure };
