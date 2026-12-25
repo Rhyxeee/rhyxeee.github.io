@@ -22,6 +22,11 @@ export const p01: CaseStudy = {
   subtitle:
     'Improving lead organization, follow-up processes, and data quality through structured CRM administration.',
   status: 'Operational — Continuous Improvement',
+  summary: {
+    problem: 'Lead handling needed clearer steps: repeat contacts, overlapping queues, inconsistent records and unresolved tasks.',
+    did: 'Worked with management and the calling team to set up clearer CRM workflows and filters, and investigated issues.',
+    stands: 'In daily use and still improving. Some lead-retention work still awaits full testing.',
+  },
   illustration: {
     label: 'Conceptual workflow illustration',
     nodes: [

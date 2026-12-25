@@ -15,6 +15,16 @@ const { study } = Astro.props;
       <h1 id="cs-title">{study.title.before}{study.title.before && <><br />{' '}</>}<span class="cs-accent">{study.title.accent}</span>{study.title.after}</h1>
       <p class="cs-lede">{study.subtitle}</p>
       <span class="cs-status"><span class="cs-dot" aria-hidden="true"></span>{study.status}</span>
+      {study.summary && (
+        <div class="cs-summary">
+          <p class="cs-summary-title">In short</p>
+          <dl class="cs-summary-rows">
+            <div class="cs-summary-row"><dt>The problem</dt><dd>{study.summary.problem}</dd></div>
+            <div class="cs-summary-row"><dt>What I did</dt><dd>{study.summary.did}</dd></div>
+            <div class="cs-summary-row"><dt>Where it stands</dt><dd>{study.summary.stands}</dd></div>
+          </dl>
+        </div>
+      )}
     </div>
     <WorkflowIllustration {...study.illustration} />
   </div>

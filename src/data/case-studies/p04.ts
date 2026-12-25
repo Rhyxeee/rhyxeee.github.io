@@ -27,6 +27,11 @@ export const p04: CaseStudy = {
   subtitle:
     'Refining a Google Sheets KPI tracker to simplify data entry, organize reporting summaries, and support routine performance monitoring.',
   status: 'Operational — Ongoing Use',
+  summary: {
+    problem: 'Daily KPI entries needed a simpler layout and clearer summaries.',
+    did: 'Worked with management to simplify the sheet, improve formulas and organize summaries.',
+    stands: 'In ongoing use. Friday checks confirm entries are submitted, not that they are accurate.',
+  },
   illustration: {
     label: 'Conceptual workflow illustration',
     nodes: ['Manual data entry', 'Formula-driven reporting', 'Weekly KPI monitoring'],

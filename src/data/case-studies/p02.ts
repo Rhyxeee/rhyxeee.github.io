@@ -23,6 +23,11 @@ export const p02: CaseStudy = {
   subtitle:
     'Simplifying probate-record collection and data preparation through automation and manual verification.',
   status: 'Operational — Continuous Improvement',
+  summary: {
+    problem: 'Collecting probate records by hand was slow, and county systems and documents differ.',
+    did: 'Started and directed an AI-assisted Python app for supported counties, and check its results against public records.',
+    stands: 'In regular use. Address extraction improvements are still being tested.',
+  },
   illustration: {
     label: 'Conceptual workflow illustration',
     nodes: ['Public-record collection', 'Data preparation', 'Manual quality review', 'CRM preparation'],

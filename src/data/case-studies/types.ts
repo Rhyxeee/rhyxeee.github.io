@@ -91,6 +91,8 @@ export interface CaseStudy {
   titleText: string;
   subtitle: string;
   status: string;
+  /** Optional "In short" summary box shown in the hero, directly after the status line. Approved wording only. */
+  summary?: { problem: string; did: string; stands: string };
   illustration: {
     label: string;
     nodes: string[];

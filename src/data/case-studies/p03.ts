@@ -27,6 +27,11 @@ export const p03: CaseStudy = {
   subtitle:
     'Simplifying foreclosure-record collection through automation, property cross-checking, and manual verification.',
   status: 'Operational — Continuous Improvement',
+  summary: {
+    problem: 'Each court case has to be matched to the right property, and details can be incomplete or uncertain.',
+    did: 'Started and directed an AI-assisted app to collect cases and support property checks, and verify results against county auditor records.',
+    stands: 'In regular use, with some matching improvements still to be validated. It supports research and does not prove legal ownership.',
+  },
   illustration: {
     label: 'Conceptual workflow illustration',
     nodes: [

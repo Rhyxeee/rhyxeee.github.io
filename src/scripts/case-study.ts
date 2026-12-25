@@ -110,7 +110,8 @@ function beginMotion() {
   root.dataset.motion = motionOK() ? 'subtle' : 'reduced';
   if (!motionOK()) return;
   // Hero text: 500ms with 65ms stagger; illustration: 540ms after 100ms.
-  document.querySelectorAll('[data-cs-hero-copy] > *').forEach((el, i) => {
+  // The "In short" summary box is static (no entrance), so it is excluded here.
+  document.querySelectorAll('[data-cs-hero-copy] > :not(.cs-summary)').forEach((el, i) => {
     entrance(el, { duration: 500, delay: i * 65, dy: 8, opacity: 0.9 });
   });
   entrance(document.querySelector('[data-cs-illustration]'), { duration: 540, delay: 100, dy: 8, opacity: 0.91 });

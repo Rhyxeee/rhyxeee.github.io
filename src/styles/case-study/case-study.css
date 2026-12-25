@@ -81,6 +81,38 @@
 }
 .cs-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--copper); }
 
+/* "In short" summary: a light record card in both themes (same --flow-card-* tokens as the homepage card pictures). Static. */
+.cs-summary {
+  max-width: 560px;
+  margin-top: 24px;
+  padding: 14px 18px 6px;
+  border: 1px solid var(--flow-card-border);
+  border-top: 3px solid var(--copper);
+  border-radius: 8px;
+  background: var(--flow-card-bg);
+  box-shadow: var(--flow-card-shadow);
+  color: var(--flow-card-text);
+  container: cs-summary / inline-size;
+}
+.cs-page .cs-intro-copy .cs-summary-title {
+  margin: 0 0 4px;
+  color: var(--flow-card-muted);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 18px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.cs-summary-rows { margin: 0; }
+.cs-summary-row { padding: 10px 0; }
+.cs-summary-row + .cs-summary-row { border-top: 1px solid var(--flow-card-border); }
+.cs-summary-row dt { margin: 0 0 2px; color: var(--flow-card-muted); font-size: 13px; font-weight: 700; line-height: 18px; }
+.cs-summary-row dd { margin: 0; font-size: 16px; line-height: 1.5; overflow-wrap: anywhere; }
+@container cs-summary (width >= 400px) {
+  .cs-summary-row { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 16px; align-items: baseline; }
+  .cs-summary-row dt { margin: 0; }
+}
+
 /* Conceptual illustration */
 .cs-schema {
   margin: 0;

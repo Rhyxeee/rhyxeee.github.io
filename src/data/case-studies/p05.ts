@@ -16,6 +16,11 @@ export const p05: CaseStudy = {
   titleText: 'Personal Daily Workflow Tracker',
   subtitle: 'Organizing recurring work responsibilities through a reusable Google Sheets checklist.',
   status: 'Operational — Personal Use',
+  summary: {
+    problem: 'Daily tasks, procedures and links needed one organized place.',
+    did: 'Built a Google Sheets checklist with grouped tasks, checkboxes and notes, and defined an AI-assisted reset function.',
+    stands: 'In my daily use.',
+  },
   illustration: {
     label: 'Conceptual workflow illustration',
     nodes: ['Task organization', 'Completion tracking', 'Checklist reset'],
