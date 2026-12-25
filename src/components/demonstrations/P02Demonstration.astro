@@ -1,305 +1,150 @@
 ---
-// Native Astro adaptation of the accepted standalone demonstration (src/demonstrations/p02/probate-collection-demonstrations.html,
-// kept byte-identical). Generated from it (scripts/make_p02_demo_component.py in the evidence folder); content, structure, ids, aria,
-// data- attributes and disclosures are unchanged. The only wording changes are the approved ones: masthead eyebrow and
-// introduction (P02-D1), the role-key colour word "teal" -> "blue" (owner-approved correction; the bar renders in the shared
-// support-blue token), and the page title / meta description in the route. Development comments are not carried over.
-// Styling: styles/case-study/demonstration-p02.css (pd- prefix, shared tokens).
+// Project 02 (Probate) demonstration: two made-up examples of how probate records are checked. Same design as the
+// Project 01 (CRM) demonstration. Styling: styles/case-study/demonstration-p02.css (pd- prefix, shared tokens).
+// Behaviour: scripts/p02-demonstration.ts. The accepted standalone (src/demonstrations/p02/probate-collection-demonstrations.html)
+// is kept unchanged as a record; this page no longer mirrors it.
+//
+// Two tabs show one example at a time (#clean in the URL opens the second). Progressive enhancement: without
+// JavaScript everything is shown (both examples, all seven steps, all three records with their results) and the tabs
+// and pickers are hidden. The site's head script adds html.js, so the CSS shows the interactive state from the first paint.
+// Nothing moves by itself: every change follows a click or key press.
+
+interface Step { who: string; whoKind: 'app' | 'me' | 'both'; title: string; does: string; why: string; ifNot: string }
+const steps: Step[] = [
+  { who: 'App, and me for one source', whoKind: 'both', title: 'Collect records', does: 'The app I directed pulls records from court sources. One source I collect by hand.', why: 'Every check starts from these records.', ifNot: 'A court website can change and interrupt the app.' },
+  { who: 'App', whoKind: 'app', title: 'Clean the data', does: 'The records are organized and made readable.', why: 'Neat records are easier to check.', ifNot: 'Neat does not mean correct.' },
+  { who: 'Me', whoKind: 'me', title: 'Check the property', does: 'I check that the property is part of the estate.', why: 'The record is only useful if the property belongs to it.', ifNot: "If it's unclear, I look further." },
+  { who: 'Me', whoKind: 'me', title: 'Check the person', does: 'I check the details of the person in charge.', why: 'The team needs the right person.', ifNot: 'If something is missing, I research it.' },
+  { who: 'Me', whoKind: 'me', title: 'Research deeper', does: "I search for what's missing or unconfirmed.", why: "A blank shouldn't be guessed.", ifNot: 'With no clue at all, the record is dropped.' },
+  { who: 'Me', whoKind: 'me', title: 'Wait, check again', does: 'If a court date is coming, I wait or flag the record.', why: 'That event may answer the question.', ifNot: 'It stays out of the CRM until confirmed.' },
+  { who: 'Me', whoKind: 'me', title: 'Decide', does: 'Confirmed records go to the CRM, uploaded by hand.', why: 'Only checked records reach the team.', ifNot: 'Unconfirmed records are held or dropped.' },
+];
+
+interface Field { name: string; original: string; cleaned: string; flag?: boolean }
+interface SampleRecord { name: string; fields: Field[]; status: 'Ready' | 'Held'; result: string }
+const records: SampleRecord[] = [
+  {
+    name: 'Record 1',
+    fields: [
+      { name: 'Contact', original: 'sample contact alpha', cleaned: 'SAMPLE CONTACT ALPHA' },
+      { name: 'City', original: 'example city', cleaned: 'EXAMPLE CITY' },
+      { name: 'State', original: 'ohio', cleaned: 'OH' },
+      { name: 'Postal code', original: '00001', cleaned: '00001' },
+    ],
+    status: 'Ready',
+    result: 'The values are confirmed, so it can be prepared for the CRM.',
+  },
+  {
+    name: 'Record 2',
+    fields: [
+      { name: 'Contact', original: 'sample contact beta', cleaned: 'SAMPLE CONTACT BETA' },
+      { name: 'City', original: 'example town', cleaned: 'EXAMPLE TOWN' },
+      { name: 'State', original: 'ohio', cleaned: 'OH' },
+      { name: 'Postal code', original: '', cleaned: '', flag: true },
+    ],
+    status: 'Held',
+    result: 'The postal code is missing. It stays empty instead of being guessed.',
+  },
+  {
+    name: 'Record 3',
+    fields: [
+      { name: 'Contact', original: 'sample contact gamma', cleaned: 'SAMPLE CONTACT GAMMA' },
+      { name: 'City', original: 'example village', cleaned: 'EXAMPLE VILLAGE' },
+      { name: 'State', original: 'ohio', cleaned: 'OH' },
+      { name: 'Postal code', original: '00003', cleaned: '00003' },
+    ],
+    status: 'Held',
+    result: "It looks complete, but I can't confirm it belongs to this source record.",
+  },
+];
 ---
 
-<div class="pd-page">
-<header class="pd-masthead">
-  <p class="pd-eyebrow">Project 02 · Synthetic Demonstration</p>
-  <h1>Collection workflow and Original-to-Cleaned comparison</h1>
-  <p class="pd-lede">Two independent, static demonstrations. Both use fictional sources and sample data, and illustrate roles and concepts only. They are not screenshots of working software.</p>
-</header>
-
-<section class="pd-demo" id="collection-workflow" aria-labelledby="wf-title">
-  <header>
-    <span class="pd-badge">Synthetic example — for demonstration only</span>
-    <h2 id="wf-title">Probate collection workflow: who does what</h2>
-    <p class="pd-intro">A conceptual diagram, not an exact application architecture and not a recreated court interface. Sources A–C have automated collection support; source D is collected manually. Collection, normalization, source verification and CRM upload are separate steps with separate roles.</p>
+<div class="pd-page" data-pd-root>
+  <header class="pd-masthead">
+    <p class="pd-badge">Synthetic example — for demonstration only</p>
+    <h1>Two examples of how I check probate records</h1>
   </header>
 
-  <div class="pd-panel" aria-labelledby="wf-key-title">
-    <h3 id="wf-key-title">Role key</h3>
-    <div class="pd-wf-legend">
-      <div><span class="pd-tag pd-tag--application">Application · automated support</span><p>Solid border, blue top bar. The application searches, retrieves, produces outputs and supports consolidation.</p></div>
-      <div><span class="pd-tag pd-tag--operator">Operator · manual action</span><p>Dashed border. A person collects, compares, investigates and uploads.</p></div>
-      <div><span class="pd-tag pd-tag--conceptual">Conceptual · illustrative only</span><p>Dotted border, shaded. Shown as an idea; not assumed to be an application step.</p></div>
-    </div>
+  <div class="pd-tabs" role="tablist" aria-label="Examples" data-pd-tablist>
+    <button class="pd-tab" type="button" role="tab" id="pd-tab-journey" aria-controls="journey" aria-selected="true">A record's journey</button>
+    <button class="pd-tab" type="button" role="tab" id="pd-tab-clean" aria-controls="clean" aria-selected="false" tabindex="-1">Clean is not verified</button>
   </div>
 
-  <div role="group" aria-labelledby="wf-diagram-title">
-    <h3 id="wf-diagram-title" class="visually-hidden">Workflow diagram, steps 1 to 6 (equivalent text follows the diagram)</h3>
-    <ol class="pd-wf-stages">
+  <section class="pd-demo" id="journey" aria-labelledby="journey-h" data-pd-panel data-pd-active data-pd-steps="one">
+    <h2 class="pd-demo-title" id="journey-h">A record's journey</h2>
 
-      <li class="pd-wf-stage" data-stage="1">
-        <div class="pd-wf-stage__head"><span class="pd-wf-num" aria-hidden="true">1</span><h3><span class="visually-hidden">Step 1: </span>Search and retrieve relevant information</h3></div>
-        <div class="pd-wf-lanes pd-wf-lanes--2">
-          <div class="pd-wf-card" data-node="collect-auto" data-actor="application">
-            <span class="pd-tag pd-tag--application">Application · automated collection support</span>
-            <h4>Fictional sources A, B and C</h4>
-            <p>The application searches each source and retrieves relevant information. Changes in a source system can interrupt collection, so automation is not a guarantee of completeness or accuracy.</p>
-          </div>
-          <div class="pd-wf-card" data-node="collect-manual" data-actor="operator">
-            <span class="pd-tag pd-tag--operator">Operator · manual collection</span>
-            <h4>Fictional source D</h4>
-            <p>The operator collects this source by hand. It does not run through the application.</p>
-          </div>
-        </div>
-      </li>
+    <div class="pd-stepper-top">
+      <ol class="pd-stepnums" aria-label="Steps">
+        {steps.map((s, i) => (
+          <li>
+            <button class="pd-stepnum" type="button" data-pd-goto={i + 1} aria-controls={`pd-step-${i + 1}`} aria-label={`Step ${i + 1}: ${s.title}`} aria-current={i === 0 ? 'step' : undefined}>{i + 1}</button>
+          </li>
+        ))}
+      </ol>
+    </div>
 
-      <li class="pd-wf-stage" data-stage="2">
-        <div class="pd-wf-stage__head"><span class="pd-wf-num" aria-hidden="true">2</span><h3><span class="visually-hidden">Step 2: </span>Outputs</h3></div>
-        <div class="pd-wf-lanes pd-wf-lanes--2">
-          <div class="pd-wf-card" data-node="outputs-auto" data-actor="application">
-            <span class="pd-tag pd-tag--application">Application · sources A–C only</span>
-            <h4>Two separate outputs</h4>
-            <div class="pd-wf-subcards">
-              <div class="pd-wf-subcard" data-node="output-original">
-                <span class="pd-tag pd-tag--application">Original output</span>
-                <p>The application’s record of what was retrieved. It is not necessarily untouched raw court text, and it is <strong>not</strong> authoritative source evidence.</p>
-              </div>
-              <div class="pd-wf-subcard" data-node="output-cleaned">
-                <span class="pd-tag pd-tag--application">Cleaned output · data normalization</span>
-                <p>Formatting standardized for use. A standardized value is <strong>not</strong> a verified value.</p>
-              </div>
-            </div>
-          </div>
-          <div class="pd-wf-card" data-node="outputs-manual" data-actor="conceptual">
-            <span class="pd-tag pd-tag--conceptual">Conceptual · source D</span>
-            <h4>Manually collected information</h4>
-            <p>No automatic Original or Cleaned files are assumed for source D.</p>
-          </div>
-        </div>
-      </li>
-
-      <li class="pd-wf-stage" data-stage="3">
-        <div class="pd-wf-stage__head"><span class="pd-wf-num" aria-hidden="true">3</span><h3><span class="visually-hidden">Step 3: </span>Consolidate and prepare for downstream work</h3></div>
-        <div class="pd-wf-lanes pd-wf-lanes--2">
-          <div class="pd-wf-card" data-node="prepare-auto" data-actor="application">
-            <span class="pd-tag pd-tag--application">Application · consolidation support</span>
-            <h4>Sources A–C</h4>
-            <p>Outputs from the automated sources can be consolidated and prepared for downstream work.</p>
-          </div>
-          <div class="pd-wf-card" data-node="prepare-manual" data-actor="conceptual">
-            <span class="pd-tag pd-tag--conceptual">Conceptual · source D</span>
-            <h4>Downstream preparation of source D</h4>
-            <p>Shown as a concept only. It is not assumed to be part of a specific application consolidation command.</p>
-          </div>
-        </div>
-      </li>
-
-      <li class="pd-wf-stage" data-stage="4">
-        <div class="pd-wf-stage__head"><span class="pd-wf-num" aria-hidden="true">4</span><h3><span class="visually-hidden">Step 4: </span>Compare against the authoritative sources</h3></div>
-        <div class="pd-wf-lanes">
-          <div class="pd-wf-card" data-node="compare" data-actor="operator">
-            <span class="pd-tag pd-tag--operator">Operator · manual source verification</span>
-            <h4>Operator source comparison</h4>
-            <p>The operator compares the outputs, and the manually collected source D information, with the authoritative source evidence. The Original output is not that evidence.</p>
-          </div>
-        </div>
-      </li>
-
-      <li class="pd-wf-stage" data-stage="5">
-        <div class="pd-wf-stage__head"><span class="pd-wf-num" aria-hidden="true">5</span><h3><span class="visually-hidden">Step 5: </span>Review decision</h3></div>
-        <div class="pd-wf-question" data-node="decision" data-actor="operator">
-          <span class="pd-tag pd-tag--operator">Operator · decision</span>
-          <p>Is any discrepancy unresolved, or is any required information missing?</p>
-        </div>
-        <div class="pd-wf-lanes pd-wf-lanes--branch">
-          <div class="pd-wf-card" data-node="exception" data-actor="operator">
-            <span class="pd-tag pd-tag--operator">Operator · exception investigation</span>
-            <h4>Yes: hold and investigate</h4>
-            <p>Correct a value only with supported source evidence, then <strong>review again</strong>. Unresolved or excluded items stay out of the ready set.</p>
-            <p class="pd-wf-return"><span aria-hidden="true">↑ </span>Returns to step 4: source comparison</p>
-          </div>
-          <div class="pd-wf-card" data-node="ready" data-actor="operator">
-            <span class="pd-tag pd-tag--operator">Operator · reviewed</span>
-            <h4>No: item joins the ready set</h4>
-            <p>Only items with no open discrepancy and no missing required information are released from review.</p>
-            <p class="pd-wf-continue"><span aria-hidden="true">↓ </span>Continues to step 6: manual CRM upload</p>
-          </div>
-        </div>
-      </li>
-
-      <li class="pd-wf-stage" data-stage="6">
-        <div class="pd-wf-stage__head"><span class="pd-wf-num" aria-hidden="true">6</span><h3><span class="visually-hidden">Step 6: </span>Manual CRM upload</h3></div>
-        <div class="pd-wf-lanes">
-          <div class="pd-wf-card" data-node="upload" data-actor="operator">
-            <span class="pd-tag pd-tag--operator">Operator · manual CRM upload</span>
-            <h4>Prepare and upload by hand, after review</h4>
-            <p>The operator prepares and uploads only the ready set. Upload is a separate manual action, not an automatic result of collection or normalization. Held items are not uploaded.</p>
-          </div>
-        </div>
-      </li>
-
+    <ol class="pd-steps">
+      {steps.map((s, i) => (
+        <li class={`pd-step pd-step--${s.whoKind}`} id={`pd-step-${i + 1}`} data-pd-step={i + 1} data-pd-current={i === 0 ? '' : undefined}>
+          <p class="pd-step-meta"><span class="pd-step-count">Step {i + 1} of {steps.length}</span><span class="pd-who">{s.who}</span></p>
+          <h3>{s.title}</h3>
+          <p class="pd-step-does">{s.does}</p>
+          <dl class="pd-step-notes">
+            <div class="pd-note-why"><dt>Why it matters</dt><dd>{s.why}</dd></div>
+            <div class="pd-note-if"><dt>If it doesn't go smoothly</dt><dd>{s.ifNot}</dd></div>
+          </dl>
+        </li>
+      ))}
     </ol>
-  </div>
 
-  <div class="pd-panel pd-wf-equiv" aria-labelledby="wf-equiv-title">
-    <h3 id="wf-equiv-title">Equivalent text</h3>
-    <ol>
-      <li><strong>Collect.</strong> Application: automated collection support searches and retrieves information for fictional sources A, B and C. Operator: collects fictional source D manually, outside the application.</li>
-      <li><strong>Outputs.</strong> Application: separate Original and Cleaned outputs for A–C. Original is not necessarily untouched raw court text and is not source evidence; Cleaned is normalized formatting, not verification. Conceptual: no automatic output files are assumed for D.</li>
-      <li><strong>Consolidate.</strong> Application: supports consolidating A–C for downstream work. Conceptual: downstream preparation of D, not assumed to be part of a specific consolidation command.</li>
-      <li><strong>Compare.</strong> Operator: compares outputs and source D information with authoritative source evidence (manual verification).</li>
-      <li><strong>Decide.</strong> Operator: if a discrepancy is unresolved or required information is missing, investigate, correct only with supported evidence and review again from step 4; the item stays out of the ready set. Otherwise the item joins the ready set.</li>
-      <li><strong>Upload.</strong> Operator: manually prepares and uploads the ready set to the CRM, only after review.</li>
-    </ol>
-  </div>
-
-  <p class="pd-wf-note">Synthetic, generic labels only. This diagram shows no business qualification rules, schedules, measured results or county-specific policy, and does not describe current technical status.</p>
-</section>
-
-<section class="pd-demo" id="original-cleaned-comparison" aria-labelledby="cmp-title">
-  <header>
-    <span class="pd-badge">Synthetic example — for demonstration only</span>
-    <h2 id="cmp-title">Original-to-Cleaned comparison with manual verification</h2>
-    <p class="pd-intro">Three invented sample records, a small invented set of fields, and invented review evidence. The sample rules and fields are fictional and are not actual application rules or export formats. No real property or personal data, CRM record or upload is shown.</p>
-    <p class="pd-cmp-count" data-role="counts"><strong data-count="records">3</strong> sample records retained for comparison · <strong data-count="ready">1</strong> ready for manual CRM preparation after illustrative review · <strong data-count="held">2</strong> unresolved and not released</p>
-  </header>
-
-  <div class="pd-grid pd-cmp-rules">
-    <div class="pd-panel" aria-labelledby="cmp-rules-title">
-      <h3 id="cmp-rules-title">Illustrative sample rules (normalization only)</h3>
-      <ul>
-        <li>Uppercase the contact label and the locality.</li>
-        <li>Map the explicit input <span class="pd-mono">ohio</span> to <span class="pd-mono">OH</span>.</li>
-        <li>Keep postal code text exactly as provided. It is a string, so leading zeros stay.</li>
-        <li>Keep a blank as a blank. Nothing is filled in.</li>
-        <li>Do not infer a contact role or guess a fix for a conflicting association.</li>
-      </ul>
+    <div class="pd-stepper-nav">
+      <button class="pd-btn" type="button" data-pd-back aria-controls="journey" aria-disabled="true">Back</button>
+      <button class="pd-btn pd-btn--primary" type="button" data-pd-next aria-controls="journey">Next</button>
+      <button class="pd-btn pd-btn--quiet" type="button" data-pd-all aria-controls="journey">Read all steps</button>
     </div>
-    <div class="pd-panel" aria-labelledby="cmp-ready-title">
-      <h3 id="cmp-ready-title">Illustrative ready state (manual review)</h3>
-      <p>In this example, all four sample fields (contact label, locality, region, postal code) and a confirmed source association are required before a record is ready for manual CRM preparation. This is a demonstration condition, not an operational business requirement.</p>
-      <p class="pd-sub pd-cmp-fictional-postal">The postal codes <span class="pd-mono">00001</span> and <span class="pd-mono">00003</span> are fictional display strings, not validated postal addresses.</p>
+    <p class="visually-hidden" aria-live="polite" data-pd-step-status></p>
+  </section>
+
+  <section class="pd-demo" id="clean" aria-labelledby="clean-h" data-pd-panel>
+    <h2 class="pd-demo-title" id="clean-h">Clean is not verified</h2>
+    <p class="pd-intro">A record can look neat and still be wrong. Pick one.</p>
+
+    <div class="pd-pick" role="group" aria-label="Pick a record">
+      {records.map((r, i) => (
+        <button class="pd-pick-btn" type="button" data-pd-record-btn={i + 1} aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={`pd-record-${i + 1}`}>{r.name}</button>
+      ))}
     </div>
-  </div>
 
-  <p class="pd-cmp-legend"><span class="pd-cmp-dash" aria-hidden="true">—</span><span><strong>Dash = empty cell.</strong> A dash is shown here for presentation only. In the Cleaned data the cell is actually empty; no placeholder text is written into it. Review status is shown separately.</span></p>
-
-  <div class="pd-cmp-records" role="group" aria-label="Three sample records, field by field">
-
-        <article class="pd-cmp-record" data-record-id="DEMO-P01" data-source="A" data-status="ready" aria-labelledby="rec-p01">
-      <header>
-        <h4 id="rec-p01"><span class="pd-mono">DEMO-P01</span> <span class="pd-sub">· Fictional source A</span></h4>
-        <p class="pd-cmp-status pd-cmp-status--ready" data-role="outcome"><span aria-hidden="true">✓</span><span>Ready for manual CRM preparation after review</span></p>
-      </header>
-      <table>
-        <caption class="visually-hidden">DEMO-P01: Original and Cleaned values by field</caption>
-        <thead><tr><th scope="col">Field</th><th scope="col">Original</th><th scope="col">Cleaned</th></tr></thead>
-        <tbody>
-          <tr data-field="contact"><th scope="row">Contact label</th>
-            <td data-col="original"><span class="pd-val">sample contact alpha</span></td>
-            <td data-col="cleaned"><span class="pd-val">SAMPLE CONTACT ALPHA</span><span class="pd-note">Uppercased</span></td></tr>
-          <tr data-field="locality"><th scope="row">Locality</th>
-            <td data-col="original"><span class="pd-val">example city</span></td>
-            <td data-col="cleaned"><span class="pd-val">EXAMPLE CITY</span><span class="pd-note">Uppercased</span></td></tr>
-          <tr data-field="region"><th scope="row">Region</th>
-            <td data-col="original"><span class="pd-val">ohio</span></td>
-            <td data-col="cleaned"><span class="pd-val">OH</span><span class="pd-note">Explicit input mapped</span></td></tr>
-          <tr data-field="postal"><th scope="row">Postal code</th>
-            <td data-col="original"><span class="pd-val">00001</span></td>
-            <td data-col="cleaned"><span class="pd-val">00001</span><span class="pd-note">Kept as text; leading zeros preserved</span></td></tr>
-        </tbody>
-      </table>
-      <dl class="pd-cmp-review">
-        <div><dt>Manual verification result</dt><dd data-role="verification">Confirmed (illustrative)</dd></div>
-        <div><dt>Reason · fictional review evidence</dt><dd data-role="evidence">All listed sample values confirmed</dd></div>
-      </dl>
-    </article>
-
-        <article class="pd-cmp-record" data-record-id="DEMO-P02" data-source="B" data-status="hold" aria-labelledby="rec-p02">
-      <header>
-        <h4 id="rec-p02"><span class="pd-mono">DEMO-P02</span> <span class="pd-sub">· Fictional source B</span></h4>
-        <p class="pd-cmp-status pd-cmp-status--hold" data-role="outcome"><span aria-hidden="true">!</span><span>Review — missing sample postal code</span></p>
-      </header>
-      <table>
-        <caption class="visually-hidden">DEMO-P02: Original and Cleaned values by field</caption>
-        <thead><tr><th scope="col">Field</th><th scope="col">Original</th><th scope="col">Cleaned</th></tr></thead>
-        <tbody>
-          <tr data-field="contact"><th scope="row">Contact label</th>
-            <td data-col="original"><span class="pd-val">sample contact beta</span></td>
-            <td data-col="cleaned"><span class="pd-val">SAMPLE CONTACT BETA</span><span class="pd-note">Uppercased</span></td></tr>
-          <tr data-field="locality"><th scope="row">Locality</th>
-            <td data-col="original"><span class="pd-val">example town</span></td>
-            <td data-col="cleaned"><span class="pd-val">EXAMPLE TOWN</span><span class="pd-note">Uppercased</span></td></tr>
-          <tr data-field="region"><th scope="row">Region</th>
-            <td data-col="original"><span class="pd-val">ohio</span></td>
-            <td data-col="cleaned"><span class="pd-val">OH</span><span class="pd-note">Explicit input mapped</span></td></tr>
-          <tr data-field="postal"><th scope="row">Postal code</th>
-            <td data-col="original" data-empty="true"><span class="pd-val pd-is-empty"><span class="pd-cmp-dash" aria-hidden="true">—</span><span class="visually-hidden">empty</span></span></td>
-            <td data-col="cleaned" data-empty="true"><span class="pd-val pd-is-empty"><span class="pd-cmp-dash" aria-hidden="true">—</span><span class="visually-hidden">empty</span></span><span class="pd-note">Blank preserved; not guessed or filled</span></td></tr>
-        </tbody>
-      </table>
-      <dl class="pd-cmp-review">
-        <div><dt>Manual verification result</dt><dd data-role="verification">Unresolved — not released</dd></div>
-        <div><dt>Reason · fictional review evidence</dt><dd data-role="evidence">Postal code not available; unresolved</dd></div>
-      </dl>
-    </article>
-
-        <article class="pd-cmp-record" data-record-id="DEMO-P03" data-source="C" data-status="hold" aria-labelledby="rec-p03">
-      <header>
-        <h4 id="rec-p03"><span class="pd-mono">DEMO-P03</span> <span class="pd-sub">· Fictional source C</span></h4>
-        <p class="pd-cmp-status pd-cmp-status--hold" data-role="outcome"><span aria-hidden="true">!</span><span>Review — source association uncertain</span></p>
-      </header>
-      <table>
-        <caption class="visually-hidden">DEMO-P03: Original and Cleaned values by field</caption>
-        <thead><tr><th scope="col">Field</th><th scope="col">Original</th><th scope="col">Cleaned</th></tr></thead>
-        <tbody>
-          <tr data-field="contact"><th scope="row">Contact label</th>
-            <td data-col="original"><span class="pd-val">sample contact gamma</span></td>
-            <td data-col="cleaned"><span class="pd-val">SAMPLE CONTACT GAMMA</span><span class="pd-note">Uppercased</span></td></tr>
-          <tr data-field="locality"><th scope="row">Locality</th>
-            <td data-col="original"><span class="pd-val">example village</span></td>
-            <td data-col="cleaned"><span class="pd-val">EXAMPLE VILLAGE</span><span class="pd-note">Uppercased</span></td></tr>
-          <tr data-field="region"><th scope="row">Region</th>
-            <td data-col="original"><span class="pd-val">ohio</span></td>
-            <td data-col="cleaned"><span class="pd-val">OH</span><span class="pd-note">Explicit input mapped</span></td></tr>
-          <tr data-field="postal"><th scope="row">Postal code</th>
-            <td data-col="original"><span class="pd-val">00003</span></td>
-            <td data-col="cleaned"><span class="pd-val">00003</span><span class="pd-note">Kept as text; leading zeros preserved</span></td></tr>
-        </tbody>
-      </table>
-      <dl class="pd-cmp-review">
-        <div><dt>Manual verification result</dt><dd data-role="verification">Unresolved — not released</dd></div>
-        <div><dt>Reason · fictional review evidence</dt><dd data-role="evidence">Source identity/locality association uncertain; unresolved</dd></div>
-      </dl>
-    </article>
-
-  </div>
-
-  <div class="pd-panel pd-cmp-summary" aria-labelledby="cmp-summary-title">
-    <h3 id="cmp-summary-title">Outcome summary</h3>
-    <div class="pd-cmp-summary-wrap">
-      <table data-role="summary">
-        <caption class="visually-hidden">Review outcome and ready-set status for each fictional sample record</caption>
-        <thead><tr><th scope="col">Record</th><th scope="col">Review outcome</th><th scope="col">Ready set</th></tr></thead>
-        <tbody>
-          <tr data-record-id="DEMO-P01"><th scope="row"><span class="pd-mono">DEMO-P01</span><span class="pd-note">Source A</span></th><td>Ready for manual CRM preparation after review</td><td>Yes</td></tr>
-          <tr data-record-id="DEMO-P02"><th scope="row"><span class="pd-mono">DEMO-P02</span><span class="pd-note">Source B</span></th><td>Review — missing sample postal code</td><td>No (held)</td></tr>
-          <tr data-record-id="DEMO-P03"><th scope="row"><span class="pd-mono">DEMO-P03</span><span class="pd-note">Source C</span></th><td>Review — source association uncertain</td><td>No (held)</td></tr>
-        </tbody>
-      </table>
+    <div class="pd-records">
+      {records.map((r, i) => (
+        <div class="pd-record" id={`pd-record-${i + 1}`} data-pd-record={i + 1} data-pd-current={i === 0 ? '' : undefined}>
+          <table class="pd-table">
+            <caption>{r.name}</caption>
+            <thead>
+              <tr><th scope="col">Field</th><th scope="col">Original</th><th scope="col">Cleaned</th></tr>
+            </thead>
+            <tbody>
+              {r.fields.map((f) => (
+                <tr class={f.flag ? 'pd-row-flag' : undefined}>
+                  <th scope="row">{f.name}</th>
+                  <td>{f.original || <span class="pd-empty">(empty)</span>}</td>
+                  <td class="pd-cleaned">{f.cleaned || <span class="pd-empty">(empty)</span>}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p class={`pd-result pd-result--${r.status.toLowerCase()}`}><strong>{r.status}.</strong> {r.result}</p>
+        </div>
+      ))}
     </div>
-  </div>
+    <p class="visually-hidden" aria-live="polite" data-pd-record-status></p>
+  </section>
 
-  <div class="pd-grid pd-cmp-explain">
-    <div class="pd-panel">
-      <h3>Normalization is not verification</h3>
-      <p>Cleaning changes formatting, such as capitals and a region abbreviation. It does not show that a value is true. DEMO-P03 is fully formatted yet still unresolved, because its source association is uncertain.</p>
-    </div>
-    <div class="pd-panel">
-      <h3>Missing data stays missing</h3>
-      <p>DEMO-P02 has no postal code, so the Cleaned cell stays empty. The record is held for review instead of being filled in or guessed.</p>
-    </div>
-    <div class="pd-panel">
-      <h3>Corrections need source support</h3>
-      <p>A value would change only when the authoritative source supports it, followed by another review. In this example neither held record is corrected, and neither is released.</p>
-    </div>
-  </div>
-</section>
+  <footer class="pd-pagefoot">
+    <p>Made-up data. Not real records and not real results.</p>
+  </footer>
 </div>
+
+<script>
+  import '../../scripts/p02-demonstration';
+</script>

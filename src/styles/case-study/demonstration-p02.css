@@ -1,235 +1,229 @@
-/* Native styling for the Project 02 demonstration page (pd- prefix; deliberately separate from the Project 01 dm- sheet).
-   Adapted from the accepted standalone's stylesheet: same components, same responsive structure, same process semantics
-   (ready-only continuation, held return to step 4, no connector after step 5). Colour, typography, focus and shadows now come
-   from the shared homepage tokens, so the page follows the site theme (light/dark toggle) instead of the standalone's OS-only
-   dark mode. The --pd-* aliases below only rename shared tokens; no new palette is introduced.
-   Role mapping (meaning is always also carried by border style and visible text, never by colour alone):
-     application -> --support-blue, solid border + 5px top bar
-     operator    -> --copper,       dashed border
-     conceptual  -> --text-muted,   dotted border, shaded surface */
+/* Project 02 (Probate) demonstration page (pd- prefix; imported by that route only). Same design as the Project 01 (CRM)
+   demonstration (demonstration.css, dm- prefix), kept as a separate sheet so the CRM page's built output stays unchanged.
+   Colour, type, focus and shadows come from the shared homepage tokens, so the page follows the site theme (light/dark).
+   Behaviour: scripts/p02-demonstration.ts.
+
+   States (see P02Demonstration.astro):
+   - no JavaScript: everything shown (all seven steps, all three records), no controls;
+   - html.js: two tabs (one example at a time), the step controls and the record picker; one step / one record at a time.
+   Nothing animates by itself; the only transitions are short colour changes on hover, and none with reduced motion. */
 
 .pd-shell { padding-block: 24px 80px; font-family: var(--font-body); font-size: 16px; line-height: 1.55; color: var(--text); }
 .pd-shell :is(a, button, [tabindex="0"]):focus-visible { outline: 2px solid var(--copper); outline-offset: 4px; }
 
+/* One centred column (56rem) for the return links and the demonstration, so wide screens have no empty side. */
+.pd-shell > * { max-width: 56rem; margin-inline: auto; }
+
 .pd-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
 .pd-nav--end { margin-top: clamp(40px, 6vw, 64px); padding-top: 28px; border-top: 1px solid var(--line-section); }
 
-.pd-page {
-  --pd-surface: var(--surface-card);
-  --pd-surface-2: var(--surface-tile);
-  --pd-ink: var(--text);
-  --pd-muted: var(--text-muted);
-  --pd-line: var(--line);
-  --pd-accent: var(--support-blue);                 /* application / automated */
-  --pd-accent-ink: var(--on-copper);
-  --pd-op: var(--copper);                           /* operator / manual */
-  --pd-op-soft: var(--copper-tint);
-  --pd-mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; /* fixture identifiers; the site has no monospace face */
-  margin-top: 24px;
-}
-.pd-page :is(h1, h2, h3, h4, h5) { margin: 0; font-family: var(--font-display); font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
-/* :where() keeps the reset at zero specificity so the sibling rhythm rules below (.pd-demo > * + *) can still apply to direct-child <p>s. */
-.pd-page :where(p, ul, ol, dl, dd, figure) { margin: 0; }
-.pd-page strong { font-weight: 600; }
-.pd-page .pd-mono { font-family: var(--pd-mono); font-size: .92em; }
+.pd-page { margin-top: 24px; }
+.pd-page :is(h1, h2, h3) { margin: 0; font-family: var(--font-display); font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
+.pd-page :is(p, ol, dl, dd) { margin: 0; }
 
-.pd-masthead { margin-bottom: clamp(1.5rem, 4vw, 3rem); padding-bottom: clamp(1.5rem, 4vw, 2.5rem); border-bottom: 1px solid var(--line-section); }
-.pd-eyebrow { margin-bottom: .6rem; color: var(--copper); font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
-.pd-masthead h1 { max-width: 24ch; font-size: clamp(1.7rem, 4.5vw, 2.6rem); }
-.pd-masthead .pd-lede { max-width: 64ch; margin-top: .9rem; color: var(--pd-muted); font-size: 1.125rem; }
-
-/* ---------- Shared base (scoped to the two sections) ---------- */
-.pd-demo { margin-bottom: clamp(2.5rem, 6vw, 4.5rem); }
-.pd-demo > header { margin-bottom: 1.5rem; }
-.pd-demo > header h2 { margin-top: .75rem; font-size: clamp(1.4rem, 3.2vw, 1.9rem); }
-.pd-demo > header .pd-intro { max-width: 68ch; margin-top: .6rem; color: var(--pd-muted); }
-.pd-demo > * + * { margin-top: 1.5rem; }
-.pd-demo > header + * { margin-top: 0; }
-.pd-demo .pd-badge {
+/* ---------- Masthead ---------- */
+.pd-masthead { margin-bottom: clamp(24px, 4vw, 36px); }
+.pd-page .pd-badge {
   display: inline-block;
-  padding: .3rem .7rem;
-  border: 2px dashed var(--pd-accent);
-  border-radius: .4rem;
-  background: var(--pd-surface);
-  color: var(--pd-accent);
-  font-size: .82rem;
+  margin-bottom: 14px;
+  padding: 4px 11px;
+  border: 2px dashed var(--support-blue);
+  border-radius: 6px;
+  color: var(--support-blue);
+  font-size: 14px;
   font-weight: 600;
 }
-.pd-demo .pd-panel { padding: clamp(1rem, 2.5vw, 1.5rem); border: 1px solid var(--pd-line); border-radius: .75rem; background: var(--pd-surface); box-shadow: var(--shadow-card); }
-.pd-demo .pd-panel > h3 { margin-bottom: .6rem; font-size: 1.15rem; }
-.pd-demo .pd-sub { color: var(--pd-muted); font-size: .9rem; }
-.pd-demo .pd-grid { display: grid; gap: 1rem; }
+.pd-masthead h1 { font-size: clamp(30px, 4.6vw, 44px); }
 
-/* Role/kind chip: always carries text, so meaning is never colour-only */
-.pd-demo .pd-tag {
-  display: inline-block;
-  padding: .15rem .5rem;
-  border: 1.5px solid currentColor;
-  border-radius: 999px;
-  background: var(--pd-surface);
-  color: var(--pd-accent);
-  font-size: .72rem;
-  font-weight: 700;
-  letter-spacing: .04em;
-  text-transform: uppercase;
+/* ---------- Tabs (with JavaScript) ---------- */
+.pd-tabs { display: none; }
+html.js .pd-tabs { display: flex; gap: 4px; margin-bottom: 24px; border-bottom: 1px solid var(--line); }
+.pd-tab {
+  flex: 0 1 auto;
+  min-height: 48px;
+  margin-bottom: -1px;
+  padding: 10px 16px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--text-muted);
+  font: 600 17px/1.3 var(--font-body);
+  cursor: pointer;
 }
-.pd-demo .pd-tag--application { color: var(--pd-accent); border-style: solid; }
-.pd-demo .pd-tag--operator    { color: var(--pd-op); border-style: dashed; }
-.pd-demo .pd-tag--conceptual  { color: var(--pd-muted); border-style: dotted; }
-
-/* ---------- A. Collection workflow ---------- */
-.pd-demo .pd-wf-legend { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
-.pd-demo .pd-wf-legend > div { display: flex; flex-direction: column; gap: .35rem; align-items: flex-start; }
-.pd-demo .pd-wf-legend p { color: var(--pd-muted); font-size: .88rem; }
-
-.pd-demo .pd-wf-stages { display: grid; gap: 2.1rem; margin: 0; padding: 0; list-style: none; }
-.pd-demo .pd-wf-stage { position: relative; min-width: 0; }
-/* Shared connector between stages. Deliberately NOT drawn after stage 5 (review decision): only the ready branch continues
-   to step 6, via its own cue below. Decoration only: no generated text. */
-.pd-demo .pd-wf-stage:not(:last-child):not([data-stage="5"])::after {
-  content: "";
-  position: absolute;
-  left: 1.5rem;
-  bottom: -1.5rem;
-  border: .6rem solid transparent;
-  border-top-color: var(--pd-muted);
-  border-bottom: 0;
+.pd-tab:hover { color: var(--text); }
+.pd-tab[aria-selected="true"] { border-bottom-color: var(--copper); color: var(--text); }
+html.js [data-pd-panel]:not([data-pd-active]) { display: none; }
+/* With tabs, the tab names the panel; the heading stays for screen-reader navigation. Without JavaScript it is shown. */
+html.js .pd-demo-title {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
-.pd-demo .pd-wf-stage__head { display: flex; align-items: center; gap: .7rem; margin-bottom: .7rem; }
-.pd-demo .pd-wf-stage__head h3 { font-size: 1.2rem; }
-.pd-demo .pd-wf-num {
-  display: inline-grid;
-  flex: none;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
+
+/* ---------- Examples ---------- */
+.pd-demo + .pd-demo { margin-top: clamp(40px, 6vw, 64px); }
+html.js .pd-demo + .pd-demo { margin-top: 0; }
+.pd-page .pd-demo-title { margin-bottom: 12px; font-size: clamp(24px, 3.2vw, 30px); }
+.pd-page .pd-intro { max-width: 62ch; margin-bottom: 20px; color: var(--text-muted); font-size: 18px; }
+
+/* Buttons */
+.pd-btn {
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--surface-card);
+  color: var(--text);
+  font: 600 16px/1.2 var(--font-body);
+  cursor: pointer;
+}
+.pd-btn:hover { border-color: var(--copper); }
+.pd-btn--primary { border-color: var(--copper); background: var(--copper); color: var(--on-copper); }
+.pd-btn--primary:hover { background: var(--copper-hover); border-color: var(--copper-hover); }
+.pd-btn--quiet { margin-left: auto; border-color: transparent; background: none; color: var(--copper); text-decoration: underline; text-underline-offset: 4px; }
+.pd-btn--quiet:hover { border-color: transparent; text-decoration-thickness: 2px; }
+.pd-btn[aria-disabled="true"] { opacity: .45; cursor: default; }
+.pd-btn[aria-disabled="true"]:hover { border-color: var(--line-strong); }
+.pd-btn--primary[aria-disabled="true"]:hover { border-color: var(--copper); background: var(--copper); }
+
+/* ---------- A record's journey ---------- */
+.pd-stepper-top, .pd-stepper-nav { display: none; }
+html.js .pd-stepper-top { display: block; margin-bottom: 16px; }
+html.js .pd-stepper-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
+html.js [data-pd-steps="all"] .pd-stepper-top,
+html.js [data-pd-steps="all"] .pd-stepper-nav > :not([data-pd-all]) { display: none; }
+
+/* Number row: seven buttons on a thin line, always one row (they shrink on narrow screens, never below 28px). */
+.pd-stepnums {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  max-width: 30rem;
+  padding: 0;
+  list-style: none;
+}
+.pd-stepnums::before { content: ""; position: absolute; top: 50%; left: 6%; right: 6%; height: 2px; background: var(--line); }
+.pd-stepnums li { display: flex; justify-content: center; }
+.pd-stepnum {
+  position: relative;
+  width: 100%;
+  min-width: 28px;
+  max-width: 44px;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1.5px solid var(--copper);
   border-radius: 50%;
-  background: var(--pd-ink);
-  color: var(--bg);
-  font: 700 .95rem/1 var(--pd-mono);
+  background: var(--surface-card);
+  color: var(--text);
+  font: 700 15px/1 var(--font-body);
+  cursor: pointer;
 }
-.pd-demo .pd-wf-lanes { display: grid; gap: 1rem; }
-/* The shared page container is narrower than the standalone's 78rem, so the automated/manual pairing (1.7fr / 1fr) starts at 56rem
-   instead of 48rem: between 768 and 895px the right-hand lane would be ~250px and the Outputs sub-cards unreadably narrow.
-   The two-way decision branch (equal columns) is comfortable from 48rem. */
-@media (min-width: 48rem) {
-  .pd-demo .pd-wf-lanes--branch { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (min-width: 56rem) {
-  .pd-demo .pd-wf-lanes--2 { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
-}
-.pd-demo .pd-wf-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: .45rem;
-  min-width: 0;
-  padding: .9rem 1rem 1rem;
-  border: 2px solid var(--pd-line);
-  border-radius: .6rem;
-  background: var(--pd-surface);
-}
-.pd-demo .pd-wf-card h4 { font-size: 1.05rem; }
-.pd-demo .pd-wf-card p { color: var(--pd-muted); font-size: .92rem; }
-.pd-demo .pd-wf-card p strong { color: var(--pd-ink); }
-.pd-demo .pd-wf-card[data-actor="application"] { border-color: var(--pd-accent); border-top-width: 5px; }
-.pd-demo .pd-wf-card[data-actor="operator"]    { border-color: var(--pd-op); border-style: dashed; background: var(--pd-surface); }
-.pd-demo .pd-wf-card[data-actor="conceptual"]  { border-color: var(--pd-muted); border-style: dotted; background: var(--pd-surface-2); }
-.pd-demo .pd-wf-subcards { display: grid; gap: .75rem; width: 100%; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr)); }
-.pd-demo .pd-wf-subcard {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: .3rem;
-  min-width: 0;
-  padding: .7rem .8rem;
-  border: 1px solid var(--pd-line);
-  border-radius: .45rem;
-  background: var(--pd-surface-2);
-}
-.pd-demo .pd-wf-question {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .5rem .75rem;
-  margin-bottom: 1rem;
-  padding: .8rem 1rem;
-  border: 2px dashed var(--pd-op);
-  border-radius: .6rem;
-  background: var(--pd-op-soft);
-  color: var(--pd-ink);
-}
-.pd-demo .pd-wf-question p { font-weight: 600; }
-.pd-demo .pd-wf-card .pd-wf-return,
-.pd-demo .pd-wf-card .pd-wf-continue { display: inline-block; padding: .25rem .6rem; border-radius: .35rem; font-size: .88rem; font-weight: 600; }
-.pd-demo .pd-wf-card .pd-wf-return   { border: 2px dashed var(--pd-op); background: var(--pd-op-soft); color: var(--pd-op); }   /* held: back up to step 4 */
-.pd-demo .pd-wf-card .pd-wf-continue { border: 2px solid var(--pd-op); background: var(--pd-op); color: var(--on-copper); }     /* ready: on to step 6 */
-.pd-demo .pd-wf-card[data-node="ready"] { position: relative; }
-/* Arrow leaving the ready card only (decoration, no text). The held card has no forward arrow. */
-.pd-demo .pd-wf-card[data-node="ready"]::after {
-  content: "";
-  position: absolute;
-  left: 1.5rem;
-  bottom: -1.5rem;
-  border: .6rem solid transparent;
-  border-top-color: var(--pd-op);
-  border-bottom: 0;
-}
+.pd-stepnum:hover { background: var(--copper-tint); }
+.pd-stepnum[aria-current="step"] { background: var(--copper); color: var(--on-copper); }
 
-.pd-demo .pd-wf-equiv ol { display: grid; gap: .45rem; max-width: 80ch; padding-left: 1.3rem; }
-.pd-demo .pd-wf-note { max-width: 80ch; color: var(--pd-muted); font-size: .9rem; }
-
-/* ---------- B. Original-to-Cleaned comparison ---------- */
-.pd-demo .pd-cmp-rules { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
-.pd-demo .pd-cmp-rules ul { display: grid; gap: .35rem; padding-left: 1.2rem; font-size: .95rem; }
-.pd-demo .pd-cmp-legend { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; color: var(--pd-muted); font-size: .9rem; }
-.pd-demo .pd-cmp-dash {
-  display: inline-grid;
-  place-items: center;
-  min-width: 2rem;
-  padding: 0 .4rem;
-  border: 1px dashed var(--pd-muted);
-  border-radius: .3rem;
-  color: var(--pd-ink);
-  font-weight: 700;
-}
-/* 23rem (standalone: 21rem): the shared container is narrower, and three-column tables below ~368px wrap every value. */
-.pd-demo .pd-cmp-records { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr)); }
-.pd-demo .pd-cmp-record {
-  display: flex;
-  flex-direction: column;
-  gap: .8rem;
+.pd-steps { display: grid; gap: 16px; padding: 0; list-style: none; }
+html.js [data-pd-steps="one"] .pd-step:not([data-pd-current]) { display: none; }
+.pd-step {
   min-width: 0;
-  padding: 1rem;
-  border: 1px solid var(--pd-line);
-  border-radius: .75rem;
-  background: var(--pd-surface);
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--support-blue);
+  border-radius: 12px;
+  background: var(--surface-card);
   box-shadow: var(--shadow-card);
 }
-.pd-demo .pd-cmp-record header { display: flex; flex-direction: column; gap: .4rem; align-items: flex-start; }
-.pd-demo .pd-cmp-record h4 { font-size: 1.2rem; }
-.pd-demo .pd-cmp-status { display: inline-flex; gap: .45rem; align-items: baseline; padding: .3rem .6rem; border-radius: .4rem; font-size: .9rem; font-weight: 600; }
-.pd-demo .pd-cmp-status--ready { border: 2px solid var(--pd-accent); background: var(--pd-accent); color: var(--pd-accent-ink); }
-.pd-demo .pd-cmp-status--hold  { border: 2px dashed var(--pd-op); background: var(--pd-op-soft); color: var(--pd-op); }
+.pd-step--me { border-top-color: var(--copper); }
+.pd-step--both { border-top-color: var(--line-strong); }
+.pd-page .pd-step-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 10px; }
+.pd-step-count { color: var(--text-muted); font-size: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.pd-who {
+  padding: 2px 10px;
+  border: 1.5px solid var(--support-blue);
+  border-radius: 999px;
+  color: var(--support-blue);
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.pd-step--me .pd-who { border-color: var(--copper); color: var(--copper); }
+.pd-step--both .pd-who { border-color: var(--line-strong); color: var(--text); }
+.pd-step h3 { font-size: clamp(22px, 3vw, 28px); }
+.pd-page .pd-step-does { margin-top: 8px; color: var(--text-body); font-size: 18px; }
+.pd-page .pd-step-notes { display: grid; gap: 12px; margin-top: 18px; }
+@media (min-width: 640px) { .pd-page .pd-step-notes { grid-template-columns: 1fr 1fr; } }
+.pd-step-notes > div { min-width: 0; padding: 12px 14px; border-radius: 8px; background: var(--surface-tile); }
+.pd-step-notes .pd-note-if { border: 1.5px dashed var(--copper-line-strong); background: var(--copper-tint); }
+.pd-step-notes dt { margin-bottom: 4px; color: var(--text-muted); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.pd-note-if dt { color: var(--copper); }
+.pd-step-notes dd { color: var(--text); font-size: 16px; }
 
-.pd-demo table { width: 100%; border-collapse: collapse; font-size: .92rem; }
-.pd-demo caption { text-align: left; }
-.pd-demo th, .pd-demo td { padding: .5rem; border-bottom: 1px solid var(--pd-line); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
-.pd-demo thead th { border-bottom: 2px solid var(--pd-ink); color: var(--pd-muted); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; overflow-wrap: normal; hyphens: none; }
-.pd-demo tbody th { width: 5.2rem; font-weight: 600; }
-.pd-demo .pd-val { display: block; font-family: var(--pd-mono); font-size: .9em; }
-.pd-demo .pd-note { display: block; margin-top: .15rem; color: var(--pd-muted); font-size: .78rem; }
-.pd-demo .pd-is-empty .pd-cmp-dash { font-family: var(--font-body); }
+/* ---------- Clean is not verified ---------- */
+.pd-pick { display: none; }
+html.js .pd-pick { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-bottom: 18px; padding: 4px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-tile); }
+.pd-pick-btn {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  color: var(--text-muted);
+  font: 600 16px/1.2 var(--font-body);
+  cursor: pointer;
+}
+.pd-pick-btn:hover { color: var(--text); }
+.pd-pick-btn[aria-pressed="true"] { border-color: var(--copper); background: var(--surface-card); color: var(--text); box-shadow: var(--shadow-card); }
 
-.pd-demo .pd-cmp-review { display: grid; gap: .5rem; padding-top: .8rem; border-top: 1px solid var(--pd-line); }
-.pd-demo .pd-cmp-review dt { color: var(--pd-muted); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; }
-.pd-demo .pd-cmp-review dd { font-size: .93rem; }
-.pd-demo .pd-cmp-count { margin-top: .8rem; font-size: 1rem; }
-.pd-demo .pd-cmp-count strong { font-family: var(--pd-mono); }
-.pd-demo .pd-cmp-fictional-postal { margin-top: .6rem; }
-.pd-demo .pd-cmp-explain { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
-.pd-demo .pd-cmp-explain h3 { margin-bottom: .4rem; font-size: 1.05rem; }
-.pd-demo .pd-cmp-explain p { color: var(--pd-muted); font-size: .93rem; }
-.pd-demo .pd-cmp-summary-wrap { overflow-x: auto; }
-.pd-demo .pd-cmp-summary th, .pd-demo .pd-cmp-summary td { overflow-wrap: break-word; }
-.pd-demo .pd-cmp-summary tbody th { width: auto; white-space: nowrap; }
+.pd-records { display: grid; gap: 28px; }
+html.js .pd-record:not([data-pd-current]) { display: none; }
+
+.pd-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-card);
+  box-shadow: var(--shadow-card);
+  font-size: 16px;
+}
+.pd-table caption { padding-bottom: 10px; font-family: var(--font-display); font-size: 20px; font-weight: 800; text-align: left; }
+/* With the record picker, the pressed button names the record; the caption stays for screen readers. */
+html.js .pd-table caption {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.pd-table :is(th, td) { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; overflow-wrap: anywhere; }
+.pd-table tbody tr:last-child > * { border-bottom: 0; }
+.pd-table thead th { background: var(--surface-tile); color: var(--text-muted); font-size: 13px; font-weight: 700; letter-spacing: .05em; line-height: 1.3; text-transform: uppercase; }
+.pd-table thead th:first-child, .pd-table tbody th { width: 30%; }
+.pd-table tbody th { font-weight: 700; }
+.pd-table td { color: var(--text-body); }
+.pd-table td.pd-cleaned { color: var(--text); font-weight: 600; }
+.pd-empty { display: inline-block; padding: 1px 8px; border: 1.5px dashed var(--copper-line-strong); border-radius: 6px; color: var(--text-muted); font-style: italic; font-weight: 400; }
+/* The field the result is about (Record 2: the missing postal code). */
+.pd-row-flag > * { background: var(--copper-tint); }
+.pd-row-flag > th { box-shadow: inset 4px 0 0 var(--copper); }
+
+.pd-page .pd-result { max-width: 66ch; margin-top: 14px; padding: 12px 16px; border-left: 3px solid var(--support-blue); border-radius: 0 8px 8px 0; background: var(--surface-tile); color: var(--text); font-size: 17px; }
+.pd-page .pd-result--held { border-left-color: var(--copper); }
+.pd-result strong { font-weight: 700; }
+.pd-result--ready strong { color: var(--support-blue); }
+.pd-result--held strong { color: var(--copper); }
+
+/* ---------- Footer ---------- */
+.pd-pagefoot { margin-top: clamp(32px, 5vw, 48px); padding-top: 16px; border-top: 1px solid var(--line); color: var(--text-muted); font-size: 15px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.pd-tab, .pd-btn, .pd-stepnum, .pd-pick-btn) { transition: color .15s ease, background-color .15s ease, border-color .15s ease; }
+}
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 480px) {
+  .pd-tab { flex: 1 1 0; padding: 10px 8px; font-size: 16px; }
+  .pd-btn--quiet { margin-left: 0; padding-inline: 4px; }
+  html.js .pd-pick { display: flex; }
+  .pd-pick-btn { flex: 1 1 0; padding: 8px 10px; }
+  .pd-table { font-size: 15px; }
+  .pd-table :is(th, td) { padding: 10px 8px; }
+  .pd-table thead th { font-size: 12px; letter-spacing: 0; }
+}
