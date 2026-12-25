@@ -249,7 +249,7 @@ html:not(.js) .project-preview-trigger { display: none; }
   @media (hover: hover) and (pointer: fine) { .project-deep-dive:hover { box-shadow: 0 0 0 2px var(--copper); } }
 }
 
-/* ---------- Project card flow pictures (FlowVisual.astro; Projects 01-03, reusable for 04-05) ----------
+/* ---------- Project card flow pictures (FlowVisual.astro; Projects 01-05) ----------
    Same layout at every width, centred, at most 460px wide, never scaled: the record card, a fixed-height stage, the
    number row. The picture box and the Play flow button below it share one wrapper (.flow-wrap), so each row keeps
    two grid items and the picture keeps its side. data-flow-mode on the wrapper: rest (also without JavaScript and

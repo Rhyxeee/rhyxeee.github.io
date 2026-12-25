@@ -1,5 +1,5 @@
 // Data for the animated project-card pictures (FlowVisual.astro), keyed by project id. Made-up sample records;
-// illustrative only, not the employer's actual sequence. Projects 01-03; Projects 04-05 can be added here later.
+// illustrative only, not the employer's actual sequence. Projects 01-05.
 export type FlowTone = 'ok' | 'warn';
 export interface FlowChange { row: string; value: string; tone?: FlowTone }
 export interface FlowStep {
@@ -121,4 +121,81 @@ const foreclosure: FlowPicture = {
   ],
 };
 
-export const flowPictures: Readonly<Record<number, FlowPicture>> = { 1: crm, 2: probate, 3: foreclosure };
+const kpi: FlowPicture = {
+  key: 'kpi',
+  intro: { title: 'How the weekly KPIs are tracked', text: 'Seven steps, one after another.' },
+  cardTitle: 'Sample KPI week (made up)',
+  rows: [
+    { key: 'collections', label: 'Collections' },
+    { key: 'calls', label: 'Caller entries' },
+    { key: 'week', label: 'Weekly total' },
+    { key: 'month', label: 'Month · year' },
+    { key: 'check', label: 'Friday check' },
+  ],
+  stamp: 'SUBMISSIONS COMPLETE',
+  steps: [
+    {
+      name: 'Record collections', sentence: 'Daily counts by county.',
+      changes: [
+        { row: 'collections', value: '12 records' }, { row: 'calls', value: '—' },
+        { row: 'week', value: '—' }, { row: 'month', value: '—' }, { row: 'check', value: '—' },
+      ],
+    },
+    { name: 'Record calls', sentence: 'The caller logs their activity.', changes: [{ row: 'calls', value: '4 of 5 days' }] },
+    { name: 'Formulas add up', sentence: 'Totals build themselves.', changes: [{ row: 'week', value: '58' }] },
+    { name: 'Summaries', sentence: 'Weekly, monthly, year-to-date.', changes: [{ row: 'month', value: '230 · 1,140' }] },
+    { name: 'Friday check', sentence: 'Are all entries in?', changes: [{ row: 'check', value: '1 missing!', tone: 'warn' }] },
+    { name: 'Remind the caller', sentence: 'A message in our group chat.', changes: [{ row: 'check', value: 'Reminder sent' }] },
+    {
+      name: 'Week complete', sentence: 'Every required entry is recorded.',
+      changes: [{ row: 'calls', value: '5 of 5 days ✓', tone: 'ok' }, { row: 'check', value: 'All in ✓', tone: 'ok' }], stamp: true,
+    },
+  ],
+};
+
+const tracker: FlowPicture = {
+  key: 'tracker',
+  intro: { title: 'How my shift checklist works', text: 'Seven steps, one after another.' },
+  cardTitle: 'Sample daily checklist (made up)',
+  rows: [
+    { key: 'data', label: 'Data tasks' },
+    { key: 'team', label: 'Team tasks' },
+    { key: 'report', label: 'Report tasks' },
+    { key: 'notes', label: 'Notes and links' },
+    { key: 'progress', label: 'Progress' },
+  ],
+  stamp: 'READY FOR NEXT SHIFT',
+  steps: [
+    {
+      name: 'Start the shift', sentence: 'A fresh checklist is ready.',
+      changes: [
+        { row: 'data', value: '☐' }, { row: 'team', value: '☐' }, { row: 'report', value: '☐' },
+        { row: 'notes', value: '—' }, { row: 'progress', value: '0 of 3 done' },
+      ],
+    },
+    {
+      name: 'Group the tasks', sentence: 'Recurring work, sorted.',
+      changes: [{ row: 'data', value: '☐ 3 tasks' }, { row: 'team', value: '☐ 2 tasks' }, { row: 'report', value: '☐ 2 tasks' }],
+    },
+    { name: 'Open the guide', sentence: 'Notes sit beside the tasks.', changes: [{ row: 'notes', value: 'Guide at hand' }] },
+    {
+      name: 'Tick off work', sentence: 'Check each task when done.',
+      changes: [{ row: 'data', value: 'Done ✓', tone: 'ok' }, { row: 'team', value: 'Done ✓', tone: 'ok' }, { row: 'progress', value: '2 of 3 done' }],
+    },
+    { name: 'See what’s left', sentence: 'Highlights show unfinished tasks.', changes: [{ row: 'report', value: '☐ 1 left', tone: 'warn' }] },
+    {
+      name: 'Finish the list', sentence: 'Complete the last task.',
+      changes: [{ row: 'report', value: 'Done ✓', tone: 'ok' }, { row: 'progress', value: 'All done ✓', tone: 'ok' }],
+    },
+    {
+      name: 'Reset', sentence: 'One button clears it for next shift.',
+      changes: [
+        { row: 'data', value: '☐ 3 tasks' }, { row: 'team', value: '☐ 2 tasks' }, { row: 'report', value: '☐ 2 tasks' },
+        { row: 'progress', value: '0 of 3 done' },
+      ],
+      stamp: true,
+    },
+  ],
+};
+
+export const flowPictures: Readonly<Record<number, FlowPicture>> = { 1: crm, 2: probate, 3: foreclosure, 4: kpi, 5: tracker };
