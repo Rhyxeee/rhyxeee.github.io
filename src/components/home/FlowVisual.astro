@@ -6,10 +6,11 @@
 // arrow in copper outline. That is also what shows without JavaScript (the numbers stay disabled) and with reduced
 // motion. home.ts plays it ("Project card flow pictures"). The card and stage are aria-hidden; a visually hidden
 // description lists the steps, and nothing that changes during playback is announced.
+// `loop` (case-study hero): no Play flow button; scripts/case-study-hero.ts loops it instead (data-flow-loop).
 import type { FlowPicture, FlowTone } from './flow-pictures';
 
-interface Props { picture: FlowPicture; title: string }
-const { picture, title } = Astro.props;
+interface Props { picture: FlowPicture; title: string; loop?: boolean }
+const { picture, title, loop = false } = Astro.props;
 const { intro, steps, rows } = picture;
 
 // Resting values: every step's changes applied in order.
@@ -24,7 +25,7 @@ const data = JSON.stringify({
 });
 ---
 
-<div class="flow-wrap" data-flow={picture.key} data-flow-data={data} data-flow-mode="rest">
+<div class="flow-wrap" data-flow={loop ? undefined : picture.key} data-flow-loop={loop ? picture.key : undefined} data-flow-data={data} data-flow-mode="rest">
   <div class="work-visual work-visual--flow" role="group" aria-label={`Illustrative workflow for ${title}`}>
     <div class="diagram-grid" aria-hidden="true"></div>
     <div class="flow-pic">
@@ -67,8 +68,10 @@ const data = JSON.stringify({
       </ol>
     </div>
   </div>
-  <button class="flow-play" type="button" data-flow-play hidden>
-    <svg aria-hidden="true" viewBox="0 0 10 12" width="10" height="12"><path d="M0 0v12l10-6z" fill="currentColor" /></svg>
-    Play flow
-  </button>
+  {!loop && (
+    <button class="flow-play" type="button" data-flow-play hidden>
+      <svg aria-hidden="true" viewBox="0 0 10 12" width="10" height="12"><path d="M0 0v12l10-6z" fill="currentColor" /></svg>
+      Play flow
+    </button>
+  )}
 </div>

@@ -1,0 +1,21 @@
+---
+// Case-study hero picture: the same record-card picture as the project's homepage card (FlowVisual.astro, data in
+// flow-pictures.ts), framed by the case study's existing illustration label and caption. It loops by itself
+// (scripts/case-study-hero.ts); without JavaScript and with reduced motion it shows its full resting state.
+import FlowVisual from '../home/FlowVisual.astro';
+import type { FlowPicture } from '../home/flow-pictures';
+
+interface Props {
+  picture: FlowPicture;
+  title: string;
+  label: string;
+  caption: string;
+}
+const { picture, title, label, caption } = Astro.props;
+---
+
+<figure class="cs-schema cs-schema--flow" data-cs-illustration>
+  <small class="cs-schema-label">{label}</small>
+  <FlowVisual picture={picture} title={title} loop />
+  <figcaption>{caption}</figcaption>
+</figure>

@@ -112,6 +112,27 @@
   .cs-summary-row { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 16px; align-items: baseline; }
   .cs-summary-row dt { margin: 0; }
 }
+/* Loop (scripts/case-study-hero.ts): one row at a time gets a copper left bar, a tinted band and a 2px lift. The band is
+   a pseudo-element behind the text and the lift is a transform, so nothing moves in the layout and no text fades. */
+.cs-summary { isolation: isolate; }
+.cs-summary:focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; }
+.cs-summary-row { position: relative; }
+.cs-summary-row::before {
+  content: "";
+  position: absolute;
+  inset: 0 -18px;
+  z-index: -1;
+  background: var(--flow-band);
+  box-shadow: inset 4px 0 0 var(--flow-bar);
+  opacity: 0;
+  pointer-events: none;
+}
+.cs-summary-row[data-active] { transform: translateY(-2px); }
+.cs-summary-row[data-active]::before { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .cs-summary-row { transition: transform .35s ease-out; }
+  .cs-summary-row::before { transition: opacity .35s ease-out; }
+}
 
 /* Conceptual illustration */
 .cs-schema {
@@ -157,6 +178,34 @@
 .cs-node span { color: var(--copper); font-size: 12px; font-variant-numeric: tabular-nums; }
 .cs-flow li:last-child .cs-node { border-color: var(--support-blue); }
 .cs-schema figcaption { margin-top: 18px; color: var(--text-muted); font-size: 13px; line-height: 1.5; }
+
+/* Record-card picture in the hero (CaseStudyFlowFigure.astro; picture styles in styles/home/flow-picture.css). The
+   frame matches the homepage card's picture box; it is focusable (case-study-hero.ts) so keyboard users can pause it. */
+.cs-schema--flow .flow-wrap { align-items: stretch; }
+.cs-schema--flow .work-visual--flow {
+  container: flow-visual / inline-size;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding: 28px 12px;
+  overflow: hidden;
+  border: 1px solid var(--diagram-border);
+  border-radius: 6px;
+  background: var(--diagram-bg);
+}
+.cs-schema--flow .work-visual--flow:focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; }
+.cs-schema--flow .diagram-grid { /* same grid as the homepage picture box (projects.css) */
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--diagram-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--diagram-grid) 1px, transparent 1px);
+  background-size: 30px 30px;
+  mask-image: radial-gradient(ellipse at center, #000, transparent 85%);
+}
 
 /* ---------- Body: section index + narrative ---------- */
 .cs-page-grid {

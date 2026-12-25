@@ -1,0 +1,220 @@
+/* ---------- Project card flow pictures (FlowVisual.astro; Projects 01-05) ----------
+   Shared by the homepage cards (imported after projects.css by HomeLayout) and the case-study hero (CaseStudyHero.astro).
+   Same layout at every width, centred, at most 460px wide, never scaled: the record card, a fixed-height stage, the
+   number row. The picture box and the Play flow button below it share one wrapper (.flow-wrap), so each row keeps
+   two grid items and the picture keeps its side. data-flow-mode on the wrapper: rest (also without JavaScript and
+   with reduced motion), intro, step. Every height below is fixed, so nothing moves while it plays. */
+.flow-wrap { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.work-item:nth-child(even) .flow-wrap { order: 2; }
+.work-item .flow-wrap > .work-visual--flow {
+  container: flow-visual / inline-size;
+  align-self: stretch;
+  order: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: 32px 14px;
+}
+
+.flow-pic {
+  --flow-row-h: 44px; /* label above value; 30px when label and value share a line */
+  --flow-row-gap: 2px;
+  --flow-num: 26px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  max-width: 460px;
+  color: var(--diagram-node-text);
+  font-family: var(--font-body);
+}
+@container flow-visual (width < 300px) { .flow-pic { --flow-num: 24px; } }
+@container flow-visual (width >= 380px) { .flow-pic { --flow-row-h: 30px; } }
+/* Two-column rows: every picture is as tall as the one with the most card rows (--flow-rows-max, set by
+   FeaturedProjects.astro); the content is centred. Card 98px + rows, gap 18px, stage 100px, gap 14px, numbers 44px. */
+@media (min-width: 761px) {
+  .flow-pic {
+    min-height: calc(274px + var(--flow-rows-max, 5) * var(--flow-row-h) + (var(--flow-rows-max, 5) - 1) * var(--flow-row-gap));
+  }
+}
+
+/* 1. Record card with two rotated sheets behind it. */
+.flow-deck { position: relative; }
+.flow-sheet {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--flow-sheet-border);
+  border-radius: 8px;
+  background: var(--flow-sheet-bg);
+}
+.flow-sheet--back { rotate: -2.4deg; translate: -3px 4px; }
+.flow-sheet--mid { rotate: 1.6deg; translate: 3px 2px; }
+.flow-card {
+  position: relative;
+  padding: 12px 14px 10px;
+  border: 1px solid var(--flow-card-border);
+  border-top: 3px solid var(--copper);
+  border-radius: 8px;
+  background: var(--flow-card-bg);
+  box-shadow: var(--flow-card-shadow);
+  color: var(--flow-card-text);
+}
+.flow-card-title { margin: 0 0 8px; color: var(--flow-card-muted); font-size: 13px; font-weight: 700; line-height: 18px; }
+.flow-rows { display: grid; gap: var(--flow-row-gap); margin: 0; }
+.flow-row {
+  display: grid;
+  grid-template-rows: 16px 26px;
+  align-content: center;
+  height: var(--flow-row-h);
+  padding: 0 8px;
+  border-radius: 4px;
+}
+@container flow-visual (width >= 380px) {
+  .flow-row { grid-template-rows: none; grid-template-columns: 128px minmax(0, 1fr); align-items: center; }
+}
+.flow-row dt { color: var(--flow-card-muted); font-size: 12px; line-height: 16px; }
+.flow-row dd { margin: 0; font-size: 15px; font-weight: 600; line-height: 26px; white-space: pre; }
+.flow-row dd[data-tone="ok"] { color: var(--flow-ok); }
+.flow-row dd[data-tone="warn"] { color: var(--flow-warn); }
+/* The stamp has its own reserved footer, so it never covers text. */
+.flow-stamp-slot { display: flex; align-items: center; justify-content: center; height: 40px; margin-top: 6px; }
+.flow-stamp {
+  rotate: -7deg;
+  padding: 4px 10px;
+  border: 2px solid var(--flow-ok);
+  border-radius: 4px;
+  color: var(--flow-ok);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+[data-flow-mode="step"]:not([data-flow-stamp]) .flow-stamp { opacity: 0; }
+
+/* Spotlight while playing: the card lifts with a copper ring; rows the step changes grow with a tinted band and a
+   left bar (copper neutral, green ok, red warning) and a 19px value; the other rows fade. */
+:is([data-flow-mode="intro"], [data-flow-mode="step"]) .flow-card {
+  box-shadow: 0 0 0 2px var(--copper), var(--flow-card-shadow-lift);
+  transform: translateY(-5px) scale(1.02);
+}
+.flow-row[data-spot] { background: var(--flow-band); box-shadow: inset 4px 0 0 var(--flow-bar); transform: scale(1.05); }
+.flow-row[data-spot="ok"] { background: var(--flow-band-ok); box-shadow: inset 4px 0 0 var(--flow-ok); }
+.flow-row[data-spot="warn"] { background: var(--flow-band-warn); box-shadow: inset 4px 0 0 var(--flow-warn); }
+.flow-row[data-spot] dd { font-size: 19px; }
+.flow-row[data-dim] { opacity: .32; }
+
+/* 2. Stage: fixed height. At rest and during the intro it shows the title; during a step the travelling number
+   lands in the slot and the step's name and sentence sit under it. */
+.flow-stage { position: relative; height: 100px; margin-top: 18px; text-align: center; }
+.flow-stage-slot { position: absolute; top: 0; left: 50%; width: 44px; height: 44px; translate: -50% 0; }
+.flow-stage-copy {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+}
+[data-flow-mode="step"] .flow-stage-copy { inset: 48px 0 0; justify-content: flex-start; }
+.flow-stage-name { margin: 0; color: var(--text); font-size: 18px; font-weight: 700; line-height: 24px; }
+.flow-stage-text { margin: 0; color: var(--diagram-caption); font-size: 14px; line-height: 20px; }
+
+/* 3. Number row: seven step buttons joined by arrows. */
+.flow-nums { display: flex; align-items: center; height: 44px; margin: 14px 0 0; padding: 0; list-style: none; }
+.flow-numi { display: flex; flex: 1 1 0; align-items: center; min-width: 0; }
+.flow-numi:last-child { flex: none; }
+.flow-num-home { position: relative; flex: none; width: var(--flow-num); height: var(--flow-num); }
+.flow-num-home::before { /* dashed ring marking the active number's place */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1.5px dashed var(--support-blue-frame);
+  border-radius: 50%;
+  opacity: 0;
+}
+.flow-num {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1.5px solid var(--copper);
+  border-radius: 50%;
+  background: var(--diagram-node);
+  color: var(--diagram-node-text);
+  font: 700 13px/1 var(--font-body);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.flow-num::after { content: ""; position: absolute; inset: -9px -6px; } /* larger touch target, clear of its neighbours */
+.flow-num:disabled { cursor: default; }
+.flow-num:focus-visible { outline: 2px solid var(--copper); outline-offset: 2px; }
+.flow-arrow { position: relative; flex: 1; height: 2px; margin: 0 4px 0 2px; background: var(--copper); }
+.flow-arrow::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  right: -1px;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 6px solid var(--copper);
+}
+
+/* Playing states: not yet reached (blue frame), passed (copper outline, copper arrow), active (travels to the stage,
+   filled copper). The stage position is measured by scripts/flow-picture.ts (--flow-dx / --flow-dy), and again on resize. */
+.flow-numi[data-state="todo"] .flow-num { border-color: var(--support-blue-frame); }
+.flow-numi:is([data-state="todo"], [data-state="active"]) .flow-arrow { background: var(--support-blue-frame); }
+.flow-numi:is([data-state="todo"], [data-state="active"]) .flow-arrow::after { border-left-color: var(--support-blue-frame); }
+.flow-numi[data-state="active"] .flow-num-home::before { opacity: 1; }
+.flow-numi[data-state="active"] .flow-num {
+  border-color: var(--copper);
+  background: var(--copper);
+  color: var(--diagram-bg);
+  transform: translate(var(--flow-dx, 0), var(--flow-dy, 0)) scale(1.45);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flow-card { transition: transform .4s ease-out, box-shadow .4s ease-out; }
+  .flow-row { transition: transform .35s ease-out, opacity .35s ease-out, background-color .35s ease-out, box-shadow .35s ease-out; }
+  .flow-num {
+    transition: transform .55s cubic-bezier(.3, .7, .25, 1), background-color .3s ease-out, border-color .3s ease-out, color .3s ease-out;
+  }
+  .flow-num-home::before { transition: opacity .3s ease-out; }
+  .flow-arrow, .flow-arrow::after { transition: background-color .3s ease-out, border-color .3s ease-out; }
+}
+
+/* Play flow: only for devices without a fine hovering pointer, and never with reduced motion (home.ts unhides it; the case-study hero renders none). */
+.flow-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 16px;
+  padding: 0 18px;
+  border: 1px solid var(--support-blue-frame);
+  border-radius: 6px;
+  background: var(--diagram-node);
+  color: var(--diagram-node-text);
+  font: 600 15px/1 var(--font-body);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+.flow-play:active { border-color: var(--copper); background: var(--diagram-node-active); }
+.flow-play[hidden] { display: none; }
+.flow-play:focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; }
+
+@media (max-width: 760px) {
+  /* Phones: the picture sits below the text and its box fits its content. */
+  .work-item .flow-wrap { order: 2; }
+  .work-item .flow-wrap > .work-visual--flow { padding: 32px 10px; }
+}

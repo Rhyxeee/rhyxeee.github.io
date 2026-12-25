@@ -1,11 +1,16 @@
 ---
 import type { CaseStudy } from '../../data/case-studies/types';
 import WorkflowIllustration from './WorkflowIllustration.astro';
+import CaseStudyFlowFigure from './CaseStudyFlowFigure.astro';
+import { flowPictures } from '../home/flow-pictures';
+import '../../styles/home/flow-picture.css';
 
 interface Props {
   study: CaseStudy;
 }
 const { study } = Astro.props;
+// The project's homepage card picture replaces the conceptual node list when it has one (Projects 01-05).
+const picture = flowPictures[study.projectId];
 ---
 
 <section class={study.variant === 'compact' ? 'cs-intro cs-intro--compact' : 'cs-intro'} aria-labelledby="cs-title">
@@ -16,8 +21,8 @@ const { study } = Astro.props;
       <p class="cs-lede">{study.subtitle}</p>
       <span class="cs-status"><span class="cs-dot" aria-hidden="true"></span>{study.status}</span>
       {study.summary && (
-        <div class="cs-summary">
-          <p class="cs-summary-title">In short</p>
+        <div class="cs-summary" role="group" aria-labelledby="cs-summary-title" data-cs-summary>
+          <p class="cs-summary-title" id="cs-summary-title">In short</p>
           <dl class="cs-summary-rows">
             <div class="cs-summary-row"><dt>The problem</dt><dd>{study.summary.problem}</dd></div>
             <div class="cs-summary-row"><dt>What I did</dt><dd>{study.summary.did}</dd></div>
@@ -26,6 +31,12 @@ const { study } = Astro.props;
         </div>
       )}
     </div>
-    <WorkflowIllustration {...study.illustration} />
+    {picture
+      ? <CaseStudyFlowFigure picture={picture} title={study.titleText} label={study.illustration.label} caption={study.illustration.caption} />
+      : <WorkflowIllustration {...study.illustration} />}
   </div>
 </section>
+
+<script>
+  import '../../scripts/case-study-hero.ts';
+</script>

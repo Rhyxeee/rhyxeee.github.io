@@ -16,6 +16,8 @@
 .cs-intro--compact .cs-intro-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; align-items: start; }
 .cs-intro--compact .cs-schema { max-width: none; padding: 22px 26px 24px; }
 .cs-intro--compact .cs-schema figcaption { max-width: 46rem; }
+/* The record-card picture (Projects 04-05) is at most 460px wide, so its frame stays narrow instead of spanning the column. */
+.cs-intro--compact .cs-schema.cs-schema--flow { max-width: 560px; }
 
 /* Conceptual process: horizontal row with a connector arrow between nodes (decoration only; the order is carried by the numbers and the list). */
 @media (min-width: 761px) {

@@ -1,6 +1,8 @@
 // Homepage behaviour. Progressive enhancement: every essential piece of content is in
 // the HTML and readable without this script; see the html:not(.js) fallbacks in the stylesheets.
 
+import { createFlowPicture } from './flow-picture';
+
 const root = document.documentElement;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const THEME_KEY = 'man-theme';
@@ -244,166 +246,58 @@ const FLOW_INTRO_AUTO_MS = 3000;
 const FLOW_INTRO_REPLAY_MS = 1500;
 const FLOW_STEP_MS = 2200;
 const FLOW_LAST_MS = 3000;
-const FLOW_TRAVEL_MS = 550; // the number's trip to the stage (projects.css); the stage text follows it
-type FlowData = {
-  intro: { title: string; text: string };
-  steps: { name: string; sentence: string; changes: { row: string; value: string; tone?: string }[]; stamp: boolean }[];
-};
 const fineHover = matchMedia('(hover: hover) and (pointer: fine)');
 
 document.querySelectorAll<HTMLElement>('[data-flow]').forEach((wrap) => {
-  let data: FlowData;
-  try { data = JSON.parse(wrap.dataset.flowData ?? ''); } catch { return; }
-  const { intro, steps } = data;
-  if (!steps?.length) return;
-  const pic = wrap.querySelector<HTMLElement>('.flow-pic');
+  // Showing a state (rest, intro, a step) is shared with the case-study hero: scripts/flow-picture.ts.
+  const created = createFlowPicture(wrap);
+  if (!created) return;
+  const picture = created;
   const visual = wrap.querySelector<HTMLElement>('.work-visual');
   const row = wrap.closest<HTMLElement>('.work-item');
-  const items = [...wrap.querySelectorAll<HTMLElement>('[data-flow-num]')];
-  const buttons = items.map((li) => li.querySelector<HTMLButtonElement>('button')!);
-  const homes = items.map((li) => li.querySelector<HTMLElement>('.flow-num-home')!);
-  const slot = wrap.querySelector<HTMLElement>('[data-flow-slot]');
-  const copy = wrap.querySelector<HTMLElement>('[data-flow-copy]');
-  const stageName = wrap.querySelector<HTMLElement>('[data-flow-name]');
-  const stageText = wrap.querySelector<HTMLElement>('[data-flow-text]');
-  const cardRows = new Map([...wrap.querySelectorAll<HTMLElement>('[data-flow-row]')].map((el) => [el.dataset.flowRow!, el]));
-  const values = new Map([...cardRows].map(([key, el]) => [key, el.querySelector('dd')!]));
-  const restValues = new Map([...values].map(([key, dd]) => [key, { value: dd.textContent ?? '', tone: dd.dataset.tone }]));
-  const stamp = wrap.querySelector<HTMLElement>('[data-flow-stamp]');
   const playButton = wrap.querySelector<HTMLButtonElement>('[data-flow-play]');
   const trigger = row?.querySelector<HTMLElement>('.project-preview-trigger');
   let timer = 0;
   let playing = false;
   let manual = false;
   let autoplayed = false;
-  let current = 0; // the step on the stage; 0 = none
 
-  const animate = (el: Element | null | undefined, frames: Keyframe[], options: KeyframeAnimationOptions) => {
-    if (el && typeof el.animate === 'function' && !reducedMotion.matches) el.animate(frames, options);
-  };
-
-  // The active number travels from its place in the row to the centre of the stage slot.
-  function placeActive() {
-    if (!current || !slot) return;
-    const home = homes[current - 1].getBoundingClientRect();
-    const target = slot.getBoundingClientRect();
-    const button = buttons[current - 1];
-    button.style.setProperty('--flow-dx', `${target.left + target.width / 2 - (home.left + home.width / 2)}px`);
-    button.style.setProperty('--flow-dy', `${target.top + target.height / 2 - (home.top + home.height / 2)}px`);
-  }
-  function setStage(name: string, text: string, delay: number) {
-    if (!stageName || !stageText || (stageName.textContent === name && stageText.textContent === text)) return;
-    stageName.textContent = name;
-    stageText.textContent = text;
-    animate(copy, [{ opacity: 0, translate: '0 6px' }, { opacity: 1, translate: '0 0' }],
-      { duration: 260, delay, easing: 'ease-out', fill: 'backwards' });
-  }
-  function setValue(key: string, value: string, tone?: string) {
-    const dd = values.get(key);
-    if (!dd || (dd.textContent === value && dd.dataset.tone === tone)) return;
-    dd.textContent = value;
-    if (tone) dd.dataset.tone = tone; else delete dd.dataset.tone;
-    animate(dd, [{ opacity: 0, translate: '0 6px' }, { opacity: 1, translate: '0 0' }], { duration: 240, easing: 'ease-out' });
-  }
-  function setNumbers(active: number) {
-    items.forEach((li, i) => { li.dataset.state = i + 1 < active ? 'passed' : i + 1 === active ? 'active' : 'todo'; });
-    buttons.forEach((b, i) => { if (manual && i + 1 === active) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
-  }
-  function clearSpotlight() {
-    for (const el of cardRows.values()) { delete el.dataset.spot; delete el.dataset.dim; }
-  }
-  function showRestCard() {
-    for (const [key, r] of restValues) setValue(key, r.value, r.tone);
-  }
-
-  function show(n: number) {
-    const step = steps[n - 1];
-    wrap.dataset.flowMode = 'step';
-    current = n;
-    setNumbers(n);
-    placeActive();
-    // Card values as of this step.
-    const asOf = new Map<string, { value: string; tone?: string }>();
-    for (const s of steps.slice(0, n)) for (const c of s.changes) asOf.set(c.row, c);
-    for (const key of values.keys()) { const c = asOf.get(key); setValue(key, c?.value ?? '—', c?.tone); }
-    // Spotlight the rows this step changes; a step without changes leaves the card fully visible.
-    clearSpotlight();
-    const changed = new Map(step.changes.map((c) => [c.row, c]));
-    if (changed.size) {
-      for (const [key, el] of cardRows) {
-        const c = changed.get(key);
-        if (c) el.dataset.spot = c.tone ?? 'neutral'; else el.dataset.dim = '';
-        if (c?.tone === 'warn') {
-          animate(el, [{ translate: '0' }, { translate: '-4px' }, { translate: '4px' }, { translate: '-3px' }, { translate: '2px' }, { translate: '0' }],
-            { duration: 420, delay: 120, easing: 'ease-in-out' });
-        }
-      }
-    }
-    const stampOn = steps.slice(0, n).some((s) => s.stamp);
-    if (stampOn && !('flowStamp' in wrap.dataset)) {
-      wrap.dataset.flowStamp = '';
-      animate(stamp, [{ opacity: 0, scale: 3 }, { opacity: 1, scale: 0.92, offset: 0.65 }, { opacity: 1, scale: 1 }],
-        { duration: 520, easing: 'ease-out' });
-    } else if (!stampOn) delete wrap.dataset.flowStamp;
-    setStage(step.name, step.sentence, reducedMotion.matches ? 0 : FLOW_TRAVEL_MS - 80);
-  }
-  function showIntro() {
-    wrap.dataset.flowMode = 'intro';
-    current = 0;
-    setNumbers(0);
-    clearSpotlight();
-    showRestCard();
-    delete wrap.dataset.flowStamp;
-    setStage(intro.title, intro.text, 0);
-  }
   function rest() {
     clearTimeout(timer);
     timer = 0;
     playing = false;
     manual = false;
-    current = 0;
-    wrap.dataset.flowMode = 'rest';
-    for (const li of items) delete li.dataset.state;
-    for (const b of buttons) b.removeAttribute('aria-current');
-    clearSpotlight();
-    showRestCard();
-    delete wrap.dataset.flowStamp;
-    setStage(intro.title, intro.text, 0);
+    picture.rest();
   }
   function play(introMs: number) {
     if (playing || reducedMotion.matches) return;
     clearTimeout(timer);
     manual = false;
     playing = true;
-    showIntro();
+    picture.showIntro();
     let n = 0;
     const next = () => {
       n += 1;
-      if (n > steps.length) { rest(); return; }
-      show(n);
-      timer = window.setTimeout(next, n === steps.length ? FLOW_LAST_MS : FLOW_STEP_MS);
+      if (n > picture.steps) { rest(); return; }
+      picture.show(n, manual);
+      timer = window.setTimeout(next, n === picture.steps ? FLOW_LAST_MS : FLOW_STEP_MS);
     };
     timer = window.setTimeout(next, introMs);
   }
   const replay = () => play(FLOW_INTRO_REPLAY_MS);
 
   // Step numbers: show that step (also with reduced motion, instantly). They never open the preview.
-  buttons.forEach((button, i) => {
-    button.disabled = false;
-    button.addEventListener('click', () => {
-      clearTimeout(timer);
-      timer = 0;
-      playing = false;
-      manual = true;
-      show(i + 1);
-    });
+  picture.onNumber((n) => {
+    clearTimeout(timer);
+    timer = 0;
+    playing = false;
+    manual = true;
+    picture.show(n, manual);
   });
   const leave = () => { if (manual) rest(); };
   row?.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') leave(); });
   document.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' && row && !row.contains(e.target as Node)) leave(); });
   row?.addEventListener('focusout', (e) => { const to = e.relatedTarget as Node | null; if (to && !row.contains(to)) leave(); });
-
-  if (pic && 'ResizeObserver' in window) new ResizeObserver(placeActive).observe(pic);
 
   const syncButton = () => { if (playButton) playButton.hidden = fineHover.matches || reducedMotion.matches; };
   syncButton();
