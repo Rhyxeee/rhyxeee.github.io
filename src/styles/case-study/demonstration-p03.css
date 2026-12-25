@@ -1,247 +1,220 @@
-/* Native styling for the Project 03 demonstration page (p3-, fwv- and cpm- prefixes; deliberately separate from the P01 dm- and P02 pd- sheets).
-   Adapted from the accepted standalone's two scoped stylesheets: same components, same responsive structure, same process semantics
-   (ready-only upload connector, no connector after the held branch, no connector after the last stage). Colour, typography, focus and
-   shadows come from the shared homepage tokens, so the visitor's selected website theme controls the page; the standalone's OS-only
-   prefers-color-scheme rules and its local palette are not carried over. The --fd-* aliases below only rename shared tokens.
+/* Project 03 (Foreclosure) demonstration page (p3- prefix; imported by that route only). Same design as the Project 01
+   (CRM, demonstration.css) and Project 02 (Probate, demonstration-p02.css) demonstrations, kept as a separate sheet so those
+   pages' built output stays unchanged. Colour, type, focus and shadows come from the shared homepage tokens, so the page
+   follows the site theme (light/dark). Behaviour: scripts/p03-demonstration.ts.
 
-   Status mapping, shared palette only (owner-approved DP-2). Meaning is always also carried by border style, a glyph and visible text:
-     ready                -> solid --support-blue border/fill, check glyph, "Ready" label
-     held (all three)     -> dashed --copper border, tinted fill, label "Held · <reason>"
-       conflicting evidence -> glyph ≠        missing evidence -> glyph ∅        ambiguous match -> glyph ≈
-   Application lane: solid --support-blue left bar.  Manual lane: dashed neutral border (copper dashes are reserved for "held"). */
+   States (see P03Demonstration.astro):
+   - no JavaScript: everything shown (all seven steps, all four cases), no controls;
+   - html.js: two tabs (one example at a time), the step controls and the case picker; one step / one case at a time.
+   Nothing animates by itself; the only transitions are short colour changes on hover, and none with reduced motion. */
 
 .p3-shell { padding-block: 24px 80px; font-family: var(--font-body); font-size: 16px; line-height: 1.55; color: var(--text); }
-.p3-shell :is(a, summary, button, [tabindex="0"]):focus-visible { outline: 2px solid var(--copper); outline-offset: 4px; }
+.p3-shell :is(a, button, [tabindex="0"]):focus-visible { outline: 2px solid var(--copper); outline-offset: 4px; }
+
+/* One centred column (56rem) for the return links and the demonstration, so wide screens have no empty side. */
+.p3-shell > * { max-width: 56rem; margin-inline: auto; }
 
 .p3-return { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
 .p3-return--end { margin-top: clamp(40px, 6vw, 64px); padding-top: 28px; border-top: 1px solid var(--line-section); }
 
-.p3-page {
-  --fd-bg: var(--surface-work);
-  --fd-surface: var(--surface-card);
-  --fd-surface-2: var(--surface-tile);
-  --fd-ink: var(--text);
-  --fd-muted: var(--text-muted);
-  --fd-rule: var(--line);                 /* card and panel outlines */
-  --fd-conn: var(--text-muted);           /* connectors and brackets: meaningful strokes, kept at 3:1 or better */
-  --fd-neutral: var(--line-strong);
-  --fd-ready: var(--support-blue);
-  --fd-ready-ink: var(--on-copper);
-  --fd-ready-bg: color-mix(in srgb, var(--support-blue) 14%, var(--surface-card));
-  --fd-hold: var(--copper);
-  --fd-hold-bg: var(--copper-tint);
-  --fd-mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; /* fixture identifiers; the site has no monospace face */
-  margin-top: 24px;
-}
-.p3-page, .p3-page *, .p3-page *::before, .p3-page *::after { box-sizing: border-box; }
-.p3-page :is(h1, h2, h3, h4, h5) { margin: 0; font-family: var(--font-display); font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
-/* :where() keeps the reset at zero specificity so the class rules below can still set their own spacing. */
-.p3-page :where(p, ul, ol, dl, dd, figure) { margin: 0; }
-.p3-page strong { font-weight: 600; }
+.p3-page { margin-top: 24px; }
+.p3-page :is(h1, h2, h3) { margin: 0; font-family: var(--font-display); font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
+.p3-page :is(p, ol, dl, dd) { margin: 0; }
 
 /* ---------- Masthead ---------- */
-.p3-head { margin-bottom: clamp(1.5rem, 4vw, 3rem); padding-bottom: clamp(1.5rem, 4vw, 2.5rem); border-bottom: 1px solid var(--line-section); }
-.p3-eyebrow { margin-bottom: .6rem; color: var(--copper); font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
-.p3-head h1 { max-width: 24ch; font-size: clamp(1.7rem, 4.5vw, 2.6rem); }
-.p3-head > p:not(.p3-eyebrow) { max-width: 64ch; margin-top: .9rem; color: var(--fd-muted); font-size: 1.125rem; }
-.p3-nav { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; margin-top: 1.1rem; font-size: .95rem; }
-.p3-nav a { display: inline-flex; align-items: center; min-height: 32px; color: var(--copper); text-decoration: underline; text-underline-offset: .2em; }
-.p3-foot { max-width: 80ch; padding-bottom: .5rem; color: var(--fd-muted); font-size: .85rem; }
-
-/* ---------- Shared base of the two sections ---------- */
-.fwv, .cpm { min-width: 0; margin-bottom: clamp(2.5rem, 6vw, 4.5rem); overflow-wrap: break-word; }
-.cpm { padding-top: clamp(1.75rem, 4vw, 3rem); border-top: 1px solid var(--line-section); }
-.fwv-eyebrow, .cpm-eyebrow { margin-bottom: .5rem; color: var(--copper); font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
-.fwv h2, .cpm h2 { font-size: clamp(1.4rem, 3.2vw, 1.9rem); }
-.fwv-synth, .cpm-synth {
+.p3-masthead { margin-bottom: clamp(24px, 4vw, 36px); }
+.p3-page .p3-badge {
   display: inline-block;
-  margin: .75rem 0 .65rem;
-  padding: .3rem .7rem;
-  border: 2px dashed var(--fd-ready);
-  border-radius: .4rem;
-  background: var(--fd-surface);
-  color: var(--fd-ready);
-  font-size: .82rem;
-  font-weight: 700;
-  line-height: 1.3;
+  margin-bottom: 14px;
+  padding: 4px 11px;
+  border: 2px dashed var(--support-blue);
+  border-radius: 6px;
+  color: var(--support-blue);
+  font-size: 14px;
+  font-weight: 600;
 }
-.fwv-lede, .cpm-lede { max-width: 68ch; color: var(--fd-muted); }
+.p3-masthead h1 { font-size: clamp(30px, 4.6vw, 44px); }
 
-/* ---------- A. Collection and property verification workflow ---------- */
-.fwv-phases { list-style: none; margin: 1.25rem 0 1.6rem; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; counter-reset: ph; }
-.fwv-phases li { counter-increment: ph; min-width: 0; padding: 10px 12px 12px; border-top: 3px solid var(--fd-neutral); border-radius: 0 0 8px 8px; background: var(--fd-surface-2); }
-.fwv-phases li::before { content: "Stage " counter(ph); display: block; margin-bottom: 4px; color: var(--fd-muted); font: 600 .7rem/1.2 var(--font-body); letter-spacing: .1em; text-transform: uppercase; }
-.fwv-phases strong { display: block; margin-bottom: 4px; font: 800 1rem/1.25 var(--font-display); }
-.fwv-phases span { display: block; color: var(--fd-muted); font-size: .85rem; line-height: 1.4; }
+/* ---------- Tabs (with JavaScript) ---------- */
+.p3-tabs { display: none; }
+html.js .p3-tabs { display: flex; gap: 4px; margin-bottom: 24px; border-bottom: 1px solid var(--line); }
+.p3-tab {
+  flex: 0 1 auto;
+  min-height: 48px;
+  margin-bottom: -1px;
+  padding: 10px 16px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--text-muted);
+  font: 600 17px/1.3 var(--font-body);
+  cursor: pointer;
+}
+.p3-tab:hover { color: var(--text); }
+.p3-tab[aria-selected="true"] { border-bottom-color: var(--copper); color: var(--text); }
+html.js [data-p3-panel]:not([data-p3-active]) { display: none; }
+/* With tabs, the tab names the panel; the heading stays for screen-reader navigation. Without JavaScript it is shown. */
+html.js .p3-demo-title {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
 
-.fwv-flow { list-style: none; margin: 0; padding: 0; }
-.fwv-stage {
+/* ---------- Examples ---------- */
+.p3-demo + .p3-demo { margin-top: clamp(40px, 6vw, 64px); }
+html.js .p3-demo + .p3-demo { margin-top: 0; }
+.p3-page .p3-demo-title { margin-bottom: 12px; font-size: clamp(24px, 3.2vw, 30px); }
+.p3-page .p3-intro { max-width: 62ch; margin-bottom: 20px; color: var(--text-muted); font-size: 18px; }
+
+/* Buttons */
+.p3-btn {
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--surface-card);
+  color: var(--text);
+  font: 600 16px/1.2 var(--font-body);
+  cursor: pointer;
+}
+.p3-btn:hover { border-color: var(--copper); }
+.p3-btn--primary { border-color: var(--copper); background: var(--copper); color: var(--on-copper); }
+.p3-btn--primary:hover { background: var(--copper-hover); border-color: var(--copper-hover); }
+.p3-btn--quiet { margin-left: auto; border-color: transparent; background: none; color: var(--copper); text-decoration: underline; text-underline-offset: 4px; }
+.p3-btn--quiet:hover { border-color: transparent; text-decoration-thickness: 2px; }
+.p3-btn[aria-disabled="true"] { opacity: .45; cursor: default; }
+.p3-btn[aria-disabled="true"]:hover { border-color: var(--line-strong); }
+.p3-btn--primary[aria-disabled="true"]:hover { border-color: var(--copper); background: var(--copper); }
+
+/* ---------- A case's journey ---------- */
+.p3-stepper-top, .p3-stepper-nav { display: none; }
+html.js .p3-stepper-top { display: block; margin-bottom: 16px; }
+html.js .p3-stepper-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
+html.js [data-p3-steps="all"] .p3-stepper-top,
+html.js [data-p3-steps="all"] .p3-stepper-nav > :not([data-p3-all]) { display: none; }
+
+/* Number row: seven buttons on a thin line, always one row (they shrink on narrow screens, never below 28px). */
+.p3-stepnums {
   position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  max-width: 30rem;
+  padding: 0;
+  list-style: none;
+}
+.p3-stepnums::before { content: ""; position: absolute; top: 50%; left: 6%; right: 6%; height: 2px; background: var(--line); }
+.p3-stepnums li { display: flex; justify-content: center; }
+.p3-stepnum {
+  position: relative;
+  width: 100%;
+  min-width: 28px;
+  max-width: 44px;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1.5px solid var(--copper);
+  border-radius: 50%;
+  background: var(--surface-card);
+  color: var(--text);
+  font: 700 15px/1 var(--font-body);
+  cursor: pointer;
+}
+.p3-stepnum:hover { background: var(--copper-tint); }
+.p3-stepnum[aria-current="step"] { background: var(--copper); color: var(--on-copper); }
+
+.p3-steps { display: grid; gap: 16px; padding: 0; list-style: none; }
+html.js [data-p3-steps="one"] .p3-step:not([data-p3-current]) { display: none; }
+.p3-step {
   min-width: 0;
-  margin: 0 0 38px;
-  padding: 16px clamp(12px, 2.5vw, 20px) 18px;
-  border: 1px solid var(--fd-rule);
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--support-blue);
   border-radius: 12px;
-  background: var(--fd-surface);
+  background: var(--surface-card);
   box-shadow: var(--shadow-card);
 }
-/* Stage-to-stage connector (decoration, no text). Not drawn after the last stage (manual verification): from there only the ready branch continues. */
-.fwv-stage:not(:last-child)::after { content: ""; position: absolute; left: 50%; top: 100%; width: 2px; height: 32px; margin-left: -1px; background: var(--fd-conn); }
-.fwv-stage:not(:last-child)::before { content: ""; position: absolute; left: 50%; top: calc(100% + 24px); z-index: 1; margin-left: -6px; border: 6px solid transparent; border-top: 8px solid var(--fd-conn); border-bottom: 0; }
-.fwv-stage > h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin-bottom: 10px; font-size: 1.2rem; }
-.fwv-kicker { color: var(--fd-muted); font: 700 .72rem/1.2 var(--font-body); letter-spacing: .1em; text-transform: uppercase; }
-.fwv-intro { max-width: 70ch; margin-bottom: 12px; color: var(--fd-muted); }
+.p3-step--me { border-top-color: var(--copper); }
+.p3-step--both { border-top-color: var(--line-strong); }
+.p3-page .p3-step-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 10px; }
+.p3-step-count { color: var(--text-muted); font-size: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.p3-who {
+  padding: 2px 10px;
+  border: 1.5px solid var(--support-blue);
+  border-radius: 999px;
+  color: var(--support-blue);
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.p3-step--me .p3-who { border-color: var(--copper); color: var(--copper); }
+.p3-step--both .p3-who { border-color: var(--line-strong); color: var(--text); }
+.p3-step h3 { font-size: clamp(22px, 3vw, 28px); }
+.p3-page .p3-step-does { margin-top: 8px; color: var(--text-body); font-size: 18px; }
+.p3-page .p3-step-notes { display: grid; gap: 12px; margin-top: 18px; }
+@media (min-width: 640px) { .p3-page .p3-step-notes { grid-template-columns: 1fr 1fr; } }
+.p3-step-notes > div { min-width: 0; padding: 12px 14px; border-radius: 8px; background: var(--surface-tile); }
+.p3-step-notes .p3-note-if { border: 1.5px dashed var(--copper-line-strong); background: var(--copper-tint); }
+.p3-step-notes dt { margin-bottom: 4px; color: var(--text-muted); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.p3-note-if dt { color: var(--copper); }
+.p3-step-notes dd { color: var(--text); font-size: 16px; }
 
-.fwv-lanes { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 14px; }
-.fwv-lane { min-width: 0; padding: 12px 14px 14px; border: 1px solid var(--fd-rule); border-radius: 10px; background: var(--fd-bg); }
-.fwv-lane--auto { border-left: 5px solid var(--fd-ready); }
-.fwv-lane--manual { border: 2px dashed var(--fd-neutral); }
-.fwv-tag { display: inline-block; margin-bottom: 8px; padding: 3px 8px; border: 1px solid currentColor; border-radius: 4px; font: 700 .72rem/1.2 var(--font-body); letter-spacing: .08em; text-transform: uppercase; }
-.fwv-lane--auto .fwv-tag { background: var(--fd-ready-bg); color: var(--fd-ready); }
-.fwv-lane--manual .fwv-tag { background: var(--fd-surface-2); color: var(--fd-ink); }
-.fwv-sources { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; padding: 0; list-style: none; }
-.fwv-sources li { padding: 6px 10px; border: 1px solid var(--fd-neutral); border-radius: 999px; background: var(--fd-surface); font: 600 .85rem/1 var(--fd-mono); }
-.fwv-lane p + p { margin-top: 8px; }
-.fwv-lane p, .fwv-lane .fwv-out { font-size: .95rem; }
-.fwv-out { margin-top: 10px; padding: 8px 10px; border-left: 4px solid var(--fd-ready); border-radius: 6px; background: var(--fd-surface-2); }
-.fwv-out strong { font-family: var(--fd-mono); font-size: .9rem; }
+/* ---------- Which property is it? ---------- */
+.p3-pick { display: none; }
+html.js .p3-pick { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-bottom: 18px; padding: 4px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-tile); }
+.p3-pick-btn {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  color: var(--text-muted);
+  font: 600 16px/1.2 var(--font-body);
+  cursor: pointer;
+}
+.p3-pick-btn:hover { color: var(--text); }
+.p3-pick-btn[aria-pressed="true"] { border-color: var(--copper); background: var(--surface-card); color: var(--text); box-shadow: var(--shadow-card); }
 
-.fwv-callout { margin-top: 12px; padding: 10px 14px; border-left: 5px solid var(--fd-hold); border-radius: 8px; background: var(--fd-hold-bg); font-size: .95rem; }
-.fwv-callout strong { color: var(--fd-hold); }
-.fwv-return { margin-top: 10px; color: var(--fd-muted); font-size: .85rem; }
+.p3-cases { display: grid; gap: 28px; }
+html.js .p3-case:not([data-p3-current]) { display: none; }
+.p3-page .p3-case-title { margin-bottom: 10px; font-size: 20px; }
+/* With the case picker, the pressed button names the case; the heading stays for screen readers. */
+html.js .p3-case-title {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
 
-.fwv-decision { max-width: 560px; margin: 0 auto; padding: 12px 16px; border: 2px solid var(--fd-neutral); border-radius: 10px; background: var(--fd-surface-2); font-weight: 600; text-align: center; }
-.fwv-branches { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; padding-top: 34px; }
-/* Decision bracket: stem from the question to a rail above both branches (decoration, no text). */
-.fwv-branches::before { content: ""; position: absolute; top: 0; left: calc(25% - 4px); right: calc(25% - 4px); height: 18px; border: 2px solid var(--fd-conn); border-bottom: 0; }
-.fwv-branches::after { content: ""; position: absolute; top: -18px; left: 50%; width: 2px; height: 18px; margin-left: -1px; background: var(--fd-conn); }
-.fwv-branch { min-width: 0; padding: 14px; border-radius: 10px; background: var(--fd-bg); }
-.fwv-branch--ready { border: 2px solid var(--fd-ready); }
-.fwv-branch--hold { border: 2px dashed var(--fd-hold); }
-.fwv-branch > h4 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-bottom: 8px; font-size: 1.05rem; }
-.fwv-state { padding: 3px 8px; border: 1px solid currentColor; border-radius: 4px; font: 700 .72rem/1.2 var(--font-body); letter-spacing: .1em; text-transform: uppercase; }
-.fwv-state::before { margin-right: 5px; }
-.fwv-branch--ready .fwv-state { border-color: var(--fd-ready); background: var(--fd-ready); color: var(--fd-ready-ink); }
-.fwv-branch--ready .fwv-state::before { content: "\2713"; content: "\2713" / ""; }
-.fwv-branch--hold .fwv-state { border-style: dashed; border-color: var(--fd-hold); background: var(--fd-hold-bg); color: var(--fd-hold); }
-.fwv-branch--hold .fwv-state::before { content: "\23F8"; content: "\23F8" / ""; }
-.fwv-branch ul { margin: 8px 0 0; padding-left: 1.2em; font-size: .95rem; }
-.fwv-branch li + li { margin-top: 4px; }
-/* Ready-only connector to the upload node. The held branch has no counterpart. */
-.fwv-link { position: relative; display: block; width: 2px; height: 34px; margin: 12px auto; background: var(--fd-ready); }
-.fwv-link::after { content: ""; position: absolute; left: 50%; bottom: -2px; margin-left: -7px; border: 7px solid transparent; border-top: 9px solid var(--fd-ready); border-bottom: 0; }
-.fwv-node { padding: 10px 12px; border-radius: 8px; font-size: .95rem; }
-.fwv-node--upload { border: 2px solid var(--fd-ready); background: var(--fd-ready-bg); }
-.fwv-node--upload h5 { margin: 0 0 4px; font: 800 1rem/1.25 var(--font-display); }
-.fwv-node--upload .fwv-kicker { color: var(--fd-ready); }
-.fwv-node--hold { border: 1px dashed var(--fd-hold); background: var(--fd-hold-bg); }
-.fwv-node--hold + .fwv-node--hold { margin-top: 8px; }
-.fwv-node--return { margin-top: 8px; border: 2px dashed var(--fd-hold); background: var(--fd-surface); }
-.fwv-node--return::before { content: "\21BA\00a0"; content: "\21BA\00a0" / ""; color: var(--fd-hold); font-weight: 700; }
-.fwv-nolink { margin-top: 10px; color: var(--fd-muted); font-size: .85rem; font-style: italic; }
-
-.fwv-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 26px; }
-.fwv-split > div { min-width: 0; padding: 12px 14px; border: 1px solid var(--fd-rule); border-radius: 10px; background: var(--fd-surface); }
-.fwv-split h3 { margin-bottom: 6px; font-size: 1.05rem; }
-.fwv-split > div:last-child { border-style: dashed; background: var(--fd-surface-2); }
-.fwv-split p { color: var(--fd-muted); font-size: .95rem; }
-
-.fwv-text { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line-section); }
-.fwv-text summary { padding: 8px 0; cursor: pointer; font-weight: 600; }
-.fwv-text ol { margin: 8px 0 0; padding-left: 1.3em; font-size: .95rem; }
-.fwv-text li + li { margin-top: 6px; }
-.fwv-note { max-width: 90ch; margin-top: 14px; color: var(--fd-muted); font-size: .85rem; }
-
-/* ---------- B. Synthetic case-to-property matching comparison ---------- */
-.cpm h3 { margin: 1.7rem 0 .7rem; font-size: 1.2rem; }
-.cpm-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.cpm-tile { min-width: 0; padding: 12px 14px; border: 1px solid var(--fd-rule); border-top-width: 4px; border-radius: 10px; background: var(--fd-surface); }
-.cpm-tile--cases { border-top-color: var(--fd-neutral); }
-.cpm-tile--ready { border-top-color: var(--fd-ready); }
-.cpm-tile--held { border-top-color: var(--fd-hold); border-top-style: dashed; }
-.cpm-num { margin-right: 6px; font: 800 2.2rem/1 var(--font-display); }
-.cpm-tile-label { font-weight: 600; }
-.cpm-tile-sub { margin-top: 6px; color: var(--fd-muted); font-size: .82rem; }
-.cpm-sub { list-style: none; margin: 10px 0 0; padding: 8px 0 0; border-top: 1px solid var(--line-section); display: grid; gap: 4px; font-size: .9rem; }
-.cpm-sub .cpm-num { margin-right: 4px; font: 700 1.05rem/1 var(--font-body); }
-
-.cpm-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; counter-reset: s; }
-.cpm-steps li { counter-increment: s; min-width: 0; padding: 10px 12px 12px; border-top: 3px solid var(--fd-neutral); border-radius: 0 0 8px 8px; background: var(--fd-surface-2); font-size: .92rem; }
-.cpm-steps li::before { content: counter(s); display: inline-block; margin-bottom: 6px; color: var(--fd-muted); font: 700 .8rem/1 var(--fd-mono); }
-.cpm-steps strong { display: block; margin-bottom: 3px; font: 800 1rem/1.25 var(--font-display); }
-.cpm-rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
-.cpm-rules > div { min-width: 0; padding: 10px 14px; border: 1px solid var(--fd-rule); border-radius: 10px; background: var(--fd-surface); font-size: .92rem; }
-.cpm-rules > div:first-child { border: 2px solid var(--fd-ready); }
-.cpm-rules > div:last-child { border: 2px dashed var(--fd-hold); }
-.cpm-rules h4 { margin-bottom: 6px; color: var(--fd-muted); font: 700 .75rem/1.3 var(--font-body); letter-spacing: .08em; text-transform: uppercase; }
-.cpm-rules ul { margin: 0; padding-left: 1.2em; }
-
-.cpm-cases { display: grid; gap: 16px; }
-.cpm-case {
-  --c: var(--fd-ready);
-  --cbg: var(--fd-ready-bg);
+/* The two sources side by side (stacked on narrow screens). County records are blue when they agree, dashed copper when not. */
+.p3-page .p3-facts { display: grid; gap: 12px; }
+@media (min-width: 560px) { .p3-page .p3-facts { grid-template-columns: 1fr 1fr; } }
+.p3-fact {
   min-width: 0;
-  padding: 14px clamp(12px, 2.5vw, 18px) 16px;
-  border: 1px solid var(--fd-rule);
-  border-left: 6px solid var(--c);
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--line-strong);
   border-radius: 12px;
-  background: var(--fd-surface);
+  background: var(--surface-card);
   box-shadow: var(--shadow-card);
 }
-/* All three held outcomes share the dashed copper treatment; the reason is carried by the glyph and the visible label. */
-.cpm-case:is([data-state="held-conflict"], [data-state="held-missing"], [data-state="held-ambiguous"]) { --c: var(--fd-hold); --cbg: var(--fd-hold-bg); border-left-style: dashed; }
-.cpm-case-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 12px; }
-.cpm-case-head h4 { margin: 0; font: 700 1.05rem/1.2 var(--fd-mono); }
-.cpm-state { padding: 4px 9px; border: 1px solid var(--c); border-radius: 4px; background: var(--cbg); color: var(--c); font: 700 .76rem/1.2 var(--font-body); letter-spacing: .06em; text-transform: uppercase; }
-.cpm-case[data-state="ready"] .cpm-state { background: var(--fd-ready); color: var(--fd-ready-ink); }
-.cpm-case:is([data-state="held-conflict"], [data-state="held-missing"], [data-state="held-ambiguous"]) .cpm-state { border-style: dashed; }
-.cpm-state::before { margin-right: 6px; content: "\2713"; content: "\2713" / ""; }
-.cpm-case[data-state="held-conflict"] .cpm-state::before { content: "\2260"; content: "\2260" / ""; }
-.cpm-case[data-state="held-missing"] .cpm-state::before { content: "\2205"; content: "\2205" / ""; }
-.cpm-case[data-state="held-ambiguous"] .cpm-state::before { content: "\2248"; content: "\2248" / ""; }
-.cpm-evidence { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, .8fr); gap: 12px; }
-.cpm-panel { min-width: 0; padding: 10px 12px; border: 1px solid var(--fd-rule); border-radius: 8px; background: var(--fd-bg); }
-.cpm-panel--court { border-top: 3px solid var(--fd-ready); }
-.cpm-panel--prop { border-top: 3px solid var(--fd-muted); }
-.cpm-panel--access { border-top: 3px dotted var(--fd-neutral); }
-.cpm-panel h5 { margin: 0 0 6px; color: var(--fd-muted); font: 700 .72rem/1.3 var(--font-body); letter-spacing: .09em; text-transform: uppercase; }
-.cpm-kv { display: grid; gap: 6px; margin: 0; font-size: .92rem; }
-.cpm-kv dt { color: var(--fd-muted); font-size: .74rem; font-weight: 600; }
-.cpm-kv dd { margin: 0; font-family: var(--fd-mono); font-size: .88rem; overflow-wrap: anywhere; }
-.cpm-kv dd.cpm-plain { font-family: var(--font-body); font-size: .92rem; }
-.cpm-cand { list-style: none; display: grid; gap: 8px; margin: 8px 0 0; padding: 0; }
-.cpm-cand li { padding: 6px 8px; border: 1px solid var(--fd-rule); border-radius: 6px; background: var(--fd-surface); }
-.cpm-cand .cpm-kv { gap: 2px; }
-.cpm-count { font-size: .92rem; font-weight: 700; }
-.cpm-flag { display: inline-block; margin-top: 4px; padding: 2px 7px; border: 1px dashed var(--fd-hold); border-radius: 4px; background: var(--fd-hold-bg); color: var(--fd-hold); font: 700 .74rem/1.3 var(--font-body); }
-.cpm-flag::before { content: "\2260\00a0"; content: "\2260\00a0" / ""; }
-.cpm-note { margin-top: 4px; color: var(--fd-muted); font-size: .8rem; }
-.cpm-verdict { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
-.cpm-verdict > div { min-width: 0; padding: 10px 12px; border-radius: 8px; background: var(--fd-surface-2); font-size: .93rem; }
-.cpm-verdict > div.cpm-outcome { border: 1px solid var(--c); background: var(--cbg); }
-.cpm-case:is([data-state="held-conflict"], [data-state="held-missing"], [data-state="held-ambiguous"]) .cpm-verdict > div.cpm-outcome { border-style: dashed; }
-.cpm-verdict h5 { margin: 0 0 4px; color: var(--fd-muted); font: 700 .72rem/1.3 var(--font-body); letter-spacing: .09em; text-transform: uppercase; }
-.cpm-outcome p { font-weight: 600; }
-.cpm-foot { display: grid; gap: 8px; max-width: 90ch; margin-top: 18px; color: var(--fd-muted); font-size: .83rem; }
-.cpm-foot strong { color: var(--fd-ink); }
+.p3-fact dt { margin-bottom: 6px; color: var(--text-muted); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.p3-fact dd { color: var(--text); font-size: 19px; font-weight: 600; overflow-wrap: anywhere; }
+.p3-fact--agrees { border-top-color: var(--support-blue); }
+.p3-fact--differs { border: 1.5px dashed var(--copper-line-strong); border-top: 4px dashed var(--copper); background: var(--copper-tint); }
 
-/* ---------- Responsive (same structure as the standalone) ---------- */
-@media (max-width: 860px) {
-  .fwv-phases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .cpm-evidence { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .cpm-panel--access { grid-column: 1 / -1; }
-  .cpm-verdict, .cpm-steps { grid-template-columns: minmax(0, 1fr); }
+.p3-page .p3-result { max-width: 66ch; margin-top: 14px; padding: 12px 16px; border-left: 3px solid var(--support-blue); border-radius: 0 8px 8px 0; background: var(--surface-tile); color: var(--text); font-size: 17px; }
+.p3-page .p3-result--held { border-left-color: var(--copper); }
+.p3-result strong { font-weight: 700; }
+.p3-result--ready strong { color: var(--support-blue); }
+.p3-result--held strong { color: var(--copper); }
+
+/* ---------- Footer ---------- */
+.p3-pagefoot { margin-top: clamp(32px, 5vw, 48px); padding-top: 16px; border-top: 1px solid var(--line); color: var(--text-muted); font-size: 15px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.p3-tab, .p3-btn, .p3-stepnum, .p3-pick-btn) { transition: color .15s ease, background-color .15s ease, border-color .15s ease; }
 }
-@media (max-width: 700px) {
-  .fwv-lanes, .fwv-branches, .fwv-split { grid-template-columns: minmax(0, 1fr); }
-  .fwv-branches { margin-top: 14px; padding-top: 0; }
-  .fwv-branches::before, .fwv-branches::after { display: none; }
-  .fwv-branch--hold { margin-top: 2px; }
-}
-@media (max-width: 640px) {
-  .cpm-tiles, .cpm-rules, .cpm-evidence { grid-template-columns: minmax(0, 1fr); }
-  .cpm-panel--access { grid-column: auto; }
-}
-@media (max-width: 420px) {
-  .fwv-phases { grid-template-columns: minmax(0, 1fr); }
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 480px) {
+  .p3-tab { flex: 1 1 0; padding: 10px 8px; font-size: 16px; }
+  .p3-btn--quiet { margin-left: 0; padding-inline: 4px; }
+  html.js .p3-pick { display: grid; grid-template-columns: 1fr 1fr; }
+  .p3-pick-btn { padding: 8px 10px; }
+  .p3-fact dd { font-size: 18px; }
 }
