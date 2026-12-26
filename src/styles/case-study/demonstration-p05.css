@@ -1,124 +1,212 @@
-/* P05 demonstration. All colours and typography use the shared site tokens. */
-.p5-shell {
-  max-width: 52rem;
-  padding-block: 24px 80px;
-  color: var(--text);
-  font-size: 16px;
-  line-height: 1.55;
-}
+/* Project 05 (Daily Workflow Tracker) demonstration page (p5- prefix; imported by that route only). Same design as the
+   Project 01 to 04 demonstrations (demonstration.css, demonstration-p02.css to demonstration-p04.css), kept as a separate
+   sheet so those pages' built output stays unchanged. Colour, type, focus and shadows come from the shared homepage
+   tokens, so the page follows the site theme (light/dark). Behaviour: scripts/p05-demonstration.ts.
 
-.p5-shell :is(a, button, input, summary):focus-visible {
-  outline: 2px solid var(--copper);
-  outline-offset: 4px;
-}
+   States (see P05Demonstration.astro):
+   - no JavaScript: everything shown (all seven steps, the checklist in its starting state with the boxes locked), no
+     tabs, step controls or reset button;
+   - html.js: two tabs (one example at a time), the step controls, a working checklist and the reset button.
+   A task still to do has a copper bar on its left; a ticked task is quieter. The tick itself also shows the state.
+   Nothing animates by itself; the only transitions are short colour changes on hover, and none with reduced motion. */
 
-.p5-checklist { margin-top: 24px; min-width: 0; overflow-wrap: break-word; }
-.p5-checklist :where(p, h1, h2, h3, ul) { margin: 0; }
-.p5-checklist :is(h1, h2, h3) {
-  font-family: var(--font-display);
-  font-weight: 800;
-  line-height: 1.25;
-  overflow-wrap: anywhere;
-}
+.p5-shell { padding-block: 24px 80px; font-family: var(--font-body); font-size: 16px; line-height: 1.55; color: var(--text); }
+.p5-shell :is(a, button, input, [tabindex="0"]):focus-visible { outline: 2px solid var(--copper); outline-offset: 4px; }
 
-.p5-eyebrow {
-  color: var(--copper);
-  font-size: .78rem;
-  font-weight: 600;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  margin-bottom: .6rem;
-}
+/* One centred column (56rem) for the return links and the demonstration, so wide screens have no empty side. */
+.p5-shell > * { max-width: 56rem; margin-inline: auto; }
 
-.p5-banner {
+.p5-return { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.p5-return--end { margin-top: clamp(40px, 6vw, 64px); padding-top: 28px; border-top: 1px solid var(--line-section); }
+
+.p5-page { margin-top: 24px; }
+.p5-page :is(h1, h2, h3) { margin: 0; font-family: var(--font-display); font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
+.p5-page :is(p, ol, ul, dl, dd) { margin: 0; }
+
+/* ---------- Masthead ---------- */
+.p5-masthead { margin-bottom: clamp(24px, 4vw, 36px); }
+.p5-page .p5-badge {
   display: inline-block;
-  margin-bottom: 1rem;
-  padding: .3rem .7rem;
+  margin-bottom: 14px;
+  padding: 4px 11px;
   border: 2px dashed var(--support-blue);
-  border-radius: .4rem;
-  background: var(--surface-card);
+  border-radius: 6px;
   color: var(--support-blue);
+  font-size: 14px;
   font-weight: 600;
-  font-size: .88rem;
 }
+.p5-masthead h1 { font-size: clamp(30px, 4.6vw, 44px); }
 
-.p5-checklist h1 { font-size: clamp(1.7rem, 4.5vw, 2.6rem); max-width: 24ch; }
-.p5-lede { margin-top: .9rem; color: var(--text-muted); font-size: 1.125rem; }
-.p5-notice {
-  margin-top: 1rem;
-  border-left: 2px solid var(--support-blue);
-  background: var(--surface-card);
-  color: var(--text-muted);
-  padding: .75rem 1rem;
-  font-size: .95rem;
-}
-.p5-notice p + p { margin-top: .6rem; }
-
-.p5-checklist h2 { margin: 2rem 0 .75rem; font-size: 1.5rem; }
-.p5-progress {
-  padding: 1rem;
-  background: var(--surface-card);
-  border: 1px solid var(--line);
-  border-radius: .5rem;
-}
-.p5-summary { color: var(--text); font-weight: 600; margin-bottom: .6rem; }
-.p5-progress progress {
-  display: block;
-  width: 100%;
-  height: .75rem;
+/* ---------- Tabs (with JavaScript) ---------- */
+.p5-tabs { display: none; }
+html.js .p5-tabs { display: flex; gap: 4px; margin-bottom: 24px; border-bottom: 1px solid var(--line); }
+.p5-tab {
+  flex: 0 1 auto;
+  min-height: 48px;
+  margin-bottom: -1px;
+  padding: 10px 16px;
   border: 0;
-  border-radius: .4rem;
-  overflow: hidden;
-  accent-color: var(--copper);
-  background: var(--surface-tile);
-}
-.p5-progress progress::-webkit-progress-bar { background: var(--surface-tile); }
-.p5-progress progress::-webkit-progress-value { background: var(--copper); }
-.p5-progress progress::-moz-progress-bar { background: var(--copper); }
-
-.p5-group { margin-top: 1.5rem; }
-.p5-group h3 { font-size: 1.12rem; margin-bottom: .65rem; }
-.p5-tasks { list-style: none; padding: 0; display: grid; gap: .65rem; }
-.p5-task {
-  min-width: 0;
-  padding: .85rem 1rem;
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--line-strong);
-  border-radius: .45rem;
-  background: var(--surface-card);
-}
-.p5-task[data-done="true"] {
-  border-left-color: var(--copper);
-  background: color-mix(in srgb, var(--copper) 8%, var(--surface-card));
-}
-.p5-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .35rem 1rem; }
-.p5-label { display: flex; align-items: center; gap: .65rem; min-width: 0; cursor: pointer; font-weight: 600; }
-.p5-label input {
-  flex: 0 0 auto;
-  width: 1.2rem;
-  height: 1.2rem;
-  margin: 0;
-  accent-color: var(--copper);
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--text-muted);
+  font: 600 17px/1.3 var(--font-body);
   cursor: pointer;
 }
+.p5-tab:hover { color: var(--text); }
+.p5-tab[aria-selected="true"] { border-bottom-color: var(--copper); color: var(--text); }
+html.js [data-p5-panel]:not([data-p5-active]) { display: none; }
+/* With tabs, the tab names the panel; the heading stays for screen-reader navigation. Without JavaScript it is shown. */
+html.js .p5-demo-title {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- Examples ---------- */
+.p5-demo + .p5-demo { margin-top: clamp(40px, 6vw, 64px); }
+html.js .p5-demo + .p5-demo { margin-top: 0; }
+.p5-page .p5-demo-title { margin-bottom: 12px; font-size: clamp(24px, 3.2vw, 30px); }
+.p5-page .p5-intro { max-width: 62ch; margin-bottom: 20px; color: var(--text-muted); font-size: 18px; }
+
+/* Buttons */
+.p5-btn {
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--surface-card);
+  color: var(--text);
+  font: 600 16px/1.2 var(--font-body);
+  cursor: pointer;
+}
+.p5-btn:hover { border-color: var(--copper); }
+.p5-btn--primary { border-color: var(--copper); background: var(--copper); color: var(--on-copper); }
+.p5-btn--primary:hover { background: var(--copper-hover); border-color: var(--copper-hover); }
+.p5-btn--quiet { margin-left: auto; border-color: transparent; background: none; color: var(--copper); text-decoration: underline; text-underline-offset: 4px; }
+.p5-btn--quiet:hover { border-color: transparent; text-decoration-thickness: 2px; }
+.p5-btn[aria-disabled="true"] { opacity: .45; cursor: default; }
+.p5-btn[aria-disabled="true"]:hover { border-color: var(--line-strong); }
+.p5-btn--primary[aria-disabled="true"]:hover { border-color: var(--copper); background: var(--copper); }
+
+/* ---------- A shift's journey ---------- */
+.p5-stepper-top, .p5-stepper-nav { display: none; }
+html.js .p5-stepper-top { display: block; margin-bottom: 16px; }
+html.js .p5-stepper-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
+html.js [data-p5-steps="all"] .p5-stepper-top,
+html.js [data-p5-steps="all"] .p5-stepper-nav > :not([data-p5-all]) { display: none; }
+
+/* Number row: seven buttons on a thin line, always one row (they shrink on narrow screens, never below 28px). */
+.p5-stepnums {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  max-width: 30rem;
+  padding: 0;
+  list-style: none;
+}
+.p5-stepnums::before { content: ""; position: absolute; top: 50%; left: 6%; right: 6%; height: 2px; background: var(--line); }
+.p5-stepnums li { display: flex; justify-content: center; }
+.p5-stepnum {
+  position: relative;
+  width: 100%;
+  min-width: 28px;
+  max-width: 44px;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1.5px solid var(--copper);
+  border-radius: 50%;
+  background: var(--surface-card);
+  color: var(--text);
+  font: 700 15px/1 var(--font-body);
+  cursor: pointer;
+}
+.p5-stepnum:hover { background: var(--copper-tint); }
+.p5-stepnum[aria-current="step"] { background: var(--copper); color: var(--on-copper); }
+
+/* Who does the step: me (copper) or the sheet (blue). The pill names it too, so colour is not needed. */
+.p5-steps { display: grid; gap: 16px; padding: 0; list-style: none; }
+html.js [data-p5-steps="one"] .p5-step:not([data-p5-current]) { display: none; }
+.p5-step {
+  min-width: 0;
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--support-blue);
+  border-radius: 12px;
+  background: var(--surface-card);
+  box-shadow: var(--shadow-card);
+}
+.p5-step--me { border-top-color: var(--copper); }
+.p5-page .p5-step-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 10px; }
+.p5-step-count { color: var(--text-muted); font-size: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.p5-who {
+  padding: 2px 10px;
+  border: 1.5px solid var(--support-blue);
+  border-radius: 999px;
+  color: var(--support-blue);
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.p5-step--me .p5-who { border-color: var(--copper); color: var(--copper); }
+.p5-step h3 { font-size: clamp(22px, 3vw, 28px); }
+.p5-page .p5-step-does { margin-top: 8px; color: var(--text-body); font-size: 18px; }
+.p5-page .p5-step-notes { display: grid; gap: 12px; margin-top: 18px; }
+@media (min-width: 640px) { .p5-page .p5-step-notes { grid-template-columns: 1fr 1fr; } }
+.p5-step-notes > div { min-width: 0; padding: 12px 14px; border-radius: 8px; background: var(--surface-tile); }
+.p5-step-notes .p5-note-know { border: 1.5px dashed var(--copper-line-strong); background: var(--copper-tint); }
+.p5-step-notes dt { margin-bottom: 4px; color: var(--text-muted); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.p5-note-know dt { color: var(--copper); }
+.p5-step-notes dd { color: var(--text); font-size: 16px; }
+
+/* ---------- Try the checklist ---------- */
+.p5-card {
+  max-width: 40rem;
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-card);
+  box-shadow: var(--shadow-card);
+}
+
+/* Progress: the sentence carries the count; the bar only repeats it visually (aria-hidden). No transition. */
+.p5-progress { margin-bottom: 22px; }
+.p5-page .p5-count { margin-bottom: 8px; color: var(--text); font-size: 18px; font-weight: 600; }
+.p5-bar { height: 10px; overflow: hidden; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-tile); }
+.p5-bar span { display: block; height: 100%; background: var(--copper); }
+
+.p5-group + .p5-group { margin-top: 22px; }
+.p5-page .p5-group-title { margin-bottom: 10px; font-size: 18px; }
+.p5-tasks { display: grid; gap: 8px; padding: 0; list-style: none; }
+.p5-task {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--copper);
+  border-radius: 8px;
+  background: var(--surface-card);
+}
+.p5-task[data-p5-done="true"] { border-left-color: var(--line); background: var(--surface-tile); }
+.p5-label { display: flex; align-items: flex-start; gap: 12px; min-height: 44px; padding: 12px 14px; cursor: pointer; }
+.p5-label input { flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--copper); cursor: pointer; }
 .p5-label input:disabled { cursor: default; }
-.p5-task[data-done="true"] .p5-task-name { text-decoration: line-through; }
-.p5-meta { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; color: var(--text-muted); font-size: .85rem; }
-.p5-status { font-weight: 600; color: var(--text-muted); }
-.p5-task[data-done="true"] .p5-status { color: var(--copper); }
-.p5-task details { margin-top: .45rem; }
-.p5-task summary { width: fit-content; cursor: pointer; color: var(--support-blue); font-size: .92rem; font-weight: 600; }
-.p5-note { margin-top: .5rem; padding: .6rem .75rem; background: var(--surface-tile); color: var(--text-body); font-size: .92rem; }
-.p5-note span { display: block; color: var(--text-muted); font-size: .8rem; font-weight: 600; }
+html:not(.js) .p5-label { cursor: default; }
+.p5-task-text { display: grid; gap: 2px; min-width: 0; }
+.p5-task-name { color: var(--text); font-size: 17px; font-weight: 600; overflow-wrap: anywhere; }
+.p5-task-note { color: var(--text-muted); font-size: 15px; }
+.p5-task[data-p5-done="true"] .p5-task-name { color: var(--text-muted); }
 
-.p5-reset { margin-top: 1.5rem; }
-.p5-reset button { border: 0; min-height: 44px; font-family: var(--font-body); font-size: 1rem; cursor: pointer; }
-.p5-reset p, .p5-foot { color: var(--text-muted); font-size: .92rem; margin-top: .65rem; }
-.p5-foot { margin-top: 1.5rem; padding-top: .85rem; border-top: 1px solid var(--line-section); }
-.p5-return-end { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line-section); }
+.p5-reset { display: none; }
+html.js .p5-reset { display: block; margin-top: 22px; }
 
+/* ---------- Footer ---------- */
+.p5-pagefoot { margin-top: clamp(32px, 5vw, 48px); padding-top: 16px; border-top: 1px solid var(--line); color: var(--text-muted); font-size: 15px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.p5-tab, .p5-btn, .p5-stepnum) { transition: color .15s ease, background-color .15s ease, border-color .15s ease; }
+}
+
+/* ---------- Narrow screens ---------- */
 @media (max-width: 480px) {
-  .p5-task { padding: .75rem; }
-  .p5-row { align-items: flex-start; flex-direction: column; }
-  .p5-meta, .p5-task details { margin-left: 1.85rem; }
+  .p5-tab { flex: 1 1 0; padding: 10px 8px; font-size: 16px; }
+  .p5-btn--quiet { margin-left: 0; padding-inline: 4px; }
+  .p5-card { padding: 16px 14px; }
+  .p5-label { padding: 12px; }
 }

@@ -4,17 +4,19 @@ import P05Demonstration from '../../../components/demonstrations/P05Demonstratio
 import { p05, p05DemonstrationPath } from '../../../data/case-studies/p05';
 import '../../../styles/case-study/demonstration-p05.css';
 
+// Description: approved wording for the redesigned two-example page.
 const title = `${p05.titleText} — Interactive Checklist Demonstration | Mark Anthony Nene`;
-const description = p05.demonstration!.text;
+const description =
+  'Two made-up examples of how I organize my shift: a seven-step journey through my checklist, and a sample checklist you can try.';
 ---
 
 <CaseStudyLayout title={title} description={description} path={p05DemonstrationPath}>
   <div class="cs-wrap p5-shell">
-    <nav aria-label="Return navigation">
+    <nav class="p5-return" aria-label="Return navigation">
       <a class="cs-back" href={p05.path}><span aria-hidden="true">←</span> Back to Case Study</a>
     </nav>
     <P05Demonstration />
-    <nav class="p5-return-end" aria-label="Return to case study">
+    <nav class="p5-return p5-return--end" aria-label="Return to case study">
       <a class="cs-secondary" href={p05.path}><span aria-hidden="true">←</span> Back to Case Study</a>
     </nav>
   </div>

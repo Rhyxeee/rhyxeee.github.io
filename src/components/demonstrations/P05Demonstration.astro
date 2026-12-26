@@ -1,77 +1,138 @@
 ---
-// Native adaptation of the accepted standalone P05 fixture. All task content is fictional.
-const groups = [
+// Project 05 (Daily Workflow Tracker) demonstration: two made-up examples of how I organize my shift. Same design as the
+// Project 01 to 04 demonstrations. Styling: styles/case-study/demonstration-p05.css (p5- prefix, shared tokens).
+// Behaviour: scripts/p05-demonstration.ts. The accepted standalone
+// (src/demonstrations/p05/personal-workflow-tracker-demonstration.html) is kept unchanged as a record; this page no longer
+// mirrors it. The checklist tasks are a shortened version of that standalone's made-up tasks.
+//
+// Two tabs show one example at a time (#checklist in the URL opens the second). Progressive enhancement: without
+// JavaScript everything is shown (both examples, all seven steps, the checklist in its starting state with the boxes
+// locked), and the tabs, step controls and reset button are hidden. The site's head script adds html.js, so the CSS shows
+// the interactive state from the first paint. Nothing moves by itself and nothing is saved: every change follows a click
+// or key press, and reloading restores the start.
+
+interface Step { who: string; whoKind: 'me' | 'sheet'; title: string; does: string; why: string; know: string }
+const steps: Step[] = [
+  { who: 'Me', whoKind: 'me', title: 'Start the shift', does: 'I open a fresh checklist.', why: "I can see the shift's recurring work in one place.", know: 'Nothing is ticked yet.' },
+  { who: 'The sheet', whoKind: 'sheet', title: 'Group the tasks', does: 'The recurring tasks sit in groups.', why: 'Related work is easier to follow.', know: 'The groups keep the list short to scan.' },
+  { who: 'Me', whoKind: 'me', title: 'Open the guide', does: 'I check the note or link beside a task.', why: 'The procedure is where I need it.', know: "I don't have to search elsewhere." },
+  { who: 'Me', whoKind: 'me', title: 'Tick off work', does: "I tick each task when it's done.", why: 'I can see my progress.', know: "A tick is my own record, not someone else's check." },
+  { who: 'The sheet', whoKind: 'sheet', title: "See what's left", does: 'Unfinished tasks stand out.', why: 'Nothing gets lost in a long list.', know: 'They stay visible until I finish them.' },
+  { who: 'Me', whoKind: 'me', title: 'Finish the list', does: 'I complete the last task.', why: 'The recurring work is covered.', know: 'Work outside the list still needs attention.' },
+  { who: 'Me', whoKind: 'me', title: 'Reset', does: 'One button clears the ticks for the next shift.', why: 'The same list is ready again.', know: 'Tasks and notes stay.' },
+];
+
+interface Task { name: string; note: string; ticked: boolean }
+const groups: { name: string; tasks: Task[] }[] = [
   {
-    id: 'p5-collection',
-    name: 'Collection & review',
+    name: 'Collection and review',
     tasks: [
-      { id: 'DEMO-T01', name: 'Collect sample records', reference: 'Procedure A', note: 'Gather the fictional sample records for this exercise.', initial: true },
-      { id: 'DEMO-T02', name: 'Review collected information', reference: 'Procedure B', note: 'Compare the sample fields with the supplied fictional reference.', initial: true },
-      { id: 'DEMO-T03', name: 'Investigate discrepancies', reference: 'Procedure C', note: 'Flag inconsistent sample values for follow-up.', initial: false },
+      { name: 'Collect sample records', note: 'Gather the made-up records.', ticked: true },
+      { name: 'Review collected information', note: 'Compare them with the sample reference.', ticked: true },
+      { name: 'Investigate discrepancies', note: "Flag anything that doesn't match.", ticked: false },
     ],
   },
   {
-    id: 'p5-preparation',
-    name: 'Preparation & monitoring',
+    name: 'Preparation and monitoring',
     tasks: [
-      { id: 'DEMO-T04', name: 'Prepare reviewed records', reference: 'Procedure D', note: 'Organize only the reviewed sample records for the next step.', initial: false },
-      { id: 'DEMO-T05', name: 'Review daily submissions', reference: 'Procedure E', note: 'Check whether the illustrative daily entries were submitted.', initial: false },
+      { name: 'Prepare reviewed records', note: 'Organize only the reviewed records.', ticked: false },
+      { name: 'Review daily submissions', note: "Check that today's entries are in.", ticked: false },
     ],
   },
 ];
+const allTasks = groups.flatMap((g) => g.tasks);
+const total = allTasks.length;
+const done = allTasks.filter((t) => t.ticked).length;
+// Same wording as the script uses after each change (scripts/p05-demonstration.ts).
+const summary = done === total ? `All ${total} done.` : `${done} of ${total} done, ${total - done} left.`;
 ---
 
-<section class="p5-checklist" data-p05-checklist aria-labelledby="p5-title">
-  <p class="p5-eyebrow">Project 05 · Synthetic Demonstration</p>
-  <p class="p5-banner">Synthetic example — for demonstration only</p>
-  <h1 id="p5-title">Personal Daily Workflow Tracker</h1>
-  <p class="p5-lede">A grouped daily checklist with completion tracking and a manual reset for reuse.</p>
-  <div class="p5-notice">
-    <p><strong>This is an interactive browser recreation, not the original Google Sheets workbook or Apps Script.</strong> Every task, procedure reference and note is fictional.</p>
-    <p>The reset demonstrates the concept only. The original manually activated Google Apps Script reset's runtime, binding and authorization remain independently unverified.</p>
-  </div>
-  <noscript>
-    <p class="p5-notice"><strong>JavaScript is turned off.</strong> Progress tracking and reset require JavaScript. The locked checklist shows the sample starting state (2 of 5 complete, 40%, 3 outstanding).</p>
-  </noscript>
+<div class="p5-page" data-p5-root>
+  <header class="p5-masthead">
+    <p class="p5-badge">Synthetic example — for demonstration only</p>
+    <h1>Two examples of how I organize my shift</h1>
+  </header>
 
-  <h2>Daily checklist</h2>
-  <div class="p5-progress" data-p5-progress hidden>
-    <p class="p5-summary" data-p5-summary role="status" aria-live="polite" aria-atomic="true"></p>
-    <progress data-p5-meter max="5" value="2" aria-label="Checklist completion">40%</progress>
+  <div class="p5-tabs" role="tablist" aria-label="Examples" data-p5-tablist>
+    <button class="p5-tab" type="button" role="tab" id="p5-tab-journey" aria-controls="journey" aria-selected="true">A shift's journey</button>
+    <button class="p5-tab" type="button" role="tab" id="p5-tab-checklist" aria-controls="checklist" aria-selected="false" tabindex="-1">Try the checklist</button>
   </div>
 
-  {groups.map((group) => (
-    <section class="p5-group" aria-labelledby={group.id}>
-      <h3 id={group.id}>{group.name}</h3>
-      <ul class="p5-tasks">
-        {group.tasks.map((task) => (
-          <li class="p5-task" data-task={task.id} data-done={String(task.initial)}>
-            <div class="p5-row">
-              <label class="p5-label">
-                <input type="checkbox" checked={task.initial} disabled autocomplete="off" data-initial={String(task.initial)} aria-describedby={`p5-id-${task.id}`} />
-                <span class="p5-task-name">{task.name}</span>
-              </label>
-              <div class="p5-meta">
-                <span class="p5-task-id" id={`p5-id-${task.id}`}>{task.id}</span>
-                <span class="p5-status" aria-hidden="true">{task.initial ? 'Done' : 'Outstanding'}</span>
-              </div>
-            </div>
-            <details>
-              <summary>{task.reference}</summary>
-              <p class="p5-note"><span>Fictional note</span>{task.note}</p>
-            </details>
+  <section class="p5-demo" id="journey" aria-labelledby="journey-h" data-p5-panel data-p5-active data-p5-steps="one">
+    <h2 class="p5-demo-title" id="journey-h">A shift's journey</h2>
+
+    <div class="p5-stepper-top">
+      <ol class="p5-stepnums" aria-label="Steps">
+        {steps.map((s, i) => (
+          <li>
+            <button class="p5-stepnum" type="button" data-p5-goto={i + 1} aria-controls={`p5-step-${i + 1}`} aria-label={`Step ${i + 1}: ${s.title}`} aria-current={i === 0 ? 'step' : undefined}>{i + 1}</button>
           </li>
         ))}
-      </ul>
-    </section>
-  ))}
-  <div class="p5-reset" data-p5-controls hidden>
-    <button class="action" type="button" data-p5-reset aria-describedby="p5-reset-hint">Reset completion</button>
-    <p id="p5-reset-hint">Manual only. Unchecks all five tasks and preserves the task names, groups, references and notes. You can tick tasks again afterwards.</p>
-  </div>
-  <p class="p5-foot">Nothing is saved. Reloading this page restores the sample start (2 of 5 complete).</p>
-</section>
+      </ol>
+    </div>
+
+    <ol class="p5-steps">
+      {steps.map((s, i) => (
+        <li class={`p5-step p5-step--${s.whoKind}`} id={`p5-step-${i + 1}`} data-p5-step={i + 1} data-p5-current={i === 0 ? '' : undefined}>
+          <p class="p5-step-meta"><span class="p5-step-count">Step {i + 1} of {steps.length}</span><span class="p5-who">{s.who}</span></p>
+          <h3>{s.title}</h3>
+          <p class="p5-step-does">{s.does}</p>
+          <dl class="p5-step-notes">
+            <div class="p5-note-why"><dt>Why it matters</dt><dd>{s.why}</dd></div>
+            <div class="p5-note-know"><dt>Good to know</dt><dd>{s.know}</dd></div>
+          </dl>
+        </li>
+      ))}
+    </ol>
+
+    <div class="p5-stepper-nav">
+      <button class="p5-btn" type="button" data-p5-back aria-controls="journey" aria-disabled="true">Back</button>
+      <button class="p5-btn p5-btn--primary" type="button" data-p5-next aria-controls="journey">Next</button>
+      <button class="p5-btn p5-btn--quiet" type="button" data-p5-all aria-controls="journey">Read all steps</button>
+    </div>
+    <p class="visually-hidden" aria-live="polite" data-p5-step-status></p>
+  </section>
+
+  <section class="p5-demo" id="checklist" aria-labelledby="checklist-h" data-p5-panel>
+    <h2 class="p5-demo-title" id="checklist-h">Try the checklist</h2>
+    <p class="p5-intro">Tick the tasks, then reset for the next shift.</p>
+
+    <div class="p5-card" data-p5-checklist>
+      <div class="p5-progress">
+        <p class="p5-count" aria-live="polite" data-p5-summary>{summary}</p>
+        <div class="p5-bar" aria-hidden="true"><span data-p5-bar style={`width: ${Math.round((done / total) * 100)}%`}></span></div>
+      </div>
+
+      {groups.map((g, gi) => (
+        <div class="p5-group" role="group" aria-labelledby={`p5-group-${gi + 1}`}>
+          <h3 class="p5-group-title" id={`p5-group-${gi + 1}`}>{g.name}</h3>
+          <ul class="p5-tasks">
+            {g.tasks.map((t) => (
+              <li class="p5-task" data-p5-task data-p5-done={t.ticked ? 'true' : 'false'}>
+                <label class="p5-label">
+                  <input type="checkbox" checked={t.ticked} disabled autocomplete="off" data-p5-initial={t.ticked ? 'true' : 'false'} aria-describedby={`p5-note-${allTasks.indexOf(t) + 1}`} />
+                  <span class="p5-task-text">
+                    <span class="p5-task-name">{t.name}</span>
+                    <span class="p5-task-note" id={`p5-note-${allTasks.indexOf(t) + 1}`}>{t.note}</span>
+                  </span>
+                </label>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+
+      <div class="p5-reset">
+        <button class="p5-btn" type="button" data-p5-reset>Reset for next shift</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="p5-pagefoot">
+    <p>A browser copy with made-up tasks, not my real Google Sheet.</p>
+  </footer>
+</div>
 
 <script>
-  import '../../scripts/p05-checklist';
+  import '../../scripts/p05-demonstration';
 </script>

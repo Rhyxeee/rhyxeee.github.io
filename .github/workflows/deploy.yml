@@ -56,7 +56,7 @@ jobs:
           test -f dist/images/home/man-hero-portrait.webp
           test -f dist/Mark_Anthony_Nene_Resume.pdf
           test "$(find dist -type f -name '*.html' | wc -l)" -eq 25
-          test "$(find dist -type f | wc -l)" -eq 63
+          test "$(find dist -type f | wc -l)" -eq 64
           test -z "$(find dist -type l -print -quit)"
           test -f dist/.gitkeep
           test ! -s dist/.gitkeep
