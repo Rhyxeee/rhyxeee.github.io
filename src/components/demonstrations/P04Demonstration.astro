@@ -1,89 +1,136 @@
 ---
-// Native Astro adaptation of the accepted standalone demonstration (src/demonstrations/p04/kpi-tracker-demonstration.html,
-// kept byte-identical). Generated from it (scripts/make_p04_demo_component.py in the evidence folder); content, structure, ids, aria,
-// data- attributes, kt- classes, table values and disclosures are unchanged. The only changes are the approved ones: the eyebrow, the
-// scope note, and the footer (the workbook filename is removed because the workbook is not published). The scoped <style> block is not
-// carried over; the page title / meta description are set in the route.
-// Styling: styles/case-study/demonstration-p04.css (shared tokens; the site theme controls it).
+// Project 04 (KPI) demonstration: two made-up examples of how weekly KPIs are tracked. Same design as the Project 01 (CRM),
+// 02 (Probate) and 03 (Foreclosure) demonstrations. Styling: styles/case-study/demonstration-p04.css (p4- prefix, shared
+// tokens). Behaviour: scripts/p04-demonstration.ts. The accepted standalone
+// (src/demonstrations/p04/kpi-tracker-demonstration.html) is kept unchanged as a record; this page no longer mirrors it.
+// The day tables use the same made-up counts as that standalone (Dec 1, Dec 7 and Dec 8 columns).
+//
+// Two tabs show one example at a time (#blank in the URL opens the second). Progressive enhancement: without
+// JavaScript everything is shown (both examples, all seven steps, all three days with their results) and the tabs and
+// pickers are hidden. The site's head script adds html.js, so the CSS shows the interactive state from the first paint.
+// Nothing moves by itself: every change follows a click or key press.
+
+interface Step { who: string; whoKind: 'me' | 'caller' | 'sheet'; title: string; does: string; why: string; know: string }
+const steps: Step[] = [
+  { who: 'Me', whoKind: 'me', title: 'Record collections', does: 'I enter the daily counts by county.', why: 'Every summary is built from these entries.', know: 'A day with nothing is entered as 0, not left blank.' },
+  { who: 'Caller', whoKind: 'caller', title: 'Record calls', does: 'The caller logs their own activity.', why: 'The team sees calls as well as collections.', know: 'A missing day is caught on Friday.' },
+  { who: 'The sheet', whoKind: 'sheet', title: 'Formulas add up', does: 'Totals are calculated by formulas.', why: 'Nobody has to add them by hand.', know: 'A total is only as complete as its entries.' },
+  { who: 'The sheet', whoKind: 'sheet', title: 'Summaries', does: 'Weekly, monthly and year-to-date views update. I worked with management to organize them.', why: 'Management can see each period quickly.', know: "A period with blanks isn't final." },
+  { who: 'Me', whoKind: 'me', title: 'Friday check', does: 'I check that every required entry is in.', why: 'Reports need complete entries.', know: "This checks that entries exist, not that they're accurate." },
+  { who: 'Me', whoKind: 'me', title: 'Remind the caller', does: 'If something is missing, I message the caller in our group chat.', why: "The caller knows what's still needed.", know: "The entry stays blank until it's filled in." },
+  { who: 'Me', whoKind: 'me', title: 'Week complete', does: 'Every required entry is recorded.', why: "The week's summary is ready.", know: "Complete doesn't mean verified." },
+];
+
+// null is a blank: nobody entered it. 0 is an entry that means "none today".
+type Count = number | null;
+interface Day { label: string; datetime: string; rows: [county: string, probate: Count, foreclosure: Count][]; complete: boolean; result: string }
+const days: Day[] = [
+  {
+    label: 'Tue Dec 1', datetime: '2026-12-01',
+    rows: [['County A', 3, 1], ['County B', 4, 2], ['County C', 2, null], ['County D', 0, 1]],
+    complete: false, result: '7 of 8 entries are in, with a total of 13 so far. The blank gets a reminder.',
+  },
+  {
+    label: 'Mon Dec 7', datetime: '2026-12-07',
+    rows: [['County A', 2, 3], ['County B', null, 1], ['County C', 1, 0], ['County D', 2, 2]],
+    complete: false, result: '7 of 8 entries are in, with a total of 11 so far. The blank gets a reminder.',
+  },
+  {
+    label: 'Tue Dec 8', datetime: '2026-12-08',
+    rows: [['County A', 0, 1], ['County B', 3, 2], ['County C', 2, 3], ['County D', 1, 0]],
+    complete: true, result: '8 of 8 entries are in, with a total of 12. The zeros count as entered.',
+  },
+];
 ---
 
-<div class="p4-page">
-<section class="kt" aria-labelledby="kt-title">
-<div class="kt-wrap">
-<p class="kt-eyebrow">Project 04 · Synthetic Demonstration</p>
-<p class="kt-banner">Synthetic example — for demonstration only</p>
-<h1 id="kt-title">KPI Tracking &amp; Reporting Improvements</h1>
-<p class="kt-lede">A small, fictional illustration of a collection-reporting workflow: counts are typed in by hand, summaries are calculated by formulas, and a completeness check shows what has not yet been submitted. Fictional counties, invented numbers, no real data.</p>
-<p class="kt-scope">This demonstration uses fictional collection data, not actual employer records or performance results. Caller-activity reporting is not included.</p>
+<div class="p4-page" data-p4-root>
+  <header class="p4-masthead">
+    <p class="p4-badge">Synthetic example — for demonstration only</p>
+    <h1>Two examples of how I track weekly KPIs</h1>
+  </header>
 
-<ol class="kt-steps" aria-label="Workflow">
-<li><strong>Enter counts manually</strong>Daily entries by county and category go into the input grid.</li>
-<li><strong>Formula-driven summaries</strong>Recorded subtotals by week, calendar month and category are calculated.</li>
-<li><strong>Review submission completeness</strong>An illustrative Friday check shows missing entries by day and period.</li>
-</ol>
+  <div class="p4-tabs" role="tablist" aria-label="Examples" data-p4-tablist>
+    <button class="p4-tab" type="button" role="tab" id="p4-tab-journey" aria-controls="journey" aria-selected="true">A week's journey</button>
+    <button class="p4-tab" type="button" role="tab" id="p4-tab-blank" aria-controls="blank" aria-selected="false" tabindex="-1">Blank is not zero</button>
+  </div>
 
-<div class="kt-stats" role="group" aria-label="Headline figures from the baseline fixture">
-<div class="kt-stat"><b>83</b><span>Recorded subtotal across six sampled dates — not a complete period total</span></div>
-<div class="kt-stat"><b>46/48</b><span>Entries completed (4 counties × 2 categories × 6 dates)</span></div>
-<div class="kt-stat"><b>2</b><span>Missing entries: Probate · County B on Dec 7; Foreclosure · County C on Dec 1</span></div>
-<div class="kt-stat"><b>7</b><span>Recorded zeros — a zero is a submitted entry, a blank is not</span></div>
+  <section class="p4-demo" id="journey" aria-labelledby="journey-h" data-p4-panel data-p4-active data-p4-steps="one">
+    <h2 class="p4-demo-title" id="journey-h">A week's journey</h2>
+
+    <div class="p4-stepper-top">
+      <ol class="p4-stepnums" aria-label="Steps">
+        {steps.map((s, i) => (
+          <li>
+            <button class="p4-stepnum" type="button" data-p4-goto={i + 1} aria-controls={`p4-step-${i + 1}`} aria-label={`Step ${i + 1}: ${s.title}`} aria-current={i === 0 ? 'step' : undefined}>{i + 1}</button>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <ol class="p4-steps">
+      {steps.map((s, i) => (
+        <li class={`p4-step p4-step--${s.whoKind}`} id={`p4-step-${i + 1}`} data-p4-step={i + 1} data-p4-current={i === 0 ? '' : undefined}>
+          <p class="p4-step-meta"><span class="p4-step-count">Step {i + 1} of {steps.length}</span><span class="p4-who">{s.who}</span></p>
+          <h3>{s.title}</h3>
+          <p class="p4-step-does">{s.does}</p>
+          <dl class="p4-step-notes">
+            <div class="p4-note-why"><dt>Why it matters</dt><dd>{s.why}</dd></div>
+            <div class="p4-note-know"><dt>Good to know</dt><dd>{s.know}</dd></div>
+          </dl>
+        </li>
+      ))}
+    </ol>
+
+    <div class="p4-stepper-nav">
+      <button class="p4-btn" type="button" data-p4-back aria-controls="journey" aria-disabled="true">Back</button>
+      <button class="p4-btn p4-btn--primary" type="button" data-p4-next aria-controls="journey">Next</button>
+      <button class="p4-btn p4-btn--quiet" type="button" data-p4-all aria-controls="journey">Read all steps</button>
+    </div>
+    <p class="visually-hidden" aria-live="polite" data-p4-step-status></p>
+  </section>
+
+  <section class="p4-demo" id="blank" aria-labelledby="blank-h" data-p4-panel>
+    <h2 class="p4-demo-title" id="blank-h">Blank is not zero</h2>
+    <p class="p4-intro">A zero means "none today". A blank means nobody entered it. Pick a day.</p>
+
+    <div class="p4-pick" role="group" aria-label="Pick a day">
+      {days.map((d, i) => (
+        <button class="p4-pick-btn" type="button" data-p4-day-btn={i + 1} aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={`p4-day-${i + 1}`}>{d.label}</button>
+      ))}
+    </div>
+
+    <div class="p4-days">
+      {days.map((d, i) => (
+        <article class="p4-day" id={`p4-day-${i + 1}`} aria-labelledby={`p4-day-${i + 1}-h`} data-p4-day={i + 1} data-p4-current={i === 0 ? '' : undefined}>
+          <h3 class="p4-day-title" id={`p4-day-${i + 1}-h`}><time datetime={d.datetime}>{d.label}</time></h3>
+          <table class="p4-table">
+            <caption class="visually-hidden">Entries for {d.label}</caption>
+            <thead>
+              <tr><th scope="col">County</th><th scope="col">Probate</th><th scope="col">Foreclosure</th></tr>
+            </thead>
+            <tbody>
+              {d.rows.map(([county, ...counts]) => (
+                <tr>
+                  <th scope="row">{county}</th>
+                  {counts.map((c) => c === null
+                    ? <td class="p4-cell p4-cell--blank" data-p4-blank><span class="p4-blank">blank</span></td>
+                    : <td class="p4-cell">{c}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p class={`p4-result p4-result--${d.complete ? 'complete' : 'incomplete'}`}><strong>{d.complete ? 'Complete.' : 'Not complete.'}</strong> {d.result}</p>
+        </article>
+      ))}
+    </div>
+    <p class="visually-hidden" aria-live="polite" data-p4-day-status></p>
+  </section>
+
+  <footer class="p4-pagefoot">
+    <p>Made-up data. Not real counts and not real results.</p>
+  </footer>
 </div>
 
-<h2>Input grid and daily completeness</h2>
-<p class="kt-hint">On narrow screens the tables scroll sideways.</p>
-<ul class="kt-key" aria-label="Cell key">
-<li><span class="kt-sw kt-in">12</span> Manual input</li>
-<li><span class="kt-sw kt-calc">12</span> Calculated by formula</li>
-<li><span class="kt-sw kt-in kt-zero">0</span> Recorded zero (entered)</li>
-<li><span class="kt-sw kt-in kt-miss">—</span> Missing entry (blank)</li>
-</ul>
-<div class="kt-scroll" role="region" aria-label="Input grid table, scrollable" tabindex="0">
-<table>
-<caption>Full baseline grid: 8 rows × 6 sampled dates = 48 expected entries</caption>
-<thead><tr><th scope="col">Category · County</th><th scope="col"><time datetime="2026-11-30">Mon<br>Nov 30</time></th><th scope="col"><time datetime="2026-12-01">Tue<br>Dec 1</time></th><th scope="col"><time datetime="2026-12-02">Wed<br>Dec 2</time></th><th scope="col"><time datetime="2026-12-07">Mon<br>Dec 7</time></th><th scope="col"><time datetime="2026-12-08">Tue<br>Dec 8</time></th><th scope="col"><time datetime="2026-12-09">Wed<br>Dec 9</time></th></tr></thead>
-<tbody>
-<tr><th scope="row">Probate · County A</th><td class="kt-in" data-state="entered">5</td><td class="kt-in" data-state="entered">3</td><td class="kt-in" data-state="entered">4</td><td class="kt-in" data-state="entered">2</td><td class="kt-in kt-zero" data-state="zero"><span>0</span><span class="kt-vh"> recorded zero</span></td><td class="kt-in" data-state="entered">1</td></tr>
-<tr><th scope="row">Probate · County B</th><td class="kt-in" data-state="entered">2</td><td class="kt-in" data-state="entered">4</td><td class="kt-in" data-state="entered">1</td><td class="kt-in kt-miss" data-state="missing"><span aria-hidden="true">—</span><span class="kt-vh">missing entry (blank)</span></td><td class="kt-in" data-state="entered">3</td><td class="kt-in" data-state="entered">2</td></tr>
-<tr><th scope="row">Probate · County C</th><td class="kt-in" data-state="entered">3</td><td class="kt-in" data-state="entered">2</td><td class="kt-in" data-state="entered">5</td><td class="kt-in" data-state="entered">1</td><td class="kt-in" data-state="entered">2</td><td class="kt-in" data-state="entered">3</td></tr>
-<tr><th scope="row">Probate · County D</th><td class="kt-in" data-state="entered">1</td><td class="kt-in kt-zero" data-state="zero"><span>0</span><span class="kt-vh"> recorded zero</span></td><td class="kt-in" data-state="entered">2</td><td class="kt-in" data-state="entered">2</td><td class="kt-in" data-state="entered">1</td><td class="kt-in kt-zero" data-state="zero"><span>0</span><span class="kt-vh"> recorded zero</span></td></tr>
-<tr><th scope="row">Foreclosure · County A</th><td class="kt-in" data-state="entered">2</td><td class="kt-in" data-state="entered">1</td><td class="kt-in kt-zero" data-state="zero"><span>0</span><span class="kt-vh"> recorded zero</span></td><td class="kt-in" data-state="entered">3</td><td class="kt-in" data-state="entered">1</td><td class="kt-in" data-state="entered">2</td></tr>
-<tr><th scope="row">Foreclosure · County B</th><td class="kt-in kt-zero" data-state="zero"><span>0</span><span class="kt-vh"> recorded zero</span></td><td class="kt-in" data-state="entered">2</td><td class="kt-in" data-state="entered">3</td><td class="kt-in" data-state="entered">1</td><td class="kt-in" data-state="entered">2</td><td class="kt-in" data-state="entered">1</td></tr>
-<tr><th scope="row">Foreclosure · County C</th><td class="kt-in" data-state="entered">1</td><td class="kt-in kt-miss" data-state="missing"><span aria-hidden="true">—</span><span class="kt-vh">missing entry (blank)</span></td><td class="kt-in" data-state="entered">2</td><td class="kt-in kt-zero" data-state="zero"><span>0</span><span class="kt-vh"> recorded zero</span></td><td class="kt-in" data-state="entered">3</td><td class="kt-in" data-state="entered">1</td></tr>
-<tr><th scope="row">Foreclosure · County D</th><td class="kt-in" data-state="entered">3</td><td class="kt-in" data-state="entered">1</td><td class="kt-in" data-state="entered">1</td><td class="kt-in" data-state="entered">2</td><td class="kt-in kt-zero" data-state="zero"><span>0</span><span class="kt-vh"> recorded zero</span></td><td class="kt-in" data-state="entered">2</td></tr>
-</tbody>
-<tfoot>
-<tr><th scope="row">Entries completed</th><td class="kt-calc">8/8</td><td class="kt-calc">7/8</td><td class="kt-calc">8/8</td><td class="kt-calc">7/8</td><td class="kt-calc">8/8</td><td class="kt-calc">8/8</td></tr>
-<tr><th scope="row">Recorded total (day)</th><td class="kt-calc">17</td><td class="kt-calc">13</td><td class="kt-calc">18</td><td class="kt-calc">11</td><td class="kt-calc">12</td><td class="kt-calc">12</td></tr>
-</tfoot>
-</table>
-</div>
-
-<h2>Linked summary</h2>
-<div class="kt-scroll" role="region" aria-label="Summary table, scrollable" tabindex="0">
-<table>
-<caption>Recorded subtotals calculated from the grid above (all cells are formula results)</caption>
-<thead><tr><th scope="col">Category · County</th><th scope="col">Week of Nov 30</th><th scope="col">Week of Dec 7</th><th scope="col">November recorded</th><th scope="col">December recorded</th><th scope="col">All sample dates</th></tr></thead>
-<tbody>
-<tr class=""><th scope="row">Probate · County A</th><td class="kt-calc">12</td><td class="kt-calc">3</td><td class="kt-calc">5</td><td class="kt-calc">10</td><td class="kt-calc">15</td></tr>
-<tr class=""><th scope="row">Probate · County B</th><td class="kt-calc">7</td><td class="kt-calc">5</td><td class="kt-calc">2</td><td class="kt-calc">10</td><td class="kt-calc">12</td></tr>
-<tr class=""><th scope="row">Probate · County C</th><td class="kt-calc">10</td><td class="kt-calc">6</td><td class="kt-calc">3</td><td class="kt-calc">13</td><td class="kt-calc">16</td></tr>
-<tr class=""><th scope="row">Probate · County D</th><td class="kt-calc">3</td><td class="kt-calc">3</td><td class="kt-calc">1</td><td class="kt-calc">5</td><td class="kt-calc">6</td></tr>
-<tr class=""><th scope="row">Foreclosure · County A</th><td class="kt-calc">3</td><td class="kt-calc">6</td><td class="kt-calc">2</td><td class="kt-calc">7</td><td class="kt-calc">9</td></tr>
-<tr class=""><th scope="row">Foreclosure · County B</th><td class="kt-calc">5</td><td class="kt-calc">4</td><td class="kt-calc">0</td><td class="kt-calc">9</td><td class="kt-calc">9</td></tr>
-<tr class=""><th scope="row">Foreclosure · County C</th><td class="kt-calc">3</td><td class="kt-calc">4</td><td class="kt-calc">1</td><td class="kt-calc">6</td><td class="kt-calc">7</td></tr>
-<tr class=""><th scope="row">Foreclosure · County D</th><td class="kt-calc">5</td><td class="kt-calc">4</td><td class="kt-calc">3</td><td class="kt-calc">6</td><td class="kt-calc">9</td></tr>
-<tr class="kt-sub"><th scope="row">Probate subtotal</th><td class="kt-calc">32</td><td class="kt-calc">17</td><td class="kt-calc">11</td><td class="kt-calc">38</td><td class="kt-calc">49</td></tr>
-<tr class="kt-sub"><th scope="row">Foreclosure subtotal</th><td class="kt-calc">16</td><td class="kt-calc">18</td><td class="kt-calc">6</td><td class="kt-calc">28</td><td class="kt-calc">34</td></tr>
-<tr class="kt-grand"><th scope="row">Grand recorded subtotal</th><td class="kt-calc">48</td><td class="kt-calc">35</td><td class="kt-calc">17</td><td class="kt-calc">66</td><td class="kt-calc">83</td></tr>
-</tbody>
-<tfoot>
-<tr><th scope="row">Entries completed</th><td class="kt-calc">23/24</td><td class="kt-calc">23/24</td><td class="kt-calc">8/8</td><td class="kt-calc">38/40</td><td class="kt-calc">46/48</td></tr>
-</tfoot>
-</table>
-</div>
-<p class="kt-note">The 83 is the sum of recorded entries on six sampled dates; it is not a complete week or month total. November contains only one sampled date (Nov 30). Weeks start Monday; months are calendar months. Missing entries remain incomplete, and completeness shows submission, not accuracy.</p>
-
-<p class="kt-foot">Static snapshot of the synthetic workbook; no live connection or interactive recalculation. No real calling data, company targets or performance claims.</p>
-</div>
-</section>
-</div>
+<script>
+  import '../../scripts/p04-demonstration';
+</script>

@@ -1,153 +1,238 @@
-/* Native styling for the Project 04 demonstration page (p4- and kt- prefixes; separate from the P01 dm-, P02 pd- and P03 p3-/fwv-/cpm- sheets).
-   Adapted from the accepted standalone's scoped stylesheet: same components and responsive structure, but colour, typography, focus and
-   shadows come from the shared homepage tokens, so the visitor's selected website theme controls the page; the standalone's OS-only
-   prefers-color-scheme rules and its local palette are not carried over. The --kt-* aliases below only rename shared tokens.
+/* Project 04 (KPI) demonstration page (p4- prefix; imported by that route only). Same design as the Project 01 (CRM,
+   demonstration.css), 02 (Probate, demonstration-p02.css) and 03 (Foreclosure, demonstration-p03.css) demonstrations, kept
+   as a separate sheet so those pages' built output stays unchanged. Colour, type, focus and shadows come from the shared
+   homepage tokens, so the page follows the site theme (light/dark). Behaviour: scripts/p04-demonstration.ts.
 
-   Cell states (owner-approved palette, shared tokens only). Every state is also carried by something other than colour:
-     manual input     -> neutral tile surface + solid 1px border; legend "Manual input"
-     calculated       -> blue-tinted surface, no cell border; legend "Calculated by formula"
-     recorded zero    -> the numeral 0 in bold (the cell is an input, so it keeps the solid border); legend "Recorded zero (entered)"
-     missing entry    -> copper DASHED border + em dash + subtle diagonal hatching; legend "Missing entry (blank)"
-     subtotal         -> bold values, 2px emphasised top border, "subtotal" in the row label
-   A blank is never rendered as 0: the missing state shows an em dash and carries visually hidden text "missing entry (blank)". */
+   States (see P04Demonstration.astro):
+   - no JavaScript: everything shown (all seven steps, all three days), no controls;
+   - html.js: two tabs (one example at a time), the step controls and the day picker; one step / one day at a time.
+   A blank is never shown as 0: it is the word "blank" in a dashed copper box, so it does not rely on colour.
+   Nothing animates by itself; the only transitions are short colour changes on hover, and none with reduced motion. */
 
-.p4-shell { max-width: 62rem; padding-block: 24px 80px; font-family: var(--font-body); font-size: 16px; line-height: 1.55; color: var(--text); }
-.p4-shell :is(a, [tabindex="0"]):focus-visible { outline: 2px solid var(--copper); outline-offset: 4px; }
+.p4-shell { padding-block: 24px 80px; font-family: var(--font-body); font-size: 16px; line-height: 1.55; color: var(--text); }
+.p4-shell :is(a, button, [tabindex="0"]):focus-visible { outline: 2px solid var(--copper); outline-offset: 4px; }
+
+/* One centred column (56rem) for the return links and the demonstration, so wide screens have no empty side. */
+.p4-shell > * { max-width: 56rem; margin-inline: auto; }
 
 .p4-return { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
 .p4-return--end { margin-top: clamp(40px, 6vw, 64px); padding-top: 28px; border-top: 1px solid var(--line-section); }
 
-.p4-page {
-  --kt-card: var(--surface-card);
-  --kt-tile: var(--surface-tile);
-  --kt-fg: var(--text);
-  --kt-mut: var(--text-muted);
-  --kt-line: var(--line);                                                  /* row and card outlines */
-  --kt-edge: color-mix(in srgb, var(--text-muted) 55%, var(--surface-card)); /* solid border of a manual-input cell (3:1 or better against the card and the cell) */
-  --kt-acc: var(--support-blue);
-  --kt-in-bg: var(--surface-tile);                                         /* manual input: neutral surface */
-  --kt-calc-bg: color-mix(in srgb, var(--support-blue) 16%, var(--surface-card)); /* calculated result: blue-tinted surface */
-  --kt-miss: var(--copper);                                                /* missing entry: copper dashed border, em dash */
-  --kt-hatch: color-mix(in srgb, var(--copper) 16%, transparent);          /* missing entry: subtle hatching */
-  margin-top: 24px;
-}
-html[data-theme="light"] .p4-page { --kt-edge: color-mix(in srgb, var(--text-muted) 75%, var(--surface-card)); }
-.p4-page, .p4-page *, .p4-page *::before, .p4-page *::after { box-sizing: border-box; }
-.p4-page :is(h1, h2) { margin: 0; font-family: var(--font-display); font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
-/* :where() keeps the reset at zero specificity so the class rules below can still set their own spacing. */
-.p4-page :where(p, ul, ol, figure) { margin: 0; }
-.p4-page strong { font-weight: 600; }
+.p4-page { margin-top: 24px; }
+.p4-page :is(h1, h2, h3) { margin: 0; font-family: var(--font-display); font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
+.p4-page :is(p, ol, dl, dd) { margin: 0; }
 
 /* ---------- Masthead ---------- */
-.kt { min-width: 0; overflow-wrap: break-word; }
-.kt-eyebrow { margin-bottom: .6rem; color: var(--copper); font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
-.kt-banner {
+.p4-masthead { margin-bottom: clamp(24px, 4vw, 36px); }
+.p4-page .p4-badge {
   display: inline-block;
-  margin: 0 0 1rem;
-  padding: .3rem .7rem;
-  border: 2px dashed var(--kt-acc);
-  border-radius: .4rem;
-  background: var(--kt-card);
-  color: var(--kt-acc);
-  font-size: .82rem;
-  font-weight: 700;
-  line-height: 1.3;
-}
-.kt h1 { max-width: 24ch; font-size: clamp(1.7rem, 4.5vw, 2.6rem); }
-.kt h2 { margin: 2.25rem 0 .4rem; font-size: clamp(1.25rem, 2.6vw, 1.5rem); }
-.kt-lede { max-width: 44rem; margin-top: .9rem; color: var(--kt-mut); font-size: 1.125rem; }
-.kt-scope {
-  max-width: 44rem;
-  margin-top: 1rem;
-  padding: .65rem .95rem;
-  border-left: 2px solid var(--kt-acc);
-  background: var(--kt-card);
-  box-shadow: var(--shadow-card);
-  color: var(--kt-mut);
-  font-size: .95rem;
-  line-height: 1.5;
-}
-
-/* ---------- Workflow steps ---------- */
-.kt-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .75rem; margin: 1.75rem 0 0; padding: 0; list-style: none; counter-reset: ktstep; }
-.kt-steps li { counter-increment: ktstep; min-width: 0; padding: .75rem .95rem .85rem; border: 1px solid var(--kt-line); border-radius: 8px; background: var(--kt-card); box-shadow: var(--shadow-card); color: var(--kt-mut); font-size: .92rem; line-height: 1.45; }
-.kt-steps li::before { content: counter(ktstep); display: inline-block; margin-right: .5rem; color: var(--kt-acc); font: 700 .9rem var(--font-body); }
-.kt-steps strong { display: block; margin-bottom: .15rem; color: var(--kt-fg); font: 800 1rem/1.3 var(--font-display); }
-
-/* ---------- Headline figures ---------- */
-.kt-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: .75rem; margin: 1.5rem 0 0; }
-.kt-stat { min-width: 0; padding: .75rem .95rem; border: 1px solid var(--kt-line); border-top: 3px solid var(--kt-acc); border-radius: 8px; background: var(--kt-card); box-shadow: var(--shadow-card); }
-.kt-stat b { display: block; font: 800 1.9rem/1.1 var(--font-display); font-variant-numeric: tabular-nums; }
-.kt-stat span { display: block; margin-top: .3rem; color: var(--kt-mut); font-size: .85rem; line-height: 1.4; }
-
-/* ---------- Key ---------- */
-.kt-key { display: flex; flex-wrap: wrap; gap: .5rem 1.1rem; margin: 1rem 0 0; padding: 0; list-style: none; font-size: .88rem; }
-.kt-key li { display: flex; align-items: center; gap: .45rem; color: var(--kt-fg); }
-.kt-sw { position: relative; display: inline-block; min-width: 2.25rem; padding: .15rem .4rem; text-align: center; font: 600 .9rem var(--font-body); font-variant-numeric: tabular-nums; }
-.kt-hint { display: none; margin-top: .5rem; color: var(--kt-mut); font-size: .85rem; }
-
-/* ---------- Tables ---------- */
-.kt-scroll {
-  overflow-x: auto;
-  margin-top: .6rem;
-  border: 1px solid var(--kt-line);
-  border-radius: 8px;
-  background: var(--kt-card);
-  container-type: inline-size;   /* lets the caption be as wide as the visible region (100cqw) while the table scrolls */
-}
-.kt-scroll:focus-visible { outline: 2px solid var(--copper); outline-offset: 4px; }
-.kt table { width: 100%; min-width: 34rem; border-collapse: separate; border-spacing: 0; font-size: .9rem; }
-.kt caption {
-  position: sticky;
-  left: 0;
-  width: 100%;
-  padding: .6rem .8rem;
-  text-align: left;
-  caption-side: top;
-  white-space: normal;
-  color: var(--kt-fg);
-  font-size: .9rem;
+  margin-bottom: 14px;
+  padding: 4px 11px;
+  border: 2px dashed var(--support-blue);
+  border-radius: 6px;
+  color: var(--support-blue);
+  font-size: 14px;
   font-weight: 600;
 }
-@supports (width: 1cqw) { .kt caption { width: 100cqw; } }
-.kt :is(th, td) { padding: .45rem .6rem; border-top: 1px solid var(--kt-line); text-align: center; font-variant-numeric: tabular-nums; }
-.kt td { border-left: 1px solid var(--kt-line); font-size: .95rem; }
-.kt thead th { border-top: 0; border-bottom: 1px solid var(--kt-edge); background: var(--kt-tile); color: var(--kt-fg); font-size: .78rem; font-weight: 600; line-height: 1.25; }
-.kt thead th + th { border-left: 1px solid var(--kt-line); }
-.kt :is(tbody, tfoot) th { position: sticky; left: 0; z-index: 2; background: var(--kt-card); box-shadow: 1px 0 0 var(--kt-line); text-align: left; font-weight: 600; white-space: nowrap; }
-.kt thead th:first-child { position: sticky; left: 0; z-index: 3; text-align: left; }
-.kt td { position: relative; }
+.p4-masthead h1 { font-size: clamp(30px, 4.6vw, 44px); }
 
-/* Cell states */
-.kt .kt-in { background: var(--kt-in-bg); box-shadow: inset 0 0 0 1px var(--kt-edge); color: var(--kt-fg); }
-.kt .kt-calc { background: var(--kt-calc-bg); color: var(--kt-fg); }
-.kt .kt-zero { font-weight: 700; }
-.kt .kt-miss {
-  background-image: repeating-linear-gradient(135deg, var(--kt-hatch) 0 4px, transparent 4px 9px);
-  color: var(--kt-miss);
+/* ---------- Tabs (with JavaScript) ---------- */
+.p4-tabs { display: none; }
+html.js .p4-tabs { display: flex; gap: 4px; margin-bottom: 24px; border-bottom: 1px solid var(--line); }
+.p4-tab {
+  flex: 0 1 auto;
+  min-height: 48px;
+  margin-bottom: -1px;
+  padding: 10px 16px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--text-muted);
+  font: 600 17px/1.3 var(--font-body);
+  cursor: pointer;
+}
+.p4-tab:hover { color: var(--text); }
+.p4-tab[aria-selected="true"] { border-bottom-color: var(--copper); color: var(--text); }
+html.js [data-p4-panel]:not([data-p4-active]) { display: none; }
+/* With tabs, the tab names the panel; the heading stays for screen-reader navigation. Without JavaScript it is shown. */
+html.js .p4-demo-title {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- Examples ---------- */
+.p4-demo + .p4-demo { margin-top: clamp(40px, 6vw, 64px); }
+html.js .p4-demo + .p4-demo { margin-top: 0; }
+.p4-page .p4-demo-title { margin-bottom: 12px; font-size: clamp(24px, 3.2vw, 30px); }
+.p4-page .p4-intro { max-width: 62ch; margin-bottom: 20px; color: var(--text-muted); font-size: 18px; }
+
+/* Buttons */
+.p4-btn {
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--surface-card);
+  color: var(--text);
+  font: 600 16px/1.2 var(--font-body);
+  cursor: pointer;
+}
+.p4-btn:hover { border-color: var(--copper); }
+.p4-btn--primary { border-color: var(--copper); background: var(--copper); color: var(--on-copper); }
+.p4-btn--primary:hover { background: var(--copper-hover); border-color: var(--copper-hover); }
+.p4-btn--quiet { margin-left: auto; border-color: transparent; background: none; color: var(--copper); text-decoration: underline; text-underline-offset: 4px; }
+.p4-btn--quiet:hover { border-color: transparent; text-decoration-thickness: 2px; }
+.p4-btn[aria-disabled="true"] { opacity: .45; cursor: default; }
+.p4-btn[aria-disabled="true"]:hover { border-color: var(--line-strong); }
+.p4-btn--primary[aria-disabled="true"]:hover { border-color: var(--copper); background: var(--copper); }
+
+/* ---------- A week's journey ---------- */
+.p4-stepper-top, .p4-stepper-nav { display: none; }
+html.js .p4-stepper-top { display: block; margin-bottom: 16px; }
+html.js .p4-stepper-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
+html.js [data-p4-steps="all"] .p4-stepper-top,
+html.js [data-p4-steps="all"] .p4-stepper-nav > :not([data-p4-all]) { display: none; }
+
+/* Number row: seven buttons on a thin line, always one row (they shrink on narrow screens, never below 28px). */
+.p4-stepnums {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  max-width: 30rem;
+  padding: 0;
+  list-style: none;
+}
+.p4-stepnums::before { content: ""; position: absolute; top: 50%; left: 6%; right: 6%; height: 2px; background: var(--line); }
+.p4-stepnums li { display: flex; justify-content: center; }
+.p4-stepnum {
+  position: relative;
+  width: 100%;
+  min-width: 28px;
+  max-width: 44px;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1.5px solid var(--copper);
+  border-radius: 50%;
+  background: var(--surface-card);
+  color: var(--text);
+  font: 700 15px/1 var(--font-body);
+  cursor: pointer;
+}
+.p4-stepnum:hover { background: var(--copper-tint); }
+.p4-stepnum[aria-current="step"] { background: var(--copper); color: var(--on-copper); }
+
+/* Who does the step: me (copper), the sheet (blue), the caller (neutral). The pill names it too, so colour is not needed. */
+.p4-steps { display: grid; gap: 16px; padding: 0; list-style: none; }
+html.js [data-p4-steps="one"] .p4-step:not([data-p4-current]) { display: none; }
+.p4-step {
+  min-width: 0;
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--support-blue);
+  border-radius: 12px;
+  background: var(--surface-card);
+  box-shadow: var(--shadow-card);
+}
+.p4-step--me { border-top-color: var(--copper); }
+.p4-step--caller { border-top-color: var(--line-strong); }
+.p4-page .p4-step-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 10px; }
+.p4-step-count { color: var(--text-muted); font-size: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.p4-who {
+  padding: 2px 10px;
+  border: 1.5px solid var(--support-blue);
+  border-radius: 999px;
+  color: var(--support-blue);
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.p4-step--me .p4-who { border-color: var(--copper); color: var(--copper); }
+.p4-step--caller .p4-who { border-color: var(--line-strong); color: var(--text); }
+.p4-step h3 { font-size: clamp(22px, 3vw, 28px); }
+.p4-page .p4-step-does { margin-top: 8px; color: var(--text-body); font-size: 18px; }
+.p4-page .p4-step-notes { display: grid; gap: 12px; margin-top: 18px; }
+@media (min-width: 640px) { .p4-page .p4-step-notes { grid-template-columns: 1fr 1fr; } }
+.p4-step-notes > div { min-width: 0; padding: 12px 14px; border-radius: 8px; background: var(--surface-tile); }
+.p4-step-notes .p4-note-know { border: 1.5px dashed var(--copper-line-strong); background: var(--copper-tint); }
+.p4-step-notes dt { margin-bottom: 4px; color: var(--text-muted); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.p4-note-know dt { color: var(--copper); }
+.p4-step-notes dd { color: var(--text); font-size: 16px; }
+
+/* ---------- Blank is not zero ---------- */
+.p4-pick { display: none; }
+html.js .p4-pick { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-bottom: 18px; padding: 4px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-tile); }
+.p4-pick-btn {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  color: var(--text-muted);
+  font: 600 16px/1.2 var(--font-body);
+  cursor: pointer;
+}
+.p4-pick-btn:hover { color: var(--text); }
+.p4-pick-btn[aria-pressed="true"] { border-color: var(--copper); background: var(--surface-card); color: var(--text); box-shadow: var(--shadow-card); }
+
+.p4-days { display: grid; gap: 28px; }
+html.js .p4-day:not([data-p4-current]) { display: none; }
+.p4-page .p4-day-title { margin-bottom: 10px; font-size: 20px; }
+/* With the day picker, the pressed button names the day; the heading stays for screen readers. */
+html.js .p4-day-title {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* The day's entries: one row per county, one column per category. Three columns fit from 320px without scrolling. */
+.p4-table {
+  width: 100%;
+  max-width: 32rem;
+  border: 1px solid var(--line);
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 12px;
+  background: var(--surface-card);
+  box-shadow: var(--shadow-card);
+  font-variant-numeric: tabular-nums;
+}
+.p4-table :is(th, td) { padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.p4-table tbody tr:last-child :is(th, td) { border-bottom: 0; }
+.p4-table thead th { color: var(--text-muted); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-align: center; text-transform: uppercase; }
+.p4-table thead th:first-child, .p4-table tbody th { text-align: left; }
+.p4-table tbody th { color: var(--text); font-size: 16px; font-weight: 600; }
+.p4-cell { color: var(--text); font-size: 19px; font-weight: 600; text-align: center; }
+.p4-blank {
+  display: inline-block;
+  padding: 1px 10px;
+  border: 1.5px dashed var(--copper);
+  border-radius: 6px;
+  background: var(--copper-tint);
+  color: var(--copper);
+  font-size: 15px;
   font-weight: 700;
-}
-.kt .kt-miss::after { content: ""; position: absolute; inset: 2px; border: 2px dashed var(--kt-miss); pointer-events: none; }
-.kt .kt-sub :is(th, td), .kt .kt-grand :is(th, td) { border-top: 2px solid var(--kt-fg); font-weight: 700; }
-.kt tfoot tr:first-child :is(th, td) { border-top: 2px solid var(--kt-fg); }
-
-.kt-note { max-width: 46rem; margin-top: .75rem; color: var(--kt-mut); font-size: .9rem; }
-.kt-foot { margin-top: 2rem; padding-top: .8rem; border-top: 1px solid var(--kt-line); color: var(--kt-mut); font-size: .85rem; }
-.kt-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-
-/* ---------- Responsive ---------- */
-@media (max-width: 40rem) {
-  .kt-hint { display: block; }
-  /* Row labels wrap and the table may be narrower than on desktop, so more of the data columns stay visible beside the sticky label while the region scrolls. */
-  .kt table { min-width: 28rem; }
-  .kt :is(tbody, tfoot) th { min-width: 6.5rem; max-width: 7.75rem; white-space: normal; text-wrap: balance; font-size: .85rem; }
-}
-@media (max-width: 30rem) {
-  .kt-stat b { font-size: 1.6rem; }
+  line-height: 1.4;
 }
 
-/* Windows high contrast: the fills and hatching are dropped, so keep the border-based distinctions. */
-@media (forced-colors: active) {
-  .kt .kt-in { outline: 1px solid CanvasText; outline-offset: -1px; }
-  .kt .kt-miss::after { border-color: CanvasText; }
+.p4-page .p4-result { max-width: 66ch; margin-top: 14px; padding: 12px 16px; border-left: 3px solid var(--support-blue); border-radius: 0 8px 8px 0; background: var(--surface-tile); color: var(--text); font-size: 17px; }
+.p4-page .p4-result--incomplete { border-left-color: var(--copper); }
+.p4-result strong { font-weight: 700; }
+.p4-result--complete strong { color: var(--support-blue); }
+.p4-result--incomplete strong { color: var(--copper); }
+
+/* ---------- Footer ---------- */
+.p4-pagefoot { margin-top: clamp(32px, 5vw, 48px); padding-top: 16px; border-top: 1px solid var(--line); color: var(--text-muted); font-size: 15px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.p4-tab, .p4-btn, .p4-stepnum, .p4-pick-btn) { transition: color .15s ease, background-color .15s ease, border-color .15s ease; }
+}
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 480px) {
+  .p4-tab { flex: 1 1 0; padding: 10px 8px; font-size: 16px; }
+  .p4-btn--quiet { margin-left: 0; padding-inline: 4px; }
+  /* Each day stays on one line; if the three ever don't fit (large text), the row wraps rather than the labels. */
+  .p4-pick-btn { flex: 1 1 auto; padding: 8px 6px; font-size: 15px; white-space: nowrap; }
+  html.js .p4-pick { display: flex; }
+  .p4-table :is(th, td) { padding: 10px 8px; }
+  .p4-table thead th { font-size: 12px; letter-spacing: .03em; }
+  .p4-cell { font-size: 18px; }
 }
